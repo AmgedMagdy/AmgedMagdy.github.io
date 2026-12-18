@@ -24,10 +24,9 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#projects" class="active">Projects</a></li>
-          <li><a href="#dashboards">Dashboards</a></li>
           <li><a href="oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
           <li><a href="ai-tools.html">AI &amp; Data</a></li>
+          <li><a href="#dashboards">Dashboards</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -69,12 +68,11 @@
             </p>
 
             <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary">
-                See My Work
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              <a href="ai-tools.html" class="btn btn-primary">
+                AI &amp; Data Lab
               </a>
               <a href="oss.html" class="btn btn-secondary">OSS Radar</a>
-              <a href="about.html" class="btn btn-ghost">More about me &rarr;</a>
+              <a href="#about" class="btn btn-ghost">About &amp; Stack &rarr;</a>
               <svg class="doodle-arrow" viewBox="0 0 48 30" fill="none" aria-hidden="true">
                 <path d="M3 22C14 23 26 17 38 7M38 7L29 7.5M38 7L35.5 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -144,172 +142,142 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section" id="projects">
+    <!-- Earlier Projects (Compact Single-Row Moving Marquee) -->
+    <section class="section rec-section" id="projects">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" style="margin-bottom: 24px;">
           <div>
-            <div class="section-kicker">Selected Work</div>
-            <h2 class="section-title">Projects &amp; Case Studies</h2>
-            <p class="section-subtitle">Public notebooks, SQL cleaning scripts, and product case studies.</p>
+            <div class="section-kicker">Archive</div>
+            <h2 class="section-title" style="font-size: 1.55rem;">Earlier Projects &amp; Notebooks</h2>
+            <p class="section-subtitle">A few public SQL scripts, Python notebooks, and case studies from along the way. Hover to pause.</p>
           </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
-            <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-            <button type="button" class="filter-btn" data-filter="python">Python (3)</button>
-            <button type="button" class="filter-btn" data-filter="sql">SQL (2)</button>
-            <button type="button" class="filter-btn" data-filter="case-study">Case Study (1)</button>
-          </div>
+          <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile &nearr;</a>
         </div>
+      </div>
 
-        <div class="projects-grid">
-          <!-- Featured Project 1: Movies Dataset -->
-          <article class="project-card featured" data-category="python">
-            <div class="project-media">
-              <span class="project-index">01</span>
-              <img src="images/movs.jpg" alt="Investigating Movies Dataset project cover" loading="eager" />
+      <div class="proj-marquee-wrap">
+        <div class="proj-marquee-row">
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/movs.jpg" alt="Movies Dataset" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~8k rows</span>
+              <h3 class="proj-mini-title">Investigating Movies Dataset</h3>
+              <p class="proj-mini-desc">Cleaned noisy film data in pandas and explored budget, revenue, and rating patterns.</p>
+              <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">Notebook &rarr;</a>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-accent">Python</span>
-                <span class="tag">Pandas</span>
-                <span class="tag">~8,000 movies</span>
-              </div>
-              <h3 class="project-title">Investigating Movies Dataset</h3>
-              <p class="project-desc">
-                Exploratory analysis of roughly 8,000 films. Cleaned noisy raw columns, handled missing values and nested attributes with pandas, and looked at trends in budgets, revenues, and audience reception.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">
-                  View Notebook &rarr;
-                </a>
+          </article>
+
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/alxprj.png" alt="ALX Educational Platform Prototype" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">Case Study &middot; ALX</span>
+              <h3 class="proj-mini-title">Educational Platform Prototype</h3>
+              <p class="proj-mini-desc">Group prototype built in ALX Foundations for young African students.</p>
+              <div style="display: flex; gap: 12px;">
+                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link">Video &rarr;</a>
+                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="text-link muted">Slides &nearr;</a>
               </div>
             </div>
           </article>
 
-          <!-- Project 2: ALX Educational Platform Case Study -->
-          <article class="project-card" data-category="case-study">
-            <div class="project-media">
-              <span class="project-index">02</span>
-              <img src="images/alxprj.png" alt="ALX Foundations Educational Platform Prototype" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-teal">Case Study</span>
-                <span class="tag">ALX Foundations</span>
-                <span class="tag">EdTech</span>
-              </div>
-              <h3 class="project-title">Educational Platform Prototype</h3>
-              <p class="project-desc">
-                A collaborative ALX Foundations group project designing an educational platform prototype with features tailored to improve the learning experience of young African students.
-              </p>
-              <div class="project-links">
-                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link">
-                  Watch Video &rarr;
-                </a>
-                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="text-link muted">
-                  Presentation Slides &nearr;
-                </a>
-              </div>
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/medical.jpg" alt="Medical Appointments" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~100k rows</span>
+              <h3 class="proj-mini-title">Medical Appointments No-Shows</h3>
+              <p class="proj-mini-desc">Analyzed 100k patient records to find what drives missed clinic visits.</p>
+              <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">Notebook &rarr;</a>
             </div>
           </article>
 
-          <!-- Project 3: Medical Appointments -->
-          <article class="project-card" data-category="python">
-            <div class="project-media">
-              <span class="project-index">03</span>
-              <img src="images/medical.jpg" alt="Medical Appointments No-Shows Analysis" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-accent">Python</span>
-                <span class="tag">EDA</span>
-                <span class="tag">~100k patients</span>
-              </div>
-              <h3 class="project-title">Investigating Medical Appointments</h3>
-              <p class="project-desc">
-                Built for the FWD and Udacity Professional Data Analysis track. Investigated ~100,000 patient appointment records to see what drives clinic no-shows.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">
-                  View Notebook &rarr;
-                </a>
-                <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer" class="text-link muted">
-                  Kaggle Dataset &nearr;
-                </a>
-              </div>
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/bikes.jpg" alt="US Bikeshare" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; 3 US Cities</span>
+              <h3 class="proj-mini-title">Explore US Bikeshare Data</h3>
+              <p class="proj-mini-desc">Interactive CLI exploring Chicago, NYC, and Washington bike-share trips.</p>
+              <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link">Script &rarr;</a>
             </div>
           </article>
 
-          <!-- Project 4: US Bikeshare -->
-          <article class="project-card" data-category="python">
-            <div class="project-media">
-              <span class="project-index">04</span>
-              <img src="images/bikes.jpg" alt="Explore US Bikeshare Data" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-accent">Python</span>
-                <span class="tag">Descriptive Stats</span>
-                <span class="tag">3 US cities</span>
-              </div>
-              <h3 class="project-title">Explore US Bikeshare Data</h3>
-              <p class="project-desc">
-                Interactive Python CLI tool exploring bike-share usage across Chicago, New York City, and Washington, computing descriptive statistics on trip durations, stations, and rider demographics.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link">
-                  View Python Script &rarr;
-                </a>
-              </div>
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/covid.jpg" alt="COVID-19 SQL" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Window Fns</span>
+              <h3 class="proj-mini-title">COVID-19 Data Exploration</h3>
+              <p class="proj-mini-desc">CTEs, joins, temp tables, and views exploring global spread and vaccinations.</p>
+              <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link">SQL Queries &rarr;</a>
             </div>
           </article>
 
-          <!-- Project 5: COVID-19 SQL -->
-          <article class="project-card" data-category="sql">
-            <div class="project-media">
-              <span class="project-index">05</span>
-              <img src="images/covid.jpg" alt="COVID-19 Data Exploration in SQL" loading="lazy" />
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-teal">SQL</span>
-                <span class="tag">CTEs &middot; Window Fns</span>
-                <span class="tag">Views</span>
-              </div>
-              <h3 class="project-title">COVID-19 Data Exploration</h3>
-              <p class="project-desc">
-                SQL exploration looking at global spread, mortality rates, and vaccination progress using Joins, CTEs, Temp Tables, Window Functions, Aggregates, Views, and data type conversions.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link">
-                  View SQL Queries &rarr;
-                </a>
-              </div>
+          <article class="proj-mini-card">
+            <div class="proj-mini-media"><img src="images/housing.jpg" alt="Nashville Housing SQL" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Cleaning</span>
+              <h3 class="proj-mini-title">Nashville Housing Cleaning</h3>
+              <p class="proj-mini-desc">Standardized raw housing tables in SQL for clean downstream reporting.</p>
+              <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link">SQL Script &rarr;</a>
             </div>
           </article>
 
-          <!-- Project 6: Nashville Housing SQL -->
-          <article class="project-card" data-category="sql">
-            <div class="project-media">
-              <span class="project-index">06</span>
-              <img src="images/housing.jpg" alt="Nashville Housing Data Cleaning in SQL" loading="lazy" />
+          <!-- Duplicate set for seamless infinite loop -->
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/movs.jpg" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~8k rows</span>
+              <h3 class="proj-mini-title">Investigating Movies Dataset</h3>
+              <p class="proj-mini-desc">Cleaned noisy film data in pandas and explored budget, revenue, and rating patterns.</p>
+              <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Notebook &rarr;</a>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="tag tag-teal">SQL</span>
-                <span class="tag">Data Cleaning</span>
-                <span class="tag">Subqueries</span>
-              </div>
-              <h3 class="project-title">Nashville Housing Data Cleaning</h3>
-              <p class="project-desc">
-                Standardized and cleaned real estate housing records in SQL, then prepared structured queries for downstream visualization using Joins, Subqueries, Window Functions, CTEs, and Views.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link">
-                  View SQL Script &rarr;
-                </a>
-              </div>
+          </article>
+
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/alxprj.png" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">Case Study &middot; ALX</span>
+              <h3 class="proj-mini-title">Educational Platform Prototype</h3>
+              <p class="proj-mini-desc">Group prototype built in ALX Foundations for young African students.</p>
+              <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Video &rarr;</a>
+            </div>
+          </article>
+
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/medical.jpg" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~100k rows</span>
+              <h3 class="proj-mini-title">Medical Appointments No-Shows</h3>
+              <p class="proj-mini-desc">Analyzed 100k patient records to find what drives missed clinic visits.</p>
+              <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Notebook &rarr;</a>
+            </div>
+          </article>
+
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/bikes.jpg" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-accent" style="width: fit-content;">Python &middot; 3 US Cities</span>
+              <h3 class="proj-mini-title">Explore US Bikeshare Data</h3>
+              <p class="proj-mini-desc">Interactive CLI exploring Chicago, NYC, and Washington bike-share trips.</p>
+              <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Script &rarr;</a>
+            </div>
+          </article>
+
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/covid.jpg" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Window Fns</span>
+              <h3 class="proj-mini-title">COVID-19 Data Exploration</h3>
+              <p class="proj-mini-desc">CTEs, joins, temp tables, and views exploring global spread and vaccinations.</p>
+              <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">SQL Queries &rarr;</a>
+            </div>
+          </article>
+
+          <article class="proj-mini-card" aria-hidden="true">
+            <div class="proj-mini-media"><img src="images/housing.jpg" alt="" loading="lazy" /></div>
+            <div class="proj-mini-body">
+              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Cleaning</span>
+              <h3 class="proj-mini-title">Nashville Housing Cleaning</h3>
+              <p class="proj-mini-desc">Standardized raw housing tables in SQL for clean downstream reporting.</p>
+              <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">SQL Script &rarr;</a>
             </div>
           </article>
         </div>
@@ -737,30 +705,62 @@
             </blockquote>
           </div>
 
-          <aside class="about-panel" aria-label="Technical stack overview">
-            <div class="panel-title">Tools I reach for</div>
-            <ul class="stack-list">
-              <li class="stack-row">
-                <span class="stack-key">Warehousing</span>
-                <span class="stack-val">SQL, Trino (Iceberg), Redshift</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Modeling &amp; Ops</span>
-                <span class="stack-val">dbt, Airflow, Docker</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">BI &amp; Product</span>
-                <span class="stack-val">Apache Superset, Power BI, Amplitude, CleverTap</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Analysis &amp; AI</span>
-                <span class="stack-val">Python (pandas), MCP Servers</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Environment</span>
-                <span class="stack-val">Ubuntu, VS Code, Git</span>
-              </li>
-            </ul>
+          <aside class="tech-bento" aria-label="Tech stack">
+            <div class="tech-bento-header">
+              <span class="tech-bento-title">Tech Stack</span>
+              <span class="tech-bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+            </div>
+            <div class="tech-bento-grid">
+              <div class="tech-tile" title="SQL">
+                <svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="8.5" rx="9.5" ry="3.8" stroke="#38bdf8" stroke-width="2"/><path d="M6.5 8.5v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V8.5M6.5 16v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V16" stroke="#38bdf8" stroke-width="2"/></svg>
+                <span class="tech-tile-name">SQL</span>
+              </div>
+              <div class="tech-tile" title="dbt">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M8 8l6.5 6.5L8 21l3 3 5-5 5 5 3-3-6.5-6.5L24 8l-3-3-5 5-5-5-3 3Z" fill="#FF694B"/></svg>
+                <span class="tech-tile-name">dbt</span>
+              </div>
+              <div class="tech-tile" title="Python">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M15.8 5c-4.3 0-4 1.9-4 1.9v2.8h4.2v.9h-6s-3-.3-3 4.3c0 4.6 2.6 4.4 2.6 4.4h1.6v-2.1s-.1-2.6 2.6-2.6h4.4s2.5 0 2.5-2.4V7.5S21.1 5 15.8 5Zm-2.4 1.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z" fill="#3776AB"/><path d="M16.2 27c4.3 0 4-1.9 4-1.9v-2.8H16v-.9h6s3 .3 3-4.3c0-4.6-2.6-4.4-2.6-4.4h-1.6v2.1s.1 2.6-2.6 2.6h-4.4s-2.5 0-2.5 2.4v4.7S10.9 27 16.2 27Zm2.4-1.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z" fill="#FFD43B"/></svg>
+                <span class="tech-tile-name">Python</span>
+              </div>
+              <div class="tech-tile" title="Trino (Iceberg)">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#DD00A1" stroke-width="2"/><path d="M11 12.5h10M16 12.5v9" stroke="#DD00A1" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9.2" r="1.4" fill="#DD00A1"/></svg>
+                <span class="tech-tile-name">Trino</span>
+              </div>
+              <div class="tech-tile" title="Amazon Redshift">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 5 25.5 10.5v11L16 27 6.5 21.5v-11L16 5Z" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round"/><path d="M16 5v22M6.5 10.5 16 16l9.5-5.5" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span class="tech-tile-name">Redshift</span>
+              </div>
+              <div class="tech-tile" title="Apache Superset">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M11.5 20.5a4.5 4.5 0 1 1 0-9c3.2 0 5.8 9 9 9a4.5 4.5 0 1 0 0-9c-3.2 0-5.8 9-9 9Z" stroke="#20A7C9" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span class="tech-tile-name">Superset</span>
+              </div>
+              <div class="tech-tile" title="Power BI">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="17" width="4.2" height="9" rx="1.2" fill="#D99B52"/><rect x="13.9" y="12" width="4.2" height="14" rx="1.2" fill="#EAB308"/><rect x="20.8" y="6" width="4.2" height="20" rx="1.2" fill="#FDE047"/></svg>
+                <span class="tech-tile-name">Power BI</span>
+              </div>
+              <div class="tech-tile" title="Amplitude">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(30,97,240,0.18)" stroke="#3B82F6" stroke-width="1.8"/><path d="M11.5 21 16 10l4.5 11M13.2 17.5h5.6" stroke="#60A5FA" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tech-tile-name">Amplitude</span>
+              </div>
+              <div class="tech-tile" title="Apache Airflow">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 16 10 7l9 3-3 6Zm0 0 9-6-3 9-6-3Zm0 0 6 9-9-3 3-6Zm0 0-9 6 3-9 6 3Z" fill="#017CEE" opacity="0.9"/><circle cx="16" cy="16" r="2.2" fill="#f5efe6"/></svg>
+                <span class="tech-tile-name">Airflow</span>
+              </div>
+              <div class="tech-tile" title="Docker">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="9" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="13.5" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="18" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="13.5" y="8" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><path d="M6.5 16.5h17.5c.8 0 1.5-.4 2-1 .8.5 1.3 1.4 1 2.5-.6 2.8-3.2 6-9.2 6-6.2 0-10.3-3-11.3-7.5Z" fill="#2496ED"/></svg>
+                <span class="tech-tile-name">Docker</span>
+              </div>
+              <div class="tech-tile" title="Git">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M26.2 14.9 17.1 5.8a1.5 1.5 0 0 0-2.2 0l-2 2 2.6 2.6a1.9 1.9 0 0 1 2.4 2.4l2.5 2.5a1.9 1.9 0 1 1-1.1 1.1l-2.3-2.3v6.1a1.9 1.9 0 1 1-1.6-.1v-6.2a1.9 1.9 0 0 1-1-2.5L11.8 8.9 5.8 14.9a1.5 1.5 0 0 0 0 2.2l9.1 9.1a1.5 1.5 0 0 0 2.2 0l9.1-9.1a1.5 1.5 0 0 0 0-2.2Z" fill="#F05032"/></svg>
+                <span class="tech-tile-name">Git</span>
+              </div>
+              <div class="tech-tile" title="CleverTap, Excel, Ubuntu, MCP">
+                <span class="tech-tile-more">and more</span>
+              </div>
+            </div>
           </aside>
         </div>
 

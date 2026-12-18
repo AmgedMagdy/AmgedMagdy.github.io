@@ -24,10 +24,9 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="dashboardhub/dashboards.html">Dashboards</a></li>
           <li><a href="oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
           <li><a href="ai-tools.html">AI &amp; Data</a></li>
+          <li><a href="dashboardhub/dashboards.html">Dashboards</a></li>
           <li><a href="about.html" class="active">About</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
@@ -93,38 +92,62 @@
             </blockquote>
           </div>
 
-          <aside class="about-panel" aria-label="Technical stack and links">
-            <div class="panel-title">Tools I reach for</div>
-            <ul class="stack-list">
-              <li class="stack-row">
-                <span class="stack-key">Warehousing</span>
-                <span class="stack-val">SQL, Trino (Iceberg), Redshift</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Modeling &amp; BI</span>
-                <span class="stack-val">dbt, Apache Superset, Power BI, Excel</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Product Tools</span>
-                <span class="stack-val">Amplitude, CleverTap</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Python &amp; AI</span>
-                <span class="stack-val">pandas, Jupyter, matplotlib, MCP</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Exploring Now</span>
-                <span class="stack-val">Airflow, Docker</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Environment</span>
-                <span class="stack-val">Ubuntu, VS Code, Git</span>
-              </li>
-              <li class="stack-row">
-                <span class="stack-key">Email</span>
-                <span class="stack-val"><a href="mailto:amgedm.mohamed@gmail.com" style="color: var(--accent);">amgedm.mohamed@gmail.com</a></span>
-              </li>
-            </ul>
+          <aside class="tech-bento" aria-label="Tech stack">
+            <div class="tech-bento-header">
+              <span class="tech-bento-title">Tech Stack</span>
+              <span class="tech-bento-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </span>
+            </div>
+            <div class="tech-bento-grid">
+              <div class="tech-tile" title="SQL">
+                <svg viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="8.5" rx="9.5" ry="3.8" stroke="#38bdf8" stroke-width="2"/><path d="M6.5 8.5v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V8.5M6.5 16v7.5c0 2.1 4.25 3.8 9.5 3.8s9.5-1.7 9.5-3.8V16" stroke="#38bdf8" stroke-width="2"/></svg>
+                <span class="tech-tile-name">SQL</span>
+              </div>
+              <div class="tech-tile" title="dbt">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M8 8l6.5 6.5L8 21l3 3 5-5 5 5 3-3-6.5-6.5L24 8l-3-3-5 5-5-5-3 3Z" fill="#FF694B"/></svg>
+                <span class="tech-tile-name">dbt</span>
+              </div>
+              <div class="tech-tile" title="Python">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M15.8 5c-4.3 0-4 1.9-4 1.9v2.8h4.2v.9h-6s-3-.3-3 4.3c0 4.6 2.6 4.4 2.6 4.4h1.6v-2.1s-.1-2.6 2.6-2.6h4.4s2.5 0 2.5-2.4V7.5S21.1 5 15.8 5Zm-2.4 1.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z" fill="#3776AB"/><path d="M16.2 27c4.3 0 4-1.9 4-1.9v-2.8H16v-.9h6s3 .3 3-4.3c0-4.6-2.6-4.4-2.6-4.4h-1.6v2.1s.1 2.6-2.6 2.6h-4.4s-2.5 0-2.5 2.4v4.7S10.9 27 16.2 27Zm2.4-1.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z" fill="#FFD43B"/></svg>
+                <span class="tech-tile-name">Python</span>
+              </div>
+              <div class="tech-tile" title="Trino (Iceberg)">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#DD00A1" stroke-width="2"/><path d="M11 12.5h10M16 12.5v9" stroke="#DD00A1" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="9.2" r="1.4" fill="#DD00A1"/></svg>
+                <span class="tech-tile-name">Trino</span>
+              </div>
+              <div class="tech-tile" title="Amazon Redshift">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 5 25.5 10.5v11L16 27 6.5 21.5v-11L16 5Z" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round"/><path d="M16 5v22M6.5 10.5 16 16l9.5-5.5" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span class="tech-tile-name">Redshift</span>
+              </div>
+              <div class="tech-tile" title="Apache Superset">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M11.5 20.5a4.5 4.5 0 1 1 0-9c3.2 0 5.8 9 9 9a4.5 4.5 0 1 0 0-9c-3.2 0-5.8 9-9 9Z" stroke="#20A7C9" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <span class="tech-tile-name">Superset</span>
+              </div>
+              <div class="tech-tile" title="Power BI">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="7" y="17" width="4.2" height="9" rx="1.2" fill="#D99B52"/><rect x="13.9" y="12" width="4.2" height="14" rx="1.2" fill="#EAB308"/><rect x="20.8" y="6" width="4.2" height="20" rx="1.2" fill="#FDE047"/></svg>
+                <span class="tech-tile-name">Power BI</span>
+              </div>
+              <div class="tech-tile" title="Amplitude">
+                <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(30,97,240,0.18)" stroke="#3B82F6" stroke-width="1.8"/><path d="M11.5 21 16 10l4.5 11M13.2 17.5h5.6" stroke="#60A5FA" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="tech-tile-name">Amplitude</span>
+              </div>
+              <div class="tech-tile" title="Apache Airflow">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 16 10 7l9 3-3 6Zm0 0 9-6-3 9-6-3Zm0 0 6 9-9-3 3-6Zm0 0-9 6 3-9 6 3Z" fill="#017CEE" opacity="0.9"/><circle cx="16" cy="16" r="2.2" fill="#f5efe6"/></svg>
+                <span class="tech-tile-name">Airflow</span>
+              </div>
+              <div class="tech-tile" title="Docker">
+                <svg viewBox="0 0 32 32" fill="none"><rect x="9" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="13.5" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="18" y="12" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><rect x="13.5" y="8" width="3.5" height="3.2" rx=".5" fill="#2496ED"/><path d="M6.5 16.5h17.5c.8 0 1.5-.4 2-1 .8.5 1.3 1.4 1 2.5-.6 2.8-3.2 6-9.2 6-6.2 0-10.3-3-11.3-7.5Z" fill="#2496ED"/></svg>
+                <span class="tech-tile-name">Docker</span>
+              </div>
+              <div class="tech-tile" title="Git">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M26.2 14.9 17.1 5.8a1.5 1.5 0 0 0-2.2 0l-2 2 2.6 2.6a1.9 1.9 0 0 1 2.4 2.4l2.5 2.5a1.9 1.9 0 1 1-1.1 1.1l-2.3-2.3v6.1a1.9 1.9 0 1 1-1.6-.1v-6.2a1.9 1.9 0 0 1-1-2.5L11.8 8.9 5.8 14.9a1.5 1.5 0 0 0 0 2.2l9.1 9.1a1.5 1.5 0 0 0 2.2 0l9.1-9.1a1.5 1.5 0 0 0 0-2.2Z" fill="#F05032"/></svg>
+                <span class="tech-tile-name">Git</span>
+              </div>
+              <div class="tech-tile" title="CleverTap, Excel, Ubuntu, MCP">
+                <span class="tech-tile-more">and more</span>
+              </div>
+            </div>
           </aside>
         </div>
       </div>

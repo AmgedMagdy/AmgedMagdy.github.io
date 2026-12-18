@@ -1356,6 +1356,189 @@ button {
 }
 
 /* ==========================================================================
+   Karim-Style Tech Stack Bento Card (4x3 Rounded Icon Tiles)
+   ========================================================================== */
+.tech-bento {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+}
+
+.tech-bento-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tech-bento-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tech-bento-icon {
+  color: var(--text-muted);
+  display: inline-flex;
+}
+
+.tech-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tech-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 13px;
+  background: rgba(245, 226, 200, 0.035);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.tech-tile:hover {
+  transform: translate(-1.5px, -2.5px);
+  border-color: var(--border-accent);
+  background: var(--bg-surface-hover);
+  box-shadow: 3px 3px 0 rgba(217, 155, 82, 0.22);
+}
+
+.tech-tile svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.tech-tile-name {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+}
+
+.tech-tile:hover .tech-tile-name {
+  color: var(--text-primary);
+}
+
+.tech-tile-more {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Compact Single-Row Projects Marquee
+   ========================================================================== */
+.proj-marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.proj-marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: recScrollLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.proj-marquee-wrap:hover .proj-marquee-row {
+  animation-play-state: paused;
+}
+
+.proj-mini-card {
+  width: 285px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.proj-mini-card:hover {
+  transform: translate(-2px, -3px);
+  border-color: var(--border-accent);
+  box-shadow: 4px 4px 0 rgba(217, 155, 82, 0.22);
+}
+
+.proj-mini-media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0806;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.proj-mini-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: transform 320ms ease, opacity 220ms ease;
+}
+
+.proj-mini-card:hover .proj-mini-media img {
+  transform: scale(1.04);
+  opacity: 1;
+}
+
+.proj-mini-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.proj-mini-title {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin: 8px 0 6px;
+}
+
+.proj-mini-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-marquee-wrap {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .proj-marquee-row {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .tech-bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
    Motion System (Yehia + GrowWithAzab Tactile & Editorial Animations)
    ========================================================================== */
 

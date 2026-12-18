@@ -463,7 +463,8 @@ document.addEventListener('DOMContentLoaded', () => {
       '.oss-card',
       '.dashboard-card',
       '.coffee-tile',
-      '.about-copy, .about-panel',
+      '.about-copy, .about-panel, .tech-bento',
+      '.tech-tile',
       '.contact-card'
     ];
 
