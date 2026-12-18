@@ -24,9 +24,9 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
+          <li><a href="#projects">Work</a></li>
           <li><a href="oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
           <li><a href="ai-tools.html">AI &amp; Data</a></li>
-          <li><a href="#dashboards">Dashboards</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -142,144 +142,384 @@
       </div>
     </section>
 
-    <!-- Earlier Projects (Compact Single-Row Moving Marquee) -->
-    <section class="section rec-section" id="projects">
+    <!-- Featured Work: Karim-Style Horizontal Scroll-Snap Rail -->
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-header" style="margin-bottom: 24px;">
+        <div class="section-header" style="margin-bottom: 20px;">
           <div>
-            <div class="section-kicker">Archive</div>
-            <h2 class="section-title" style="font-size: 1.55rem;">Earlier Projects &amp; Notebooks</h2>
-            <p class="section-subtitle">A few public SQL scripts, Python notebooks, and case studies from along the way. Hover to pause.</p>
+            <div class="section-kicker">Selected Work</div>
+            <h2 class="section-title">
+              Featured <span class="brush-wrap">Work<svg class="brush-svg" viewBox="0 0 110 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 3 80 3 108 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+            </h2>
+            <p class="section-subtitle">Grouped Power BI dashboards, Python analyses, SQL models, and case studies. Scroll horizontally or use the arrows to browse.</p>
           </div>
-          <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile &nearr;</a>
         </div>
-      </div>
 
-      <div class="proj-marquee-wrap">
-        <div class="proj-marquee-row">
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/movs.jpg" alt="Movies Dataset" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~8k rows</span>
-              <h3 class="proj-mini-title">Investigating Movies Dataset</h3>
-              <p class="proj-mini-desc">Cleaned noisy film data in pandas and explored budget, revenue, and rating patterns.</p>
-              <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">Notebook &rarr;</a>
+        <div class="fw-controls-row">
+          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
+            <button type="button" class="filter-btn active" data-filter="all">All (10)</button>
+            <button type="button" class="filter-btn" data-filter="bi">BI &amp; Dashboards (4)</button>
+            <button type="button" class="filter-btn" data-filter="python">Python (3)</button>
+            <button type="button" class="filter-btn" data-filter="sql">SQL (2)</button>
+            <button type="button" class="filter-btn" data-filter="case-study">Case Study (1)</button>
+          </div>
+
+          <div class="fw-arrows">
+            <button type="button" class="fw-arrow-btn" id="fw-prev" aria-label="Scroll projects left">&larr;</button>
+            <button type="button" class="fw-arrow-btn" id="fw-next" aria-label="Scroll projects right">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="fw-rail" id="fw-rail">
+          <!-- 1 (was 6). Retail Sales & Stores BI -->
+          <article class="fw-card" data-category="bi">
+            <div class="fw-media">
+              <img src="dashboardhub/images/contoso.jpg" alt="Retail Sales and Stores BI preview" loading="lazy" />
             </div>
-          </article>
-
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/alxprj.png" alt="ALX Educational Platform Prototype" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">Case Study &middot; ALX</span>
-              <h3 class="proj-mini-title">Educational Platform Prototype</h3>
-              <p class="proj-mini-desc">Group prototype built in ALX Foundations for young African students.</p>
-              <div style="display: flex; gap: 12px;">
-                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link">Video &rarr;</a>
-                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="text-link muted">Slides &nearr;</a>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Retail Sales &amp; Stores BI</h3>
+                <span class="fw-scope">2 reports</span>
+              </div>
+              <p class="fw-desc">Combined retail analytics covering Contoso store performance and Mega Market sales, margins, and regional breakdowns.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Dimensional modeling across store, product, and date tables</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">YoY growth DAX, margin variance, geo-slicing</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Power BI</span>
+                <span class="fw-tool-rect">DAX</span>
+                <span class="fw-tool-rect">Data Modeling</span>
+              </div>
+              <div class="fw-actions">
+                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/contoso.jpg","title":"Contoso Sales & Stores (Power BI)"},{"src":"dashboardhub/images/megamarket.jpg","title":"Mega Market Sales & Ops (Power BI)"}]'>
+                  Inspect 2 reports &nearr;
+                </button>
               </div>
             </div>
           </article>
 
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/medical.jpg" alt="Medical Appointments" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~100k rows</span>
-              <h3 class="proj-mini-title">Medical Appointments No-Shows</h3>
-              <p class="proj-mini-desc">Analyzed 100k patient records to find what drives missed clinic visits.</p>
-              <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">Notebook &rarr;</a>
+          <!-- 2 (was 8). US Bikeshare CLI Explorer -->
+          <article class="fw-card" data-category="python">
+            <div class="fw-media">
+              <img src="images/bikes.jpg" alt="US Bikeshare CLI preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">US Bikeshare CLI Explorer</h3>
+                <span class="fw-scope">3 US cities</span>
+              </div>
+              <p class="fw-desc">Interactive command-line tool analyzing bike-share trip behavior across Chicago, New York City, and Washington.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Modular interactive query pipeline with input validation</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Time-series slicing, descriptive stats, trip aggregation</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Python</span>
+                <span class="fw-tool-rect">Pandas</span>
+                <span class="fw-tool-rect">CLI</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Script &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/bikes.jpg" alt="US Bikeshare" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; 3 US Cities</span>
-              <h3 class="proj-mini-title">Explore US Bikeshare Data</h3>
-              <p class="proj-mini-desc">Interactive CLI exploring Chicago, NYC, and Washington bike-share trips.</p>
-              <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link">Script &rarr;</a>
+          <!-- 3 (was 3). Customer Churn BI Suite -->
+          <article class="fw-card" data-category="bi">
+            <div class="fw-media">
+              <img src="dashboardhub/images/Churn1.jpg" alt="Customer Churn BI Suite preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Customer Churn BI Suite</h3>
+                <span class="fw-scope">4 views</span>
+              </div>
+              <p class="fw-desc">Multi-page executive BI suite tracking customer retention, churn risk segments, contract tenure, and revenue at risk.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Star-schema data modeling and cohort segmentation</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">DAX time intelligence, dynamic KPIs, drill-through</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Power BI</span>
+                <span class="fw-tool-rect">DAX</span>
+                <span class="fw-tool-rect">Power Query</span>
+              </div>
+              <div class="fw-actions">
+                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/Churn1.jpg","title":"Customer Churn BI (View 1)"},{"src":"dashboardhub/images/churn2.jpg","title":"Customer Churn BI (View 2)"},{"src":"dashboardhub/images/churn3.jpg","title":"Customer Churn BI (View 3)"},{"src":"dashboardhub/images/churn4.jpg","title":"Customer Churn BI (View 4)"}]'>
+                  Inspect 4 views &nearr;
+                </button>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/covid.jpg" alt="COVID-19 SQL" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Window Fns</span>
-              <h3 class="proj-mini-title">COVID-19 Data Exploration</h3>
-              <p class="proj-mini-desc">CTEs, joins, temp tables, and views exploring global spread and vaccinations.</p>
-              <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link">SQL Queries &rarr;</a>
+          <!-- 4 (was 1). COVID-19 SQL Exploration -->
+          <article class="fw-card" data-category="sql">
+            <div class="fw-media">
+              <img src="images/covid.jpg" alt="COVID-19 SQL Exploration preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">COVID-19 SQL Exploration</h3>
+                <span class="fw-scope">SQL Analysis</span>
+              </div>
+              <p class="fw-desc">Multi-table SQL analysis tracking infection rates, mortality ratios, and rolling vaccination progress across countries.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Relational exploration structured into reusable views</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Joins, CTEs, Temp Tables, Window Functions, Views</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">SQL</span>
+                <span class="fw-tool-rect">CTEs</span>
+                <span class="fw-tool-rect">Window Functions</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View SQL &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card">
-            <div class="proj-mini-media"><img src="images/housing.jpg" alt="Nashville Housing SQL" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Cleaning</span>
-              <h3 class="proj-mini-title">Nashville Housing Cleaning</h3>
-              <p class="proj-mini-desc">Standardized raw housing tables in SQL for clean downstream reporting.</p>
-              <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link">SQL Script &rarr;</a>
+          <!-- 5 (was 2). Nashville Housing Cleaning -->
+          <article class="fw-card" data-category="sql">
+            <div class="fw-media">
+              <img src="images/housing.jpg" alt="Nashville Housing Cleaning preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Nashville Housing Cleaning</h3>
+                <span class="fw-scope">SQL Cleaning</span>
+              </div>
+              <p class="fw-desc">Transformed messy raw real-estate records into standardized, deduplicated tables ready for downstream BI reporting.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">In-warehouse SQL normalization and deduplication</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Self-joins, string parsing, ROW_NUMBER deduping, Views</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">SQL</span>
+                <span class="fw-tool-rect">Subqueries</span>
+                <span class="fw-tool-rect">Views</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View SQL &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <!-- Duplicate set for seamless infinite loop -->
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/movs.jpg" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~8k rows</span>
-              <h3 class="proj-mini-title">Investigating Movies Dataset</h3>
-              <p class="proj-mini-desc">Cleaned noisy film data in pandas and explored budget, revenue, and rating patterns.</p>
-              <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Notebook &rarr;</a>
+          <!-- 6. Alpha Insight Finder (In collaboration with Yele) -->
+          <article class="fw-card" data-category="bi">
+            <div class="fw-media">
+              <img src="images/dash.png" alt="Alpha Insight Finder preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Alpha Insight Finder</h3>
+                <span class="fw-scope">In collab with Yele</span>
+              </div>
+              <p class="fw-desc">Data-driven insight finder built for francophone African SMEs to guide business and growth decisions through accessible BI.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">SME KPI framework and self-serve reporting design</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Data management, automated dashboards, metric storytelling</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Looker Studio</span>
+                <span class="fw-tool-rect">Dashboards</span>
+                <span class="fw-tool-rect">Yele</span>
+              </div>
+              <div class="fw-actions">
+                <a href="#use-cases" class="fw-pill-btn">Read Use Case &rarr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/alxprj.png" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">Case Study &middot; ALX</span>
-              <h3 class="proj-mini-title">Educational Platform Prototype</h3>
-              <p class="proj-mini-desc">Group prototype built in ALX Foundations for young African students.</p>
-              <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Video &rarr;</a>
+          <!-- 7. Medical Appointments No-Shows -->
+          <article class="fw-card" data-category="python">
+            <div class="fw-media">
+              <img src="images/medical.jpg" alt="Medical Appointments No-Shows preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Medical Appointment No-Shows</h3>
+                <span class="fw-scope">~100k rows</span>
+              </div>
+              <p class="fw-desc">Investigated 100,000+ patient records to uncover which scheduling, demographic, and SMS reminder factors drive missed visits.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Hypothesis-driven EDA with data quality auditing</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Outlier removal, feature engineering, grouped rate analysis</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Python</span>
+                <span class="fw-tool-rect">Pandas</span>
+                <span class="fw-tool-rect">Matplotlib</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Notebook &nearr;</a>
+                <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer" class="fw-pill-btn secondary">Kaggle Data &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/medical.jpg" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; ~100k rows</span>
-              <h3 class="proj-mini-title">Medical Appointments No-Shows</h3>
-              <p class="proj-mini-desc">Analyzed 100k patient records to find what drives missed clinic visits.</p>
-              <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Notebook &rarr;</a>
+          <!-- 8. Momkn Operations Dashboard -->
+          <article class="fw-card" data-category="bi">
+            <div class="fw-media">
+              <img src="dashboardhub/images/momkn.png" alt="Momkn Operations Dashboard preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Momkn Operations Dashboard</h3>
+                <span class="fw-scope">BI Report</span>
+              </div>
+              <p class="fw-desc">Operational BI dashboard built to monitor key transaction flows, service performance, and daily KPI health in one view.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">End-to-end ETL cleanup to executive reporting layer</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Power Query shaping, custom DAX measures, cross-filtering</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Power BI</span>
+                <span class="fw-tool-rect">DAX</span>
+                <span class="fw-tool-rect">Power Query</span>
+              </div>
+              <div class="fw-actions">
+                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/momkn.png","title":"Momkn Operations Dashboard (Power BI)"}]'>
+                  Inspect Dashboard &nearr;
+                </button>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/bikes.jpg" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-accent" style="width: fit-content;">Python &middot; 3 US Cities</span>
-              <h3 class="proj-mini-title">Explore US Bikeshare Data</h3>
-              <p class="proj-mini-desc">Interactive CLI exploring Chicago, NYC, and Washington bike-share trips.</p>
-              <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">Script &rarr;</a>
+          <!-- 9. Movies Dataset Investigation -->
+          <article class="fw-card" data-category="python">
+            <div class="fw-media">
+              <img src="images/movs.jpg" alt="Movies Dataset Investigation preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Movies Dataset Investigation</h3>
+                <span class="fw-scope">~8k rows</span>
+              </div>
+              <p class="fw-desc">End-to-end analysis of roughly 8,000 films examining how budgets, genres, and release timing relate to box-office returns.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">Raw data wrangling followed by exploratory visualization</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">Null imputation, nested string splitting, ROI correlation</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Python</span>
+                <span class="fw-tool-rect">Pandas</span>
+                <span class="fw-tool-rect">NumPy</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Notebook &nearr;</a>
+              </div>
             </div>
           </article>
 
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/covid.jpg" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Window Fns</span>
-              <h3 class="proj-mini-title">COVID-19 Data Exploration</h3>
-              <p class="proj-mini-desc">CTEs, joins, temp tables, and views exploring global spread and vaccinations.</p>
-              <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">SQL Queries &rarr;</a>
+          <!-- 10. Learnify (ALX EdTech Prototype) -->
+          <article class="fw-card" data-category="case-study">
+            <div class="fw-media">
+              <img src="images/learnify.jpg" alt="Learnify EdTech Prototype preview" loading="lazy" />
+            </div>
+            <div class="fw-body">
+              <div class="fw-head">
+                <h3 class="fw-title">Learnify</h3>
+                <span class="fw-scope">ALX Case Study</span>
+              </div>
+              <p class="fw-desc">Collaborative ALX Foundations product prototype designed to improve learning access and engagement for young African students.</p>
+              <div class="fw-specs">
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Methodology</span>
+                  <span class="fw-spec-val">User problem discovery, wireframing, and pitch deck</span>
+                </div>
+                <div class="fw-spec-row">
+                  <span class="fw-spec-label">Techniques</span>
+                  <span class="fw-spec-val">User journey mapping, feature scoping, storytelling</span>
+                </div>
+              </div>
+              <div class="fw-tools">
+                <span class="fw-tool-rect primary">Case Study</span>
+                <span class="fw-tool-rect">Product Design</span>
+                <span class="fw-tool-rect">ALX</span>
+              </div>
+              <div class="fw-actions">
+                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">Watch Video &nearr;</a>
+                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="fw-pill-btn secondary">Slides &nearr;</a>
+              </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <article class="proj-mini-card" aria-hidden="true">
-            <div class="proj-mini-media"><img src="images/housing.jpg" alt="" loading="lazy" /></div>
-            <div class="proj-mini-body">
-              <span class="tag tag-teal" style="width: fit-content;">SQL &middot; Cleaning</span>
-              <h3 class="proj-mini-title">Nashville Housing Cleaning</h3>
-              <p class="proj-mini-desc">Standardized raw housing tables in SQL for clean downstream reporting.</p>
-              <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link" tabindex="-1">SQL Script &rarr;</a>
-            </div>
-          </article>
+    <!-- Use Cases I've Worked On (1-Row Casual Walkthrough Cards) -->
+    <section class="section" id="use-cases">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div>
+            <div class="section-kicker">Behind the Scenes</div>
+            <h2 class="section-title">
+              Use Cases I've <span class="brush-wrap">Worked On<svg class="brush-svg" viewBox="0 0 165 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C46 3 118 3 163 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+            </h2>
+            <p class="section-subtitle">Client data stays private, so here are quick 5-minute walkthroughs of how we designed these, the bumps we hit, and worked examples.</p>
+          </div>
+        </div>
+
+        <div class="uc-carousel" data-usecase-carousel>
+          <div class="uc-row-grid" data-usecase-feed="data/use-cases.json">
+            <p style="color: var(--text-secondary);">Loading use cases...</p>
+          </div>
+          <div class="uc-dots" data-usecase-dots aria-label="Use case pagination"></div>
         </div>
       </div>
     </section>
@@ -587,99 +827,6 @@
       </div>
     </section>
 
-    <!-- Power BI Dashboards Section -->
-    <section class="section" id="dashboards">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Business Intelligence</div>
-            <h2 class="section-title">Power BI Dashboards</h2>
-            <p class="section-subtitle">Interactive reports built with Power Query transformations and DAX. Click any dashboard to inspect full-size.</p>
-          </div>
-          <a href="dashboardhub/dashboards.html" class="btn btn-secondary">Open Full Gallery &rarr;</a>
-        </div>
-
-        <div class="dashboards-grid">
-          <button type="button" class="dashboard-card span-2" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/momkn.png" data-lightbox-title="Momkn Dashboard (Power BI)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/momkn.png" alt="Momkn Power BI Dashboard" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Momkn Dashboard</span>
-              <span class="dashboard-tag">Power BI &middot; DAX</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/contoso.jpg" data-lightbox-title="Contoso Sales & Stores (Power BI)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/contoso.jpg" alt="Contoso Sales and Stores Power BI Dashboard" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Contoso Sales &amp; Stores</span>
-              <span class="dashboard-tag">Retail BI</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/megamarket.jpg" data-lightbox-title="Mega Market (Power BI)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/megamarket.jpg" alt="Mega Market Power BI Dashboard" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Mega Market</span>
-              <span class="dashboard-tag">Sales &amp; Ops</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/Churn1.jpg" data-lightbox-title="Customer Churn Analysis (View 01)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/Churn1.jpg" alt="Customer Churn Analysis Dashboard 1" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Customer Churn #1</span>
-              <span class="dashboard-tag">Retention</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn2.jpg" data-lightbox-title="Customer Churn Analysis (View 02)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/churn2.jpg" alt="Customer Churn Analysis Dashboard 2" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Customer Churn #2</span>
-              <span class="dashboard-tag">Retention</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn3.jpg" data-lightbox-title="Customer Churn Analysis (View 03)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/churn3.jpg" alt="Customer Churn Analysis Dashboard 3" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Customer Churn #3</span>
-              <span class="dashboard-tag">Retention</span>
-            </div>
-          </button>
-
-          <button type="button" class="dashboard-card span-2" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn4.jpg" data-lightbox-title="Customer Churn Analysis (View 04)">
-            <div class="dashboard-thumb">
-              <img src="dashboardhub/images/churn4.jpg" alt="Customer Churn Analysis Dashboard 4" loading="lazy" />
-              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
-            </div>
-            <div class="dashboard-info">
-              <span class="dashboard-name">Customer Churn #4</span>
-              <span class="dashboard-tag">Power BI &middot; Retention</span>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- About, Quote & Coffee Section -->
     <section class="section" id="about">
       <div class="container">
@@ -846,7 +993,7 @@
   <div class="article-modal" id="article-modal" role="dialog" aria-modal="true" aria-label="Open Source Radar dispatch reader">
     <div class="article-sheet">
       <div class="article-sheet-header">
-        <span class="section-kicker" style="margin-bottom: 0;">OSS Radar Dispatch</span>
+        <span class="section-kicker" id="article-modal-kicker" style="margin-bottom: 0;">Dispatch</span>
         <button type="button" class="btn btn-secondary" id="article-modal-close" aria-label="Close article">Close (Esc)</button>
       </div>
       <div id="article-modal-content"></div>

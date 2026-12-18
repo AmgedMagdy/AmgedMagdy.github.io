@@ -1,0 +1,156 @@
+[
+  {
+    "id": "esg-free-diagnostic-swot-audit",
+    "collab": "In collaboration with SustainGRC (LevelUp ESG)",
+    "collabLogo": "images/logos/sustaingrc.jpg",
+    "readTime": "5 min read",
+    "tag": "FastAPI & Analytics Engineering",
+    "title": "Building a Free ESG Diagnostic & SWOT Audit Engine That Turned Visitors Into Clients",
+    "summary": "How we built an innovative free ESG self-assessment product using Python and FastAPI endpoints, aligning closely with frontend and backend teams to turn survey answers into dynamic SWOT audit PDFs.",
+    "tools": ["Python", "FastAPI", "Pandas", "JSON Schema", "PDF QA"],
+    "sections": [
+      {
+        "heading": "The product idea: give companies a free, genuinely useful audit first",
+        "paragraphs": [
+          "Most B2B sustainability platforms ask companies to book a long sales call before showing any value. At LevelUp ESG (now SustainGRC), we flipped that around with a much smarter growth hook: offer a free, fast ESG diagnostic audit.",
+          "A company answers a focused set of questions about their operations, and within seconds they receive a personalized PDF audit report showing their ESG maturity score, a tailored SWOT breakdown, and clear next steps on how we could help them improve. My role was building the analytical brain behind that experience."
+        ]
+      },
+      {
+        "heading": "FastAPI, frontend & backend alignment, and reviewing every PDF",
+        "paragraphs": [
+          "This was never a solo notebook exercise. I spent a lot of time on thorough alignment calls with both the backend and frontend engineers so every piece fit together cleanly: what question IDs the frontend captured, what payload shape the backend forwarded, and what exact SWOT and score structure the PDF generator expected back.",
+          "I built the calculation and SWOT scoring logic in Python and exposed it through clean FastAPI endpoints. Whenever a user finished the assessment, the backend hit our FastAPI service, which validated the incoming answers, computed weighted pillar scores and SWOT insights, and returned a strict JSON response.",
+          "My job did not stop at returning 200 OK. Once the backend wired our JSON into the dynamic PDF template, I reviewed the rendered PDF outputs end to end to catch rounding quirks, text overflows, or mismatched pillar labels before real companies ever saw them."
+        ]
+      },
+      {
+        "heading": "Worked example: FastAPI SWOT scoring contract (100% synthetic)",
+        "paragraphs": [
+          "Since client assessments are confidential, here is a synthetic example for a fictional company called Nile Roasters Co. showing how the FastAPI endpoint receives raw answers and hands back a clean, PDF-ready JSON payload."
+        ],
+        "exampleLabel": "Synthetic FastAPI Endpoint Contract (Nile Roasters Co.)",
+        "exampleCode": "# POST /api/v1/esg-audit/score (Backend -> Analytics Service)\n{\n  \"company_id\": \"sample_nile_roasters\",\n  \"answers\": [\n    { \"question_id\": \"ENV_01\", \"response\": \"monthly_metered\" },\n    { \"question_id\": \"SOC_04\", \"response\": \"annual_safety_audit\" },\n    { \"question_id\": \"GOV_02\", \"response\": \"not_applicable\" }\n  ]\n}\n\n# 200 OK JSON Response (Analytics Service -> Backend PDF Builder)\n{\n  \"overall_score\": 71.5,\n  \"maturity_band\": \"Established\",\n  \"pillars\": { \"environmental\": 68.0, \"social\": 76.0, \"governance\": 70.5 },\n  \"swot\": {\n    \"strengths\": [\"Consistent monthly utility tracking across sites\"],\n    \"weaknesses\": [\"No formal supplier sustainability checklist yet\"],\n    \"opportunities\": [\"Quick-win energy audit to cut utility spend\"],\n    \"threats\": [\"Upcoming export-market ESG disclosure rules\"]\n  }\n}"
+      },
+      {
+        "heading": "Mistakes we hit (and how we solved them)",
+        "paragraphs": [
+          "Early versions tied calculation rules directly to raw spreadsheet headers and assumed every company answered every single question. In reality, people skipped items or chose 'Not Applicable', which skewed scores and occasionally sent missing keys that broke the PDF template.",
+          "We fixed that by decoupling the question bank and SWOT rules into clean versioned JSON/CSV lookups, re-weighting denominators dynamically for N/A responses, and enforcing Pydantic / JSON schema validation right inside FastAPI so the backend never received a malformed payload."
+        ]
+      },
+      {
+        "heading": "A note of gratitude & what shipped",
+        "paragraphs": [
+          "Stack: Python, FastAPI, Pandas, Pydantic / JSON Schema, and end-to-end PDF output QA.",
+          "A huge tribute goes to Dr. Don Liyanage, who was my manager and mentor throughout this period. Working closely with him taught me how to think beyond scripts and design reliable, explainable data products that engineers and business stakeholders can both trust.",
+          "Expected output: an automated, free ESG diagnostic product that turned manual consulting audits into instant dynamic PDF reports, giving prospective clients immediate clarity and opening the door to deeper platform adoption."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "esg-carbon-emission-calculator",
+    "collab": "In collaboration with SustainGRC (LevelUp ESG)",
+    "collabLogo": "images/logos/sustaingrc.jpg",
+    "readTime": "5 min read",
+    "tag": "Carbon Math & FastAPI",
+    "title": "From Audit to Action: Engineering an ESG Carbon Emission Calculator & Reduction Planner",
+    "summary": "The natural next step after the free audit: building a FastAPI-powered carbon footprint calculator driven by ESG expert rules and official conversion factors to generate tailored reduction plans.",
+    "tools": ["Python", "FastAPI", "Parquet", "GHG Protocol", "DEFRA Factors"],
+    "sections": [
+      {
+        "heading": "The next step after the free audit",
+        "paragraphs": [
+          "Once a company saw their free ESG diagnostic PDF, the very next question was always: 'Okay, how big is our actual carbon footprint, and what should our reduction plan look like?'",
+          "That is where the ESG Carbon Emission Calculator came in. Working directly off rules defined by ESG domain experts and official 2023 conversion factor datasets, I built a Python calculation service that takes a company's operational emission inputs (electricity, fuel, heating, business operations) and outputs both their standardized carbon footprint and a structured action plan."
+        ]
+      },
+      {
+        "heading": "Methodology: turning expert GHG rules into a fast API",
+        "paragraphs": [
+          "Carbon accounting looks simple on paper (Activity Quantity multiplied by Emission Factor), until you meet real-world company data. One facility reports electricity in MWh, another in kWh; one fleet logs diesel in US gallons, another in liters; and conversion factors change every single year.",
+          "To keep calculations auditable and fast, we stored the cleaned conversion factor tables in Parquet, built a deterministic unit-normalization registry in Python, and served the calculation engine over FastAPI endpoints so the backend could pass user inputs and receive Scope 1 and Scope 2 totals plus prioritized reduction recommendations in milliseconds."
+        ]
+      },
+      {
+        "heading": "Worked example: unit normalization & action plan output (100% synthetic)",
+        "paragraphs": [
+          "Here is a 100% synthetic sample for our fictional coffee roastery, Nile Roasters Co., showing why unit normalization before factor lookup is critical and what the FastAPI response hands back to power the user's reduction plan."
+        ],
+        "exampleLabel": "Synthetic Carbon Calculation & Plan Output (Nile Roasters Co.)",
+        "exampleCode": "# Step 1: Normalize mixed inputs -> metric base units\ndiesel_liters = 500_gal_us * 3.78541       # 1,892.71 L (avoiding a 3.78x error!)\npower_kwh     = 12_MWh * 1000              # 12,000 kWh\n\n# Step 2: Apply versioned DEFRA/DESNZ factors (factor_year = 2023)\nscope1_kg = 1892.71 * 2.54602              # 4,818.88 kg CO2e\nscope2_kg = 12000.0 * 0.21233              # 2,547.96 kg CO2e\n\n# Step 3: FastAPI JSON Response -> Footprint + Tailored Plan\n{\n  \"factor_year\": \"defra_2023\",\n  \"emissions_tco2e\": { \"scope_1\": 4.82, \"scope_2\": 2.55, \"total\": 7.37 },\n  \"top_driver\": \"Mobile Combustion (65.4% of total)\",\n  \"recommended_plan\": [\n    \"Optimize delivery routing to cut Scope 1 diesel usage by 15%\",\n    \"Switch roastery electricity tariff to a verified renewable provider\"\n  ]\n}"
+      },
+      {
+        "heading": "Mistakes we caught early (and how we fixed them)",
+        "paragraphs": [
+          "Our first prototype accepted free-text unit labels and did not stamp a factor year on the output. That created two subtle risks: mismatched units silently producing wrong totals, and no audit trail if conversion factors updated the next year.",
+          "We solved both by locking unit inputs to an explicit conversion registry, binding every calculation to a versioned Parquet factor table, and validating request/response schemas directly in FastAPI with backend and frontend teams aligned on the exact fields."
+        ]
+      },
+      {
+        "heading": "Mentorship, tools & expected output",
+        "paragraphs": [
+          "Stack: Python, FastAPI, Pandas, Parquet, and GHG Protocol / DEFRA conversion factor tables.",
+          "Once again, I owe huge credit to Dr. Don Liyanage for his mentorship and sharp engineering guidance across both ESG products. He pushed us to treat every calculation as an auditable, production-grade data product rather than a one-off script.",
+          "Expected output: a fast, reproducible carbon calculator API that turns raw operational inputs into verified CO2e footprints and clear reduction plans, turning sustainability reporting from a guessing game into a concrete roadmap."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ventureble-caribbean-insights-product",
+    "collab": "In collaboration with Yele (for Ventureble)",
+    "collabLogo": "images/logos/yele.jpg",
+    "readTime": "5 min read",
+    "tag": "Product Management & Analytics",
+    "title": "From Analyst POC to Closed Deal: Building Ventureble's 9-Tab Caribbean Insights Platform",
+    "summary": "How I wore both the Product Owner and Lead Analyst hats to pitch a homepage POC, lead 3 analysts and 1 product designer in tab-by-tab sprints, and ship a 9-page Caribbean market landscape in Looker Studio.",
+    "tools": ["Product Ownership", "Looker Studio", "Data Governance", "Sprint Delivery", "Web Scraping"],
+    "sections": [
+      {
+        "heading": "Stage 1: Starting with a one-page analyst POC",
+        "paragraphs": [
+          "This project did not start with a big client brief. It started with a small proof of concept. As an analyst, I built a single homepage dashboard prototype to convince our startup founder that we could package regional market intelligence as a real product, both for internal decisions and as a service we could pitch to other startups.",
+          "Having something visual and clickable changed the conversation immediately. Instead of talking in theory about 'data services', we started reaching out to other startups with the live POC in hand. That is how Ventureble came in asking for a deep regional landscape across Caribbean countries."
+        ]
+      },
+      {
+        "heading": "Stage 2: Wearing the Product Owner hat with 3 analysts & 1 designer",
+        "paragraphs": [
+          "Once Ventureble liked the POC, the scope grew into a full 9-tab regional platform grouped into four chapters: Key Market Insights (Market Overview, Segmentation, Digital Connectivity), Economy & Finance (Living Standards, Consumer & Financial Behaviors), Labor Force (Employment, Gender Equality), and External Challenges & Drivers (Environmental Impact, Renewable Energy & Green Tech).",
+          "To keep five people moving without chaos, I ran the delivery in tight sprints where each sprint aimed to finalize one complete dashboard tab. Every tab followed a clear assembly line: the three analysts scraped public regional data, validated it against secondary sources, applied data governance rules (consistent country naming, year alignment, source logging), stored the clean tables, connected them to Looker Studio, and built the right charts. We peer-reviewed each other's numbers before anything moved forward."
+        ]
+      },
+      {
+        "heading": "Stage 3: The golden rule with our product designer",
+        "paragraphs": [
+          "Once a tab passed data and peer review, I sat down with our product designer. We agreed on one simple boundary that made the collaboration click: he never changed the chart type or touched the underlying metric logic, because those were chosen for analytical accuracy. Instead, he revamped how we told the story: visual hierarchy, whitespace, section flow, and plain-language callouts.",
+          "After each design pass, I reviewed the tab with him to make sure no nuance got lost in translation. Once approved, we shared the sprint update with stakeholders and gathered targeted feedback on specific tabs instead of waiting until the very end."
+        ]
+      },
+      {
+        "heading": "Worked example: our tab-sprint governance contract (100% synthetic)",
+        "paragraphs": [
+          "When three analysts scrape data from different international sources (World Bank, telecom regulators, energy agencies) across multiple Caribbean nations, tiny naming or year mismatches will quietly break Looker Studio filters. Below is a synthetic example of the governance spec and sprint checklist we used before any tab was allowed into design review."
+        ],
+        "exampleLabel": "Synthetic Tab-Sprint Governance Spec (Fictional Islandia Sample)",
+        "exampleCode": "# Standardized Country + Indicator Schema (Synthetic Example)\ncountry_iso | country_name | indicator_group | metric_name        | year | value | source_url\nISL_01      | Islandia N.  | connectivity    | internet_pen_pct   | 2024 | 78.4  | reg_stats_2024\nISL_02      | Islandia S.  | connectivity    | internet_pen_pct   | 2024 | 64.1  | reg_stats_2024\n\n# Sprint Definition of Done (per Dashboard Tab)\n[x] 1. Scrape & log primary source URL + reporting year per country\n[x] 2. Normalize ISO country keys & flag missing island data as NULL (never 0)\n[x] 3. Peer-review SQL/sheet formulas & chart selection with lead analyst\n[x] 4. Product designer storytelling pass (layout & narrative only, no chart swaps)\n[x] 5. PO approval -> Stakeholder async review -> Lock tab"
+      },
+      {
+        "heading": "Stage 4: Final showcase, client modifications & closing the deal",
+        "paragraphs": [
+          "When all sprints wrapped, we sat down with the Ventureble team to walk through the complete 9-tab landscape end to end. Because stakeholders had already seen incremental sprint updates, there were no big surprises. They asked for a focused round of modifications, we turned those around cleanly, and we finalized and closed the deal.",
+          "Looking back, this project was a turning point for me: it showed me how much I enjoy sitting right at the intersection of product ownership, analytics, design collaboration, and turning raw data into something a client actually wants to buy."
+        ]
+      },
+      {
+        "heading": "Tools used & expected output",
+        "paragraphs": [
+          "Stack: Google Looker Studio, web scraping & validation workflows, structured governance sheets, peer-review checklists, and sprint-based PM delivery.",
+          "Expected output: a polished, client-ready 9-tab market intelligence product covering demographics, digital connectivity, financial behavior, labor, and green energy across the Caribbean, delivered on schedule with zero data-integrity compromises."
+        ]
+      }
+    ]
+  }
+]

@@ -40,8 +40,73 @@ document.addEventListener('DOMContentLoaded', () => {
           const matches = selected === 'all' || categories.includes(selected);
           card.classList.toggle('hidden', !matches);
         });
+
+        const rail = document.getElementById('fw-rail');
+        if (rail) rail.scrollTo({ left: 0, behavior: 'smooth' });
       });
     });
+  }
+
+  // 2b. Unified Work Archive Tabs (Dashboards vs Notebooks & SQL)
+  const archiveTabs = document.querySelectorAll('[data-archive-tab]');
+  const archivePanels = document.querySelectorAll('[data-archive-panel]');
+
+  if (archiveTabs.length && archivePanels.length) {
+    archiveTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-archive-tab');
+        archiveTabs.forEach((t) => {
+          const isSelected = t === tab;
+          t.classList.toggle('active', isSelected);
+          t.setAttribute('aria-selected', String(isSelected));
+        });
+        archivePanels.forEach((panel) => {
+          panel.classList.toggle('active', panel.getAttribute('data-archive-panel') === target);
+        });
+      });
+    });
+  }
+
+  // 2c. Featured Work Horizontal Rail Controls + Scroll-Driven Box Motion
+  const fwRail = document.getElementById('fw-rail');
+  const fwPrev = document.getElementById('fw-prev');
+  const fwNext = document.getElementById('fw-next');
+
+  if (fwRail && fwPrev && fwNext) {
+    const getStep = () => {
+      const firstVisible = fwRail.querySelector('.fw-card:not(.hidden)');
+      return firstVisible ? firstVisible.getBoundingClientRect().width + 22 : 780;
+    };
+
+    fwPrev.addEventListener('click', () => {
+      fwRail.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+
+    fwNext.addEventListener('click', () => {
+      fwRail.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const updateRailCardMotion = () => {
+      if (reduceMotion) return;
+      const railRect = fwRail.getBoundingClientRect();
+      const cards = fwRail.querySelectorAll('.fw-card:not(.hidden)');
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        // 0 when aligned at start of rail, grows as card moves left or right out of focus
+        const offset = (rect.left - railRect.left) / Math.max(railRect.width, 1);
+        const dist = Math.min(1, Math.abs(offset));
+        const scale = 1 - dist * 0.055;
+        const liftY = dist * 8;
+        const opacity = 1 - dist * 0.28;
+        card.style.transform = `translateY(${liftY.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+        card.style.opacity = opacity.toFixed(3);
+      });
+    };
+
+    fwRail.addEventListener('scroll', () => requestAnimationFrame(updateRailCardMotion), { passive: true });
+    window.addEventListener('resize', updateRailCardMotion, { passive: true });
+    updateRailCardMotion();
   }
 
   // 3. Grouped Lightbox Modal (supports Dashboards & Coffee photos independently)
@@ -55,16 +120,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeGroup = [];
   let currentIndex = -1;
 
-  function openLightbox(group, index) {
-    if (!lightbox || !lightboxImg || !group[index]) return;
-    activeGroup = group;
+  function openLightboxItems(items, index) {
+    if (!lightbox || !lightboxImg || !items[index]) return;
+    activeGroup = items;
     currentIndex = index;
-    const el = group[index];
-    lightboxImg.src = el.getAttribute('data-lightbox-src');
-    lightboxImg.alt = el.getAttribute('data-lightbox-title') || 'Image preview';
+    const item = items[index];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title || 'Image preview';
     if (lightboxCaption) {
-      const title = el.getAttribute('data-lightbox-title') || '';
-      lightboxCaption.textContent = `${title} (${index + 1}/${group.length})`;
+      lightboxCaption.textContent = `${item.title || ''} (${index + 1}/${items.length})`;
     }
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -79,22 +143,42 @@ document.addEventListener('DOMContentLoaded', () => {
   function stepLightbox(delta) {
     if (!activeGroup.length) return;
     const nextIdx = (currentIndex + delta + activeGroup.length) % activeGroup.length;
-    openLightbox(activeGroup, nextIdx);
+    openLightboxItems(activeGroup, nextIdx);
   }
 
   if (lightbox) {
+    // Support single-image grouped triggers (e.g. Coffee Log, full Dashboards page)
     const allTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
     const groupsMap = new Map();
 
     allTriggers.forEach((el) => {
       const groupName = el.getAttribute('data-lightbox-group') || 'default';
       if (!groupsMap.has(groupName)) groupsMap.set(groupName, []);
-      groupsMap.get(groupName).push(el);
+      groupsMap.get(groupName).push({
+        el,
+        src: el.getAttribute('data-lightbox-src'),
+        title: el.getAttribute('data-lightbox-title') || ''
+      });
     });
 
     groupsMap.forEach((groupList) => {
-      groupList.forEach((trigger, idx) => {
-        trigger.addEventListener('click', () => openLightbox(groupList, idx));
+      const items = groupList.map(({ src, title }) => ({ src, title }));
+      groupList.forEach(({ el }, idx) => {
+        el.addEventListener('click', () => openLightboxItems(items, idx));
+      });
+    });
+
+    // Support grouped multi-view dashboard project cards (data-lightbox-gallery JSON)
+    document.querySelectorAll('[data-lightbox-gallery]').forEach((el) => {
+      el.addEventListener('click', () => {
+        try {
+          const items = JSON.parse(el.getAttribute('data-lightbox-gallery'));
+          if (Array.isArray(items) && items.length) {
+            openLightboxItems(items, 0);
+          }
+        } catch {
+          // ignore malformed gallery JSON
+        }
       });
     });
 
@@ -130,6 +214,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openArticle(post) {
     if (!articleModal || !articleContent || !post) return;
+    const modalKicker = document.getElementById('article-modal-kicker');
+    if (modalKicker) modalKicker.textContent = 'OSS Radar Dispatch';
 
     const tagsHtml = (post.tags || [])
       .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
@@ -271,6 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openAiPost(post) {
     if (!articleModal || !articleContent || !post) return;
+    const modalKicker = document.getElementById('article-modal-kicker');
+    if (modalKicker) modalKicker.textContent = 'AI & Data Tweak';
 
     const tagsHtml = (post.tags || [])
       .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
@@ -417,6 +505,231 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   }
 
+  // 5b. Use Cases I've Worked On — JSON Loader & 5-Minute Article Reader
+  const ucFeedEl = document.querySelector('[data-usecase-feed]');
+
+  function openUseCaseArticle(item) {
+    if (!articleModal || !articleContent || !item) return;
+    const modalKicker = document.getElementById('article-modal-kicker');
+    if (modalKicker) modalKicker.textContent = 'Use Case Walkthrough';
+
+    const toolsHtml = (item.tools || [])
+      .map((t, i) => `<span class="fw-tool-rect${i === 0 ? ' primary' : ''}">${escapeHtml(t)}</span>`)
+      .join('');
+
+    const sectionsHtml = (item.sections || [])
+      .map((sec) => {
+        const paras = (sec.paragraphs || [])
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('');
+        const example = sec.exampleCode
+          ? `
+            <div class="snippet-box" style="margin-top: 12px; margin-bottom: 14px;">
+              <div class="snippet-header">
+                <span class="snippet-label">${escapeHtml(sec.exampleLabel || 'Worked Example (Synthetic)')}</span>
+                <span class="uc-sample-note" style="margin-top: 0;">Synthetic sample</span>
+              </div>
+              <pre class="snippet-pre">${escapeHtml(sec.exampleCode)}</pre>
+            </div>
+          `
+          : '';
+        return `
+          <div class="uc-article-section">
+            <h3>${escapeHtml(sec.heading)}</h3>
+            ${paras}
+            ${example}
+          </div>
+        `;
+      })
+      .join('');
+
+    articleContent.innerHTML = `
+      <div class="uc-badges" style="margin-bottom: 12px;">
+        <span class="uc-collab-pill">
+          <img src="${escapeHtml(item.collabLogo)}" alt="" />
+          ${escapeHtml(item.collab)}
+        </span>
+        <span class="uc-read-time">${escapeHtml(item.readTime || '5 min read')} &middot; ${escapeHtml(item.tag || '')}</span>
+      </div>
+      <h2>${escapeHtml(item.title)}</h2>
+      <div class="fw-tools" style="margin: 14px 0 8px;">
+        ${toolsHtml}
+      </div>
+      <div class="article-sheet-body">
+        ${sectionsHtml}
+      </div>
+    `;
+
+    articleModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (ucFeedEl) {
+    const dataUrl = ucFeedEl.getAttribute('data-usecase-feed');
+    fetch(dataUrl)
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load use cases');
+        return res.json();
+      })
+      .then((items) => {
+        ucFeedEl.innerHTML = '';
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'uc-card';
+
+          const toolsHtml = (item.tools || [])
+            .slice(0, 4)
+            .map((t, i) => `<span class="fw-tool-rect${i === 0 ? ' primary' : ''}">${escapeHtml(t)}</span>`)
+            .join('');
+
+          card.innerHTML = `
+            <div>
+              <div class="uc-badges">
+                <span class="uc-collab-pill">
+                  <img src="${escapeHtml(item.collabLogo)}" alt="" />
+                  ${escapeHtml(item.collab)}
+                </span>
+                <span class="uc-read-time">${escapeHtml(item.readTime || '5 min read')}</span>
+              </div>
+              <h3 class="uc-title">${escapeHtml(item.title)}</h3>
+              <p class="uc-lead" style="margin-top: 8px;">${escapeHtml(item.summary)}</p>
+            </div>
+            <div class="uc-card-foot">
+              <div class="fw-tools">${toolsHtml}</div>
+              <button type="button" class="fw-pill-btn" data-read-uc="${escapeHtml(item.id)}">
+                Read Walkthrough &rarr;
+              </button>
+            </div>
+          `;
+
+          const readBtn = card.querySelector('[data-read-uc]');
+          if (readBtn) {
+            readBtn.addEventListener('click', () => openUseCaseArticle(item));
+          }
+
+          ucFeedEl.appendChild(card);
+        });
+
+        // Wire 2-up carousel dot pagination & gentle auto-scroll
+        const ucCarousel = ucFeedEl.closest('[data-usecase-carousel]');
+        const ucDotsWrap = ucCarousel ? ucCarousel.querySelector('[data-usecase-dots]') : null;
+        const cards = Array.from(ucFeedEl.querySelectorAll('.uc-card'));
+
+        if (ucDotsWrap && cards.length > 1) {
+          let currentIndex = 0;
+          let autoTimer = null;
+          let isPaused = false;
+          let scrollSyncTimer = null;
+
+          function getVisibleCount() {
+            return window.innerWidth <= 820 ? 1 : 2;
+          }
+
+          function getStopCount() {
+            return Math.max(1, cards.length - getVisibleCount() + 1);
+          }
+
+          function setActiveDot(index) {
+            const dots = ucDotsWrap.querySelectorAll('.uc-dot');
+            dots.forEach((dot, i) => {
+              const active = i === index;
+              dot.classList.toggle('active', active);
+              dot.setAttribute('aria-current', active ? 'true' : 'false');
+            });
+          }
+
+          function scrollToStop(index) {
+            const stops = getStopCount();
+            currentIndex = ((index % stops) + stops) % stops;
+            const targetCard = cards[currentIndex];
+            if (targetCard) {
+              const left = targetCard.offsetLeft - ucFeedEl.offsetLeft;
+              ucFeedEl.scrollTo({ left, behavior: 'smooth' });
+            }
+            setActiveDot(currentIndex);
+          }
+
+          function buildDots() {
+            const stops = getStopCount();
+            if (currentIndex >= stops) currentIndex = stops - 1;
+            ucDotsWrap.innerHTML = '';
+            for (let i = 0; i < stops; i += 1) {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'uc-dot' + (i === currentIndex ? ' active' : '');
+              dot.setAttribute('aria-label', `Show use cases slide ${i + 1}`);
+              dot.setAttribute('aria-current', i === currentIndex ? 'true' : 'false');
+              dot.addEventListener('click', () => {
+                scrollToStop(i);
+                restartAuto();
+              });
+              ucDotsWrap.appendChild(dot);
+            }
+          }
+
+          function restartAuto() {
+            if (autoTimer) clearInterval(autoTimer);
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced || getStopCount() <= 1) return;
+            autoTimer = setInterval(() => {
+              const modalOpen = articleModal && articleModal.classList.contains('open');
+              if (isPaused || modalOpen || document.hidden) return;
+              scrollToStop(currentIndex + 1);
+            }, 5000);
+          }
+
+          ucFeedEl.addEventListener(
+            'scroll',
+            () => {
+              if (scrollSyncTimer) clearTimeout(scrollSyncTimer);
+              scrollSyncTimer = setTimeout(() => {
+                const stops = getStopCount();
+                let closest = 0;
+                let minDist = Infinity;
+                for (let i = 0; i < stops; i += 1) {
+                  const targetLeft = cards[i].offsetLeft - ucFeedEl.offsetLeft;
+                  const dist = Math.abs(ucFeedEl.scrollLeft - targetLeft);
+                  if (dist < minDist) {
+                    minDist = dist;
+                    closest = i;
+                  }
+                }
+                currentIndex = closest;
+                setActiveDot(currentIndex);
+              }, 80);
+            },
+            { passive: true }
+          );
+
+          if (ucCarousel) {
+            ucCarousel.addEventListener('mouseenter', () => {
+              isPaused = true;
+            });
+            ucCarousel.addEventListener('mouseleave', () => {
+              isPaused = false;
+            });
+            ucCarousel.addEventListener('focusin', () => {
+              isPaused = true;
+            });
+            ucCarousel.addEventListener('focusout', () => {
+              isPaused = false;
+            });
+          }
+
+          window.addEventListener('resize', () => {
+            buildDots();
+            restartAuto();
+          });
+
+          buildDots();
+          restartAuto();
+        }
+      })
+      .catch(() => {
+        ucFeedEl.innerHTML = '<p style="color: var(--text-secondary);">Unable to load use cases right now.</p>';
+      });
+  }
+
   // 6. Scroll Progress Bar + Staggered Scroll Reveals + Brush Draw-On
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -460,6 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '.collab-tile',
       '.section-header',
       '.project-card',
+      '.bento-work-card',
       '.oss-card',
       '.dashboard-card',
       '.coffee-tile',
