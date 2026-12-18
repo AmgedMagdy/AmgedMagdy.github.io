@@ -4,30 +4,30 @@
    ========================================================================== */
 
 :root {
-  /* Palette: Rich Dark Roast Coffee + Precision Fintech */
-  --bg-base: #1b1410;
-  --bg-surface: #251c16;
-  --bg-surface-hover: #2f241c;
-  --bg-elevated: #382b22;
-  --bg-glass: rgba(27, 20, 16, 0.88);
+  /* Palette: Warm Medium-Dark Roast Coffee + Precision Fintech */
+  --bg-base: #241b15;
+  --bg-surface: #30241c;
+  --bg-surface-hover: #3b2d23;
+  --bg-elevated: #463529;
+  --bg-glass: rgba(36, 27, 21, 0.88);
 
   /* Borders */
-  --border-subtle: rgba(245, 226, 200, 0.11);
-  --border-medium: rgba(245, 226, 200, 0.19);
-  --border-accent: rgba(217, 155, 82, 0.45);
+  --border-subtle: rgba(248, 232, 210, 0.13);
+  --border-medium: rgba(248, 232, 210, 0.22);
+  --border-accent: rgba(229, 168, 93, 0.52);
 
   /* Text */
-  --text-primary: #f5efe6;
-  --text-secondary: #b5a79a;
-  --text-muted: #7f7165;
+  --text-primary: #faf5ee;
+  --text-secondary: #cbbdb0;
+  --text-muted: #968577;
 
   /* Accents: Caramel Crema Gold + Fintech Ledger Emerald */
-  --accent: #d99b52;
-  --accent-soft: rgba(217, 155, 82, 0.13);
+  --accent: #e5a85d;
+  --accent-soft: rgba(229, 168, 93, 0.16);
   --accent-secondary: #34d399;
-  --accent-secondary-soft: rgba(52, 211, 153, 0.12);
-  --accent-warm: #e6b87d;
-  --accent-warm-soft: rgba(230, 184, 125, 0.13);
+  --accent-secondary-soft: rgba(52, 211, 153, 0.14);
+  --accent-warm: #f0c48a;
+  --accent-warm-soft: rgba(240, 196, 138, 0.16);
 
   /* Typography */
   --font-heading: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -60,6 +60,9 @@ html {
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-base);
+  background-image: url('../../images/doodles-bg.svg');
+  background-size: 640px 640px;
+  background-repeat: repeat;
   color: var(--text-primary);
   line-height: 1.65;
   font-size: 16px;
@@ -290,7 +293,18 @@ button {
   justify-content: center;
 }
 
+.portrait-cutout::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 52% 52%, var(--bg-base) 48%, transparent 78%);
+}
+
 .portrait-cutout img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
   display: block;
@@ -298,6 +312,7 @@ button {
 
 .portrait-sticker {
   position: absolute;
+  z-index: 2;
   right: 6px;
   bottom: 24%;
   transform: rotate(-7deg);
