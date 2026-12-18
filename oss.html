@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSS Radar | Amgad's Space</title>
+  <meta name="description" content="Daily dispatches on rising open-source tools, GitHub breakouts, F-Droid releases, and community-driven software replacing proprietary suites." />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>amgad.magdy</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="dashboardhub/dashboards.html">Dashboards</a></li>
+          <li><a href="oss.html" class="active nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
+          <li><a href="ai-tools.html">AI &amp; Data</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-bottom: 44px;">
+      <div class="container">
+        <div class="hero-eyebrow">Open Source Radar &middot; Daily Dispatches</div>
+        <h1 class="hero-title">
+          Open Source Radar.<br />
+          <span>Tracking the tools quietly replacing proprietary software.</span>
+        </h1>
+        <p class="hero-lead">
+          A running log of breakout GitHub releases, F-Droid apps, and open-source suites. Each note looks at what a tool replaces, why people are switching, and how the community is picking it up. Powered by <strong>data/oss-posts.json</strong> so new dispatches can be published daily.
+        </p>
+        <div class="hero-cta">
+          <a href="index.html" class="btn btn-secondary">&larr; Back to Home</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Dispatches</div>
+            <h2 class="section-title">Recent Releases &amp; Trends</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter dispatches by category">
+            <button type="button" class="filter-btn active" data-oss-filter="all">All</button>
+            <button type="button" class="filter-btn" data-oss-filter="creative">Creative &amp; Desktop</button>
+            <button type="button" class="filter-btn" data-oss-filter="mobile">Mobile &amp; Privacy</button>
+            <button type="button" class="filter-btn" data-oss-filter="productivity">Productivity &amp; Docs</button>
+            <button type="button" class="filter-btn" data-oss-filter="data-dev">Data &amp; DevTools</button>
+          </div>
+        </div>
+
+        <div class="oss-grid" data-oss-feed="data/oss-posts.json">
+          <p style="color: var(--text-secondary);">Loading dispatches...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; Amgad Magdy</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ai-tools.html">AI &amp; Data</a>
+        <a href="about.html">About</a>
+        <a href="dashboardhub/dashboards.html">Dashboards</a>
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal -->
+  <div class="article-modal" id="article-modal" role="dialog" aria-modal="true" aria-label="Open Source Radar dispatch reader">
+    <div class="article-sheet">
+      <div class="article-sheet-header">
+        <span class="section-kicker" style="margin-bottom: 0;">OSS Radar Dispatch</span>
+        <button type="button" class="btn btn-secondary" id="article-modal-close" aria-label="Close article">Close (Esc)</button>
+      </div>
+      <div id="article-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>

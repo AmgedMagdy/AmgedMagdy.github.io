@@ -1,215 +1,875 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amgad's Space</title>
+  <meta name="description" content="Amgad Magdy. Product analytics, analytics engineering, open-source radar, and coffee." />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-<html>
-	<head>
-		<title>Amged's Workspace - Data Projects</title>
-		<link rel="icon" type="image/x-icon" href="/images/favicon (1).ico">
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>amgad.magdy</span>
+      </a>
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#projects" class="active">Projects</a></li>
+          <li><a href="#dashboards">Dashboards</a></li>
+          <li><a href="oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
+          <li><a href="ai-tools.html">AI &amp; Data</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>This is<br />
-						Amged Magdy Workspace</h1>
-						<p>Engineer| Data Science Enthusiast| Teaching kids in the remaining time. This is where I post my latest data analysis projects mainly using <strong>Python, Power BI, SQL, MS Excel. </strong> <a href="https://github.com/AmgedMagdy" target= "_blank">@AmgedMagdy</a> for Github<br />
-						and <a href="https://www.linkedin.com/in/amgedmmohamed/" target= "_blank">@amgedmmohamed</a> for my Linkedin account .</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+      <div class="nav-actions">
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Amged's Workspace
-						</a>
-					</header>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-split">
+          <div style="position: relative;">
+            <svg class="doodle-dots" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.2" fill="#d99b52"/><circle cx="24" cy="8" r="2.2" fill="#d99b52"/><circle cx="40" cy="8" r="2.2" fill="#d99b52"/><circle cx="56" cy="8" r="2.2" fill="#d99b52"/>
+              <circle cx="8" cy="24" r="2.2" fill="#d99b52"/><circle cx="24" cy="24" r="2.2" fill="#d99b52"/><circle cx="40" cy="24" r="2.2" fill="#d99b52"/><circle cx="56" cy="24" r="2.2" fill="#d99b52"/>
+              <circle cx="8" cy="40" r="2.2" fill="#d99b52"/><circle cx="24" cy="40" r="2.2" fill="#d99b52"/><circle cx="40" cy="40" r="2.2" fill="#d99b52"/><circle cx="56" cy="40" r="2.2" fill="#d99b52"/>
+              <circle cx="8" cy="56" r="2.2" fill="#d99b52"/><circle cx="24" cy="56" r="2.2" fill="#d99b52"/><circle cx="40" cy="56" r="2.2" fill="#d99b52"/><circle cx="56" cy="56" r="2.2" fill="#d99b52"/>
+            </svg>
+            <div class="hero-eyebrow">Hey, I'm Amgad</div>
+            <h1 class="hero-title">
+              Amgad Magdy.<br />
+              <span>I make sense of product data, build clean models, and <span class="brush-wrap">keep things simple.<svg class="brush-svg" viewBox="0 0 280 16" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11.5C65 4.5 190 2.5 276 9.5" stroke="#d99b52" stroke-width="4.2" stroke-linecap="round"/><path d="M18 14C95 8.5 195 7 264 12" stroke="#d99b52" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/></svg></span></span>
+            </h1>
+            <p class="hero-lead">
+              I spend most of my time in <strong>product analytics and analytics engineering</strong>, figuring out how people use products and turning messy tables into something teams can actually trust. Off the clock, I teach kids, brew a lot of coffee, and track open-source tools worth switching to.
+            </p>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li><a href="about.html">About Me</a></li>
-							<li class="active"><a href="index.html">Portfolio: Data Analysis Projects</a></li>
-							<!-- <li><a href="elements.html">Elements Reference</a></li> -->
-						</ul>
-						<ul class="icons">
-							<li><a href="#" target= "_blank" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="https://www.linkedin.com/in/amgedmmohamed/" target= "_blank" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-							<li><a href="https://github.com/AmgedMagdy" target= "_blank" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                See My Work
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              </a>
+              <a href="oss.html" class="btn btn-secondary">OSS Radar</a>
+              <a href="about.html" class="btn btn-ghost">More about me &rarr;</a>
+              <svg class="doodle-arrow" viewBox="0 0 48 30" fill="none" aria-hidden="true">
+                <path d="M3 22C14 23 26 17 38 7M38 7L29 7.5M38 7L35.5 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
 
-				<!-- Main -->
-					<div id="main">
+          <!-- Frameless Cutout Hero Portrait -->
+          <div class="portrait-cutout">
+            <img src="images/amged-hero-cutout.png" alt="Amgad Magdy portrait" loading="eager" />
+            <div class="portrait-sticker" aria-hidden="true">
+              <span>MAKE</span>
+              <span>DATA</span>
+              <span>SIMPLE</span>
+            </div>
+          </div>
+        </div>
 
-						<!-- ALX Post -->
-						<article class="post featured">
-							<header class="major">
-								<h2>Case Study:<br />
-								Educational Platform Prototype</a></h2>
-								<p><strong>
-								A group project as part of ALX foundations, to create an educational platform with features that aim to ehance the experience of young African students </strong><br/>
-								<ul class="actions special">
-									<li><a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target= "_blank" class="button large">View Video</a>
+        <!-- Teams I've Collaborated With -->
+        <div class="collab-block">
+          <div class="collab-header">
+            <h2 class="collab-title">Teams I've collaborated with</h2>
+            <span class="collab-sub">A few of the teams and academies I've worked alongside across product, data, and teaching.</span>
+          </div>
 
-									<a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target= "_blank" class="button large">View Presentation</a></li>
-								</ul>
+          <div class="collab-grid">
+            <div class="collab-tile brand-paymob">
+              <img src="images/logos/paymob-li.jpg" alt="Paymob logo" class="collab-logo-img" />
+              <div class="collab-text">
+                <span class="collab-wordmark" style="font-size: 1.08rem;">Paymob</span>
+                <span class="collab-meta">Financial Infrastructure</span>
+              </div>
+            </div>
 
-							</header>
-							<a class="image main"><img src="images/alxprj.png" alt="" /></a>
-							
-						</article>
+            <div class="collab-tile brand-yele">
+              <img src="images/logos/yele.jpg" alt="Yele logo" class="collab-logo-img" />
+              <div class="collab-text">
+                <span class="collab-wordmark" style="font-size: 1.08rem;">Yele</span>
+                <span class="collab-meta">Africa Tech &amp; Fintech</span>
+              </div>
+            </div>
 
-						
-						<!-- Featured Post -->
-							<article class="post featured2">
-								<header class="major">
-									<h2>Featured Project:<br />
-									Investigating movies dataset</a></h2>
-									<p>
-									Investigating data from about 8000 movie, cleaning the raw data using pandas and then analyzing the cleaned dataset
-									</p>
-								</header>
-								<a class="image main"><img src="images/movs.jpg" alt="" /></a>
-								<ul class="actions special">
-									<li><a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target= "_blank" class="button large">View Project</a></li>
-								</ul>
-							</article>
+            <div class="collab-tile brand-levelup">
+              <img src="images/logos/sustaingrc.jpg" alt="SustainGRC (formerly LevelUp ESG) logo" class="collab-logo-img" />
+              <div class="collab-text">
+                <span class="collab-wordmark" style="font-size: 1.02rem;">SustainGRC</span>
+                <span class="collab-meta">ESG &amp; Sustainability</span>
+              </div>
+            </div>
 
+            <div class="collab-tile brand-timedoor">
+              <img src="images/logos/timedoor.jpg" alt="Timedoor Academy logo" class="collab-logo-img" />
+              <div class="collab-text">
+                <span class="collab-wordmark" style="font-size: 1rem;">Timedoor</span>
+                <span class="collab-meta">Coding Education</span>
+              </div>
+            </div>
 
-							
-						<!-- Dashboards -->
-						<article class="post featured">
-							<header class="major">
-								<h2>My Dashboards:<br />
-								</a></h2>
-								<p>
-								Dashboards created using Power BI, applying skills in data transformation and DAX language
-								</p>
-							</header>
-							<a class="image main"><img src="images/dash.png" alt="" /></a>
-							<ul class="actions special">
-								<li><a href="dashboardhub/dashboards.html" target= "_blank" class="button large">View Dashboards</a></li>
-							</ul>
-						</article>
+            <div class="collab-tile brand-nibras">
+              <img src="images/logos/nibras.jpg" alt="Nibras Academy logo" class="collab-logo-img" />
+              <div class="collab-text">
+                <span class="collab-wordmark" style="font-size: 1rem;">Nibras Academy</span>
+                <span class="collab-meta">Kids Coding Academy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="Number">#1</span>
-										<h2>Investigating Medical Appointments<br />
-										</a></h2>
-									</header>
-									<h4>'Using Python'</h4>
-									<a class="image fit"><img src="images/medical.jpg" alt="" height="350"/></a>
-									<p>This project was assigned by FWD-Udacity professional level data analysis course.
-										The dataset is for about 100,000 patients and we would analyze the patients who aren't showing for their doctor's appointment.<br />
-										Link for the dataset:<br />
-										<a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target= "_blank">Medical Appointment No Shows | @Kaggle</a></p>
-									<ul class="actions special">
-										<li><a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target= "_blank" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="Number">#3</span>
-										<h2>Explore US Bikeshare Data <br /><br />
-										</a></h2>
-									</header>
-									<h4>'Using Python'</h4>
-									<a class="image fit"><img src="images/bikes.jpg" alt="" height="345"/></a>
-									<p>Making use of Python to explore data related to bike share systems for three major cities in the United States—Chicago, New York City, and Washington. Importing the data and answering interesting questions about it by computing descriptive statistics. </p><br />
-									<ul class="actions special">
-										<li><a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target= "_blank" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="Number">#4</span>
-										<h2>Covid19 Data Cleaning<br />
-										</a></h2>
-									</header>
-									<br /><h4>'Using SQL'</h4>
-									<a class="image fit"><img src="images/covid.jpg" alt="" /></a>
-									<p> Covid19 data exploration to find different stats involving the spread of the virus, deaths, vaccinations,etc.., using: Joins, CTE's, Temp Tables, Windows Functions, Aggregate Functions, Creating Views, Converting Data Types.</p>
-									<ul class="actions special">
-										<li><a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target= "_blank" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="Number">#5</span>
-										<h2><a href="#">Nashville Housing Data Cleaning
-										<br />
-										</a></h2>
-									</header>
-									<h4>'Using SQL'</h4>
-									<a class="image fit"><img src="images/housing.jpg" alt="" /></a>
-									<p>Cleaning data for Housing using SQL, then investigate this data and write queries to prepare data for visualization. Mainly using Joins, Subqueries, Aggregates, Window functions, CTE, temp table, views</p></BR >
-									<ul class="actions special">
-										<li><a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target= "_blank" class="button">View Project</a></li>
-									</ul>
-								</article>
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Selected Work</div>
+            <h2 class="section-title">Projects &amp; Case Studies</h2>
+            <p class="section-subtitle">Public notebooks, SQL cleaning scripts, and product case studies.</p>
+          </div>
 
+          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
+            <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="python">Python (3)</button>
+            <button type="button" class="filter-btn" data-filter="sql">SQL (2)</button>
+            <button type="button" class="filter-btn" data-filter="case-study">Case Study (1)</button>
+          </div>
+        </div>
 
+        <div class="projects-grid">
+          <!-- Featured Project 1: Movies Dataset -->
+          <article class="project-card featured" data-category="python">
+            <div class="project-media">
+              <span class="project-index">01</span>
+              <img src="images/movs.jpg" alt="Investigating Movies Dataset project cover" loading="eager" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-accent">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">~8,000 movies</span>
+              </div>
+              <h3 class="project-title">Investigating Movies Dataset</h3>
+              <p class="project-desc">
+                Exploratory analysis of roughly 8,000 films. Cleaned noisy raw columns, handled missing values and nested attributes with pandas, and looked at trends in budgets, revenues, and audience reception.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">
+                  View Notebook &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-							</section>
+          <!-- Project 2: ALX Educational Platform Case Study -->
+          <article class="project-card" data-category="case-study">
+            <div class="project-media">
+              <span class="project-index">02</span>
+              <img src="images/alxprj.png" alt="ALX Foundations Educational Platform Prototype" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-teal">Case Study</span>
+                <span class="tag">ALX Foundations</span>
+                <span class="tag">EdTech</span>
+              </div>
+              <h3 class="project-title">Educational Platform Prototype</h3>
+              <p class="project-desc">
+                A collaborative ALX Foundations group project designing an educational platform prototype with features tailored to improve the learning experience of young African students.
+              </p>
+              <div class="project-links">
+                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="text-link">
+                  Watch Video &rarr;
+                </a>
+                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="text-link muted">
+                  Presentation Slides &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-						<!-- Footer -->
-							<footer>
-								<div class="pagination">
-									<!--<a href="#" class="previous">Prev</a>-->
-									<a href="#" class="page active">1</a>
-									<a href="#" class="page">2</a>
-									<a href="#" class="page">3</a>
-									<span class="extra">&hellip;</span>
-									<a href="#" class="page">8</a>
-									<a href="#" class="page">9</a>
-									<a href="#" class="page">10</a>
-									<a href="#" class="next">Next</a>
-								</div>
-							</footer>
+          <!-- Project 3: Medical Appointments -->
+          <article class="project-card" data-category="python">
+            <div class="project-media">
+              <span class="project-index">03</span>
+              <img src="images/medical.jpg" alt="Medical Appointments No-Shows Analysis" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-accent">Python</span>
+                <span class="tag">EDA</span>
+                <span class="tag">~100k patients</span>
+              </div>
+              <h3 class="project-title">Investigating Medical Appointments</h3>
+              <p class="project-desc">
+                Built for the FWD and Udacity Professional Data Analysis track. Investigated ~100,000 patient appointment records to see what drives clinic no-shows.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="text-link">
+                  View Notebook &rarr;
+                </a>
+                <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer" class="text-link muted">
+                  Kaggle Dataset &nearr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-					</div>
+          <!-- Project 4: US Bikeshare -->
+          <article class="project-card" data-category="python">
+            <div class="project-media">
+              <span class="project-index">04</span>
+              <img src="images/bikes.jpg" alt="Explore US Bikeshare Data" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-accent">Python</span>
+                <span class="tag">Descriptive Stats</span>
+                <span class="tag">3 US cities</span>
+              </div>
+              <h3 class="project-title">Explore US Bikeshare Data</h3>
+              <p class="project-desc">
+                Interactive Python CLI tool exploring bike-share usage across Chicago, New York City, and Washington, computing descriptive statistics on trip durations, stations, and rider demographics.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="text-link">
+                  View Python Script &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-				<!-- Footer -->
-					<footer id="footer">
-					
-						<section class="split contact">
+          <!-- Project 5: COVID-19 SQL -->
+          <article class="project-card" data-category="sql">
+            <div class="project-media">
+              <span class="project-index">05</span>
+              <img src="images/covid.jpg" alt="COVID-19 Data Exploration in SQL" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-teal">SQL</span>
+                <span class="tag">CTEs &middot; Window Fns</span>
+                <span class="tag">Views</span>
+              </div>
+              <h3 class="project-title">COVID-19 Data Exploration</h3>
+              <p class="project-desc">
+                SQL exploration looking at global spread, mortality rates, and vaccination progress using Joins, CTEs, Temp Tables, Window Functions, Aggregates, Views, and data type conversions.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="text-link">
+                  View SQL Queries &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
 
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">amgedm.mohamed@gmail.com</a></p>
-							</section>
+          <!-- Project 6: Nashville Housing SQL -->
+          <article class="project-card" data-category="sql">
+            <div class="project-media">
+              <span class="project-index">06</span>
+              <img src="images/housing.jpg" alt="Nashville Housing Data Cleaning in SQL" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="tag tag-teal">SQL</span>
+                <span class="tag">Data Cleaning</span>
+                <span class="tag">Subqueries</span>
+              </div>
+              <h3 class="project-title">Nashville Housing Data Cleaning</h3>
+              <p class="project-desc">
+                Standardized and cleaned real estate housing records in SQL, then prepared structured queries for downstream visualization using Joins, Subqueries, Window Functions, CTEs, and Views.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="text-link">
+                  View SQL Script &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
-									<li><a href="https://github.com/AmgedMagdy" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+    <!-- LinkedIn Recommendations Marquee (Yehia-Inspired) -->
+    <section class="section rec-section" id="recommendations">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Kind Words from LinkedIn</div>
+            <h2 class="section-title">
+              People I've <span class="brush-wrap">Worked With<svg class="brush-svg" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C58 3.5 152 3 217 9" stroke="#d99b52" stroke-width="3.6" stroke-linecap="round"/></svg></span>
+              <svg class="doodle-inline" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </h2>
+            <p class="section-subtitle">Real recommendations from managers, founders, and teammates. Hover any row to pause and read.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/amgaddmagdy/details/recommendations/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View on LinkedIn &nearr;</a>
+        </div>
+      </div>
 
+      <div class="rec-marquee-wrap">
+        <!-- Row 1 (duplicated for seamless loop) -->
+        <div class="rec-marquee-row row-left">
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Cross-team partner</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is one of the sharpest people I've worked with at Paymob. What sets him apart is that he never stops at his own tasks. He looks at the problems other teams are facing, spots issues early, and uses his skills to make other people's jobs easier. Any team that gets Amgad is lucky to have him.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ahmed-mousa.jpg" alt="Ahmed Mousa" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/ahmed-a-mousa/" target="_blank" rel="noopener noreferrer" class="rec-name">Ahmed Mousa</a>
+                <span class="rec-role">Data Engineering Manager at Paymob</span>
+              </div>
+            </div>
+          </article>
 
-			</div>
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a great team member and leader who consistently strives for excellence in every task. He is proactive and always willing to go above and beyond to achieve results. Also, his positive attitude brings great energy to the team.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ibrahima-sylla.jpg" alt="Ibrahima Sylla" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/ibrahima-sylla/" target="_blank" rel="noopener noreferrer" class="rec-name">Ibrahima Sylla</a>
+                <span class="rec-role">Founder &amp; CEO @ Yelen (Ex-Google)</span>
+              </div>
+            </div>
+          </article>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a skilled and motivated Analytics Engineer and Data Scientist who comprehends the complexities of data analytics, insights, and foresight requirements. He has assisted us in efficiently managing data products. I enjoyed collaborating with Amgad and value his work ethic and attitude.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/don-liyanage.jpg" alt="Don Liyanage" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/donliyanage/" target="_blank" rel="noopener noreferrer" class="rec-name">Don Liyanage</a>
+                <span class="rec-role">Co-founder at TIKOS AI Assurance Platform</span>
+              </div>
+            </div>
+          </article>
 
-	</body>
+          <!-- Duplicate set for infinite loop -->
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Cross-team partner</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is one of the sharpest people I've worked with at Paymob. What sets him apart is that he never stops at his own tasks. He looks at the problems other teams are facing, spots issues early, and uses his skills to make other people's jobs easier. Any team that gets Amgad is lucky to have him.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ahmed-mousa.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Ahmed Mousa</span>
+                <span class="rec-role">Data Engineering Manager at Paymob</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a great team member and leader who consistently strives for excellence in every task. He is proactive and always willing to go above and beyond to achieve results. Also, his positive attitude brings great energy to the team.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ibrahima-sylla.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Ibrahima Sylla</span>
+                <span class="rec-role">Founder &amp; CEO @ Yelen (Ex-Google)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a skilled and motivated Analytics Engineer and Data Scientist who comprehends the complexities of data analytics, insights, and foresight requirements. He has assisted us in efficiently managing data products. I enjoyed collaborating with Amgad and value his work ethic and attitude.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/don-liyanage.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Don Liyanage</span>
+                <span class="rec-role">Co-founder at TIKOS AI Assurance Platform</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 2 (opposite direction, duplicated for seamless loop) -->
+        <div class="rec-marquee-row row-right">
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Same team</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a dedicated, hard working professional. He has great knowledge about data manipulation and analytics. He is prompt at responding to messages and calls during work and is always prepared for the meetings. A cherry on the top, his presentation skills are amazing!&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/harsh-parmar.jpg" alt="Harsh Parmar" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/harsh-parmar-56b666176/" target="_blank" rel="noopener noreferrer" class="rec-name">Harsh Parmar</a>
+                <span class="rec-role">Principal Analyst at AB InBev India</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad was a talented engineering intern at LevelUp ESG, making a significant impact on the AI components of the software. His contributions enhanced the intelligence of the platform, driving innovation and improving automation throughout the project.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/hamdy-saad.jpg" alt="Hamdy Saad" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/hamdysaad/" target="_blank" rel="noopener noreferrer" class="rec-name">Hamdy Saad</a>
+                <span class="rec-role">AI Workforce Systems &amp; Engineering Lead</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="rec-rel">Same team</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is an amazing AI and Data Engineer. I have worked with him on integrating a Machine Learning system into our application. He has a flexible mind with innovative solutions. Highly recommend Amgad.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ahmed-helalley.jpg" alt="Ahmed Helalley" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <a href="https://www.linkedin.com/in/ahelalley/" target="_blank" rel="noopener noreferrer" class="rec-name">Ahmed Helalley</a>
+                <span class="rec-role">DevSecOps / Platform Engineer @ IBM</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Duplicate set for infinite loop -->
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Same team</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is a dedicated, hard working professional. He has great knowledge about data manipulation and analytics. He is prompt at responding to messages and calls during work and is always prepared for the meetings. A cherry on the top, his presentation skills are amazing!&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/harsh-parmar.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Harsh Parmar</span>
+                <span class="rec-role">Principal Analyst at AB InBev India</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Direct manager</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad was a talented engineering intern at LevelUp ESG, making a significant impact on the AI components of the software. His contributions enhanced the intelligence of the platform, driving innovation and improving automation throughout the project.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/hamdy-saad.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Hamdy Saad</span>
+                <span class="rec-role">AI Workforce Systems &amp; Engineering Lead</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rec-card" aria-hidden="true">
+            <div>
+              <div class="rec-top">
+                <div class="rec-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                <span class="rec-rel">Same team</span>
+              </div>
+              <p class="rec-quote">&ldquo;Amgad is an amazing AI and Data Engineer. I have worked with him on integrating a Machine Learning system into our application. He has a flexible mind with innovative solutions. Highly recommend Amgad.&rdquo;</p>
+            </div>
+            <div class="rec-footer">
+              <img src="images/people/ahmed-helalley.jpg" alt="" class="rec-avatar" loading="lazy" />
+              <div class="rec-author-info">
+                <span class="rec-name">Ahmed Helalley</span>
+                <span class="rec-role">DevSecOps / Platform Engineer @ IBM</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source Radar Preview Section -->
+    <section class="section" id="oss-radar">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Open Source Radar</div>
+            <h2 class="section-title">What's Rising in Open Source</h2>
+            <p class="section-subtitle">Short dispatches on breakout GitHub repos, F-Droid releases, and open-source suites quietly replacing proprietary tools.</p>
+          </div>
+          <a href="oss.html" class="btn btn-secondary">All Dispatches &rarr;</a>
+        </div>
+
+        <div class="oss-grid" data-oss-feed="data/oss-posts.json" data-oss-limit="3">
+          <p style="color: var(--text-secondary);">Loading latest dispatches...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI & Data Tweaks Preview Section -->
+    <section class="section" id="ai-tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">AI &amp; Data Lab</div>
+            <h2 class="section-title">AI Tweaks &amp; Data Tools</h2>
+            <p class="section-subtitle">Practical daily notes on MCP servers, dbt workflows, and SQL prompting tweaks that save real hours.</p>
+          </div>
+          <a href="ai-tools.html" class="btn btn-secondary">All AI Tweaks &rarr;</a>
+        </div>
+
+        <div class="oss-grid" data-ai-feed="data/ai-tools-posts.json" data-ai-limit="3">
+          <p style="color: var(--text-secondary);">Loading latest tweaks...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Power BI Dashboards Section -->
+    <section class="section" id="dashboards">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Business Intelligence</div>
+            <h2 class="section-title">Power BI Dashboards</h2>
+            <p class="section-subtitle">Interactive reports built with Power Query transformations and DAX. Click any dashboard to inspect full-size.</p>
+          </div>
+          <a href="dashboardhub/dashboards.html" class="btn btn-secondary">Open Full Gallery &rarr;</a>
+        </div>
+
+        <div class="dashboards-grid">
+          <button type="button" class="dashboard-card span-2" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/momkn.png" data-lightbox-title="Momkn Dashboard (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/momkn.png" alt="Momkn Power BI Dashboard" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Momkn Dashboard</span>
+              <span class="dashboard-tag">Power BI &middot; DAX</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/contoso.jpg" data-lightbox-title="Contoso Sales & Stores (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/contoso.jpg" alt="Contoso Sales and Stores Power BI Dashboard" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Contoso Sales &amp; Stores</span>
+              <span class="dashboard-tag">Retail BI</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/megamarket.jpg" data-lightbox-title="Mega Market (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/megamarket.jpg" alt="Mega Market Power BI Dashboard" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Mega Market</span>
+              <span class="dashboard-tag">Sales &amp; Ops</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/Churn1.jpg" data-lightbox-title="Customer Churn Analysis (View 01)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/Churn1.jpg" alt="Customer Churn Analysis Dashboard 1" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #1</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn2.jpg" data-lightbox-title="Customer Churn Analysis (View 02)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/churn2.jpg" alt="Customer Churn Analysis Dashboard 2" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #2</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn3.jpg" data-lightbox-title="Customer Churn Analysis (View 03)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/churn3.jpg" alt="Customer Churn Analysis Dashboard 3" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #3</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
+
+          <button type="button" class="dashboard-card span-2" data-lightbox-group="dashboards" data-lightbox-src="dashboardhub/images/churn4.jpg" data-lightbox-title="Customer Churn Analysis (View 04)">
+            <div class="dashboard-thumb">
+              <img src="dashboardhub/images/churn4.jpg" alt="Customer Churn Analysis Dashboard 4" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #4</span>
+              <span class="dashboard-tag">Power BI &middot; Retention</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Quote & Coffee Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">A bit about me</div>
+            <h2 class="section-title">Beyond the tables</h2>
+          </div>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-copy">
+            <p>
+              I'm <strong>Amgad Magdy</strong>, based in Cairo. I like work that sits close to real decisions: figuring out where users get stuck, modeling clean warehouse tables in <strong>dbt</strong>, and building self-serve reporting that people actually open.
+            </p>
+            <p>
+              Lately I've been exploring governed AI access through <strong>MCP servers</strong>, picking up <strong>Airflow and Docker</strong>, and leaning further into product and growth. When I'm not at my desk, I'm usually teaching kids, reading about open-source tools, or dialing in a pour-over.
+            </p>
+
+            <blockquote class="quote-block">
+              <p class="quote-text">&ldquo;There are better starters than me, but I&rsquo;m a strong finisher.&rdquo;</p>
+              <footer class="quote-author">~ Usain Bolt</footer>
+            </blockquote>
+          </div>
+
+          <aside class="about-panel" aria-label="Technical stack overview">
+            <div class="panel-title">Tools I reach for</div>
+            <ul class="stack-list">
+              <li class="stack-row">
+                <span class="stack-key">Warehousing</span>
+                <span class="stack-val">SQL, Trino (Iceberg), Redshift</span>
+              </li>
+              <li class="stack-row">
+                <span class="stack-key">Modeling &amp; Ops</span>
+                <span class="stack-val">dbt, Airflow, Docker</span>
+              </li>
+              <li class="stack-row">
+                <span class="stack-key">BI &amp; Product</span>
+                <span class="stack-val">Apache Superset, Power BI, Amplitude, CleverTap</span>
+              </li>
+              <li class="stack-row">
+                <span class="stack-key">Analysis &amp; AI</span>
+                <span class="stack-val">Python (pandas), MCP Servers</span>
+              </li>
+              <li class="stack-row">
+                <span class="stack-key">Environment</span>
+                <span class="stack-val">Ubuntu, VS Code, Git</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Off the Clock: Coffee Strip -->
+        <div class="coffee-block">
+          <div class="coffee-header">
+            <div>
+              <div class="section-kicker">Off the Clock</div>
+              <h3 class="section-title" style="font-size: 1.35rem;">
+                <span class="brush-wrap">Coffee Log<svg class="brush-svg" viewBox="0 0 130 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C36 3 92 3 128 8" stroke="#d99b52" stroke-width="3" stroke-linecap="round"/></svg></span>
+                <svg class="doodle-inline" width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 12h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13.5h2.5a2.5 2.5 0 0 1 0 5H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 8.5c0-1.5 1.5-2 1.5-3.5M13 8.5c0-1.5 1.5-2 1.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </h3>
+              <p class="section-subtitle" style="font-size: 0.9rem;">Most of my best ideas started with a good cup.</p>
+            </div>
+            <a href="about.html#coffee" class="text-link muted">See all 12 pours &rarr;</a>
+          </div>
+
+          <div class="coffee-grid">
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-01.jpg" data-lightbox-title="Coffee Log #01">
+              <img src="images/coffee/coffee-01.jpg" alt="Coffee brew 1" loading="lazy" />
+            </button>
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-02.jpg" data-lightbox-title="Coffee Log #02">
+              <img src="images/coffee/coffee-02.jpg" alt="Coffee brew 2" loading="lazy" />
+            </button>
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-03.jpg" data-lightbox-title="Coffee Log #03">
+              <img src="images/coffee/coffee-03.jpg" alt="Coffee brew 3" loading="lazy" />
+            </button>
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-04.jpg" data-lightbox-title="Coffee Log #04">
+              <img src="images/coffee/coffee-04.jpg" alt="Coffee brew 4" loading="lazy" />
+            </button>
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-05.jpg" data-lightbox-title="Coffee Log #05">
+              <img src="images/coffee/coffee-05.jpg" alt="Coffee brew 5" loading="lazy" />
+            </button>
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-06.jpg" data-lightbox-title="Coffee Log #06">
+              <img src="images/coffee/coffee-06.jpg" alt="Coffee brew 6" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="section-kicker">Say Hi</div>
+            <h2>Always up for a chat about product, data, or coffee.</h2>
+            <p>
+              Drop me an email if you want to compare notes on analytics, open-source tools, or a project you're working on.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:amgedm.mohamed@gmail.com" class="btn btn-primary">
+              amgedm.mohamed@gmail.com
+            </a>
+            <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="amgedm.mohamed@gmail.com">
+              <span>Copy email</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; Amgad Magdy</span>
+      <div class="footer-links">
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="oss.html">OSS Radar</a>
+        <a href="ai-tools.html">AI &amp; Data</a>
+        <a href="dashboardhub/dashboards.html">Dashboards</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Article Reader Modal (for OSS Radar previews) -->
+  <div class="article-modal" id="article-modal" role="dialog" aria-modal="true" aria-label="Open Source Radar dispatch reader">
+    <div class="article-sheet">
+      <div class="article-sheet-header">
+        <span class="section-kicker" style="margin-bottom: 0;">OSS Radar Dispatch</span>
+        <button type="button" class="btn btn-secondary" id="article-modal-close" aria-label="Close article">Close (Esc)</button>
+      </div>
+      <div id="article-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal (Dashboards & Coffee) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary" id="lightbox-prev" aria-label="Previous image">&larr; Prev</button>
+          <button type="button" class="btn btn-secondary" id="lightbox-next" aria-label="Next image">Next &rarr;</button>
+          <button type="button" class="btn btn-secondary" id="lightbox-close" aria-label="Close preview">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
 </html>

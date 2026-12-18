@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ai-event-tracking-qa-product-growth",
+    "date": "2026-12-18",
+    "title": "Before You Panic Over a 15% Funnel Drop, Check Your Tracking First",
+    "category": "bi",
+    "categoryLabel": "Product & Growth",
+    "tool": "Amplitude + Trackingplan / AI QA",
+    "impact": "Cleaner growth calls",
+    "url": "https://www.trackingplan.com",
+    "summary": "Half the time a sudden conversion dip is not a product bug or a market shift. It is a renamed event property from Friday's app release. Here is a quick AI check I like running before launch.",
+    "whyItWorks": "Catching a broken event name in a PR takes two minutes. Explaining to stakeholders why last week's funnel chart was wrong takes half a day.",
+    "body": [
+      "If you have ever worked in product analytics, you know this exact Monday morning: checkout conversion drops 12% overnight, Slack blows up, and three hours later someone realizes a mobile release quietly renamed a single event property.",
+      "Tools like Trackingplan pair really well with Amplitude or Mixpanel because they watch your live events and flag schema drift automatically. You find out immediately whether users actually stopped converting or if tracking just broke.",
+      "Even if your team does not pay for an extra tool, you can get most of the benefit by running a quick AI diff check against your tracking plan whenever a new onboarding or checkout PR goes up. It is boring, simple, and saves a ton of noisy post-mortems."
+    ],
+    "snippetLabel": "Quick PR tracking-plan QA prompt",
+    "snippet": "Compare this PR diff against our event tracking plan below. Flag: (1) any renamed or missing event names, (2) property type mismatches (string vs number), (3) missing user_id or session fields, and (4) funnel steps that could fire out of order.",
+    "tags": ["Product Growth", "Event QA", "Amplitude"]
+  },
+  {
+    "id": "superset-mcp-governed-ai-querying",
+    "date": "2026-12-17",
+    "title": "Apache Superset MCP: Letting AI Query Your Actual Dashboards",
+    "category": "mcp",
+    "categoryLabel": "MCP & Agents",
+    "tool": "Apache Superset + MCP",
+    "impact": "Safe self-serve AI",
+    "url": "https://superset.apache.org",
+    "summary": "Plugging an LLM straight into a raw data warehouse usually ends in hallucinated joins. Pointing it at Superset's MCP server instead keeps your metric definitions and permissions intact.",
+    "whyItWorks": "Business teams already trust the datasets behind their Superset charts. Giving AI access to those curated layers instead of 400 raw tables makes answers way more reliable.",
+    "body": [
+      "Most people who try text-to-SQL on a real production warehouse hit the same headache fast. The model picks an old backup table, forgets to filter out test accounts, or invents a revenue formula that nobody on the finance team recognizes.",
+      "Putting an MCP server in front of Apache Superset is a much calmer approach. The AI sees your curated Superset datasets, reads the metric definitions you already maintain, and runs read-only queries under the user's normal permissions.",
+      "My favorite way to roll this out is starting small: pick 3 to 5 core datasets (active users, funnel events, revenue summaries) and write clear column descriptions inside Superset. Better metadata immediately makes every AI answer noticeably sharper."
+    ],
+    "snippetLabel": "Prompt for safe MCP exploration",
+    "snippet": "List the certified Superset datasets related to user retention. Before running any SQL, show me the exact metric definition and date column you plan to use, then return a weekly cohort summary for the last 8 weeks.",
+    "tags": ["MCP", "Superset", "Self-Serve BI"]
+  },
+  {
+    "id": "ai-dbt-fact-table-refactoring",
+    "date": "2026-12-16",
+    "title": "A Two-Step Trick for Breaking Up Huge SQL Queries into dbt Models",
+    "category": "sql-dbt",
+    "categoryLabel": "SQL & dbt",
+    "tool": "dbt + LLM Workflow",
+    "impact": "Faster refactors",
+    "url": "https://docs.getdbt.com",
+    "summary": "If you ask an AI to refactor a 500-line SQL query in one go, it almost always drops an edge-case filter. Splitting the prompt into mapping first and code second fixes that.",
+    "whyItWorks": "Forcing the model to list every grain, filter, and dedupe rule before touching any SQL makes reconciliation against the old table painless.",
+    "body": [
+      "Every analytics team has at least one giant legacy SQL file that mixes casting, deduplication, currency rules, and final KPIs in one place. Breaking it into clean staging, intermediate, and fact models in dbt is great work, just tedious to start.",
+      "What works way better than 'refactor this into dbt' is splitting it into two turns. First, paste the SQL and ask ONLY for a plain list of source tables, final grain, deduplication logic, and every WHERE filter. Check that list yourself.",
+      "Once the logic looks right, ask it to generate the stg_, int_, and fct_ files, a schema.yml with not_null and unique tests, and a quick reconciliation query to compare row counts and sums against the old table."
+    ],
+    "snippetLabel": "Two-step dbt refactor prompt",
+    "snippet": "Step 1: Read this legacy SQL query. Do NOT rewrite it yet. List: (1) source tables, (2) final grain, (3) every filter or deduplication rule, and (4) how you would split it into stg_, int_, and fct_ models. Wait for my OK before writing code.",
+    "tags": ["dbt", "SQL", "Data Modeling"]
+  },
+  {
+    "id": "schema-first-trino-redshift-debugging",
+    "date": "2026-12-15",
+    "title": "The 15-Line Context Header That Stops AI from Writing Broken Trino SQL",
+    "category": "prompts",
+    "categoryLabel": "Prompt Tweaks",
+    "tool": "Trino / Redshift",
+    "impact": "Runs on first try",
+    "url": "https://trino.io/docs/current/",
+    "summary": "Paste your exact engine name, partition column, and three fake sample rows before asking an AI to debug warehouse SQL. It cuts dialect bugs in half.",
+    "whyItWorks": "Without knowing whether you are on Trino (Iceberg) or Redshift, models mix up date functions and forget partition filters, which leads to slow full-table scans.",
+    "body": [
+      "So much time gets wasted fixing tiny SQL dialect bugs when using AI: Redshift DATEADD showing up in a Trino query, or a timestamp cast that quietly breaks Iceberg partition pruning.",
+      "I keep a tiny 10-to-15-line header template handy whenever I debug a query. It states the exact engine, the partition or sort key, the column types, and 2 or 3 dummy values showing how dates and statuses are formatted.",
+      "It takes 20 seconds to paste, and suddenly the query runs on the first try instead of taking four rounds of back-and-forth."
+    ],
+    "snippetLabel": "Compact warehouse context header",
+    "snippet": "Engine: Trino (Iceberg)\nTable: analytics.fct_events (partitioned by event_date DATE)\nColumns: event_id VARCHAR, user_id BIGINT, event_name VARCHAR, event_ts TIMESTAMP(3), event_date DATE\nGoal: Optimize this query for partition pruning and fix the funnel conversion window.",
+    "tags": ["Trino", "Redshift", "Prompting"]
+  }
+]

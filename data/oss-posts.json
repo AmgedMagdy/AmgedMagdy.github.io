@@ -1,0 +1,78 @@
+[
+  {
+    "id": "hyperframes-web-to-video-cli",
+    "date": "2026-12-18",
+    "title": "HyperFrames: Making Motion Graphics with HTML, CSS & GSAP Instead of After Effects",
+    "category": "creative",
+    "categoryLabel": "Creative & Desktop",
+    "replaces": "Adobe After Effects",
+    "repo": "heygen-com/hyperframes",
+    "stars": "Trending on GitHub",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "summary": "Write animations using normal web code (HTML, CSS, GSAP, Three.js) and render crisp MP4 videos straight from your terminal. No timeline scrubbing required.",
+    "whyPeopleEmbraceIt": "Opening a heavy video editor just to tweak a 15-second product demo gets old fast. Keeping video scenes in code means you can version them in Git and re-render in seconds.",
+    "body": [
+      "If you build products or share data stories, you always end up needing short demo clips and animated charts. Opening After Effects for a 20-second clip feels like bringing a truck to pick up coffee.",
+      "HyperFrames takes a much more fun route: you build your scenes with HTML, CSS, GSAP, or Three.js, and render frame-accurate MP4 files straight from the command line.",
+      "The cool part is what happens once video lives in Git. You can swap in fresh numbers, updated UI screenshots, or new copy and re-render an entire launch clip automatically without touching a timeline."
+    ],
+    "tags": ["Video", "GSAP", "Creative Coding"]
+  },
+  {
+    "id": "craft-suite-rust-creative-tools",
+    "date": "2026-12-17",
+    "title": "Craft Suite: Pure-Rust Open Source Apps Taking Aim at Creative Cloud",
+    "category": "creative",
+    "categoryLabel": "Creative & Desktop",
+    "replaces": "Adobe Creative Cloud",
+    "repo": "Craft Suite / ArtCraft",
+    "stars": "276k+ ecosystem stars",
+    "url": "https://craftsuite.net",
+    "summary": "A family of fast, native Rust apps (PhotoCraft, FilmCraft, VectorCraft) that are getting designers genuinely excited about ditching monthly creative subscriptions.",
+    "whyPeopleEmbraceIt": "People are worn out by rising monthly fees, cloud lock-in, and sluggish web wrappers. Native Rust speed plus local files makes switching feel practical, not like a sacrifice.",
+    "body": [
+      "For years, trying to leave Adobe Creative Cloud for open source meant accepting clunky menus and laggy previews. Craft Suite (also called ArtCraft) is changing that mood with separate, focused Rust apps like PhotoCraft, FilmCraft, and VectorCraft.",
+      "Because they are built in Rust instead of heavy browser wrappers, they launch fast and actually feel snappy on normal laptops. PhotoCraft alone shot past tens of thousands of GitHub stars almost immediately.",
+      "What caught my eye most is the community around it. People are already sharing shortcut maps, color profiles, and migration tips in GitHub discussions, treating it like daily-driver software rather than a side experiment."
+    ],
+    "tags": ["Rust", "Local-First", "Creative Tools"]
+  },
+  {
+    "id": "fdroid-2-and-neo-store-android",
+    "date": "2026-12-16",
+    "title": "F-Droid 2.0 & Neo Store: Why Open Android Feels Fresh Again",
+    "category": "mobile",
+    "categoryLabel": "Mobile & Privacy",
+    "replaces": "Google Play Store",
+    "repo": "F-Droid / Neo Store",
+    "stars": "Reproducible FOSS",
+    "url": "https://f-droid.org",
+    "summary": "Between F-Droid's Material 3 overhaul and slick clients like Neo Store, installing clean open-source Android apps without an account or ad trackers is easier than ever.",
+    "whyPeopleEmbraceIt": "No login required, verifiable builds, and handy privacy tools (like TrackerControl and link cleaners) that commercial app stores simply will not allow.",
+    "body": [
+      "F-Droid used to look like a utility from 2014 that only custom-ROM tinkerers bothered with. Lately, two things pushed it back into the spotlight: tighter sideloading friction on mainstream stores, and F-Droid 2.0 finally shipping a clean Material 3 redesign.",
+      "If you pair F-Droid repositories with a modern client like Neo Store (and keep Aurora Store around for the occasional banking app), your phone immediately feels quieter and less cluttered.",
+      "The best part is the tiny focused apps you discover there: local VPN tracker blockers, clean URL sanitizers, and ad-free media players built by people who just wanted a better tool."
+    ],
+    "tags": ["Android", "F-Droid", "Privacy"]
+  },
+  {
+    "id": "appflowy-local-first-workspace",
+    "date": "2026-12-15",
+    "title": "AppFlowy at 80k+ Stars: Notes and Docs You Actually Own",
+    "category": "productivity",
+    "categoryLabel": "Productivity & Docs",
+    "replaces": "Notion",
+    "repo": "AppFlowy-IO/AppFlowy",
+    "stars": "80k+ stars",
+    "url": "https://github.com/AppFlowy-IO/AppFlowy",
+    "summary": "Built with Flutter and a Rust core, AppFlowy gives you Notion-style docs, boards, and tables that run locally and stay fast even when your workspace grows.",
+    "whyPeopleEmbraceIt": "Offline reliability, speed, and data ownership. Nobody enjoys waiting five seconds for a simple meeting note to load when their Wi-Fi hiccups.",
+    "body": [
+      "Notion made block-based docs and databases feel effortless, right up until your workspace gets big or your internet drops on a flight. That is the exact itch AppFlowy scratched.",
+      "With a Rust core and Flutter UI, AppFlowy crossed 80,000 GitHub stars by offering familiar pages, Kanban boards, and tables that live locally on your machine or on your own server.",
+      "It fits a bigger pattern I love seeing across open source right now: people are not just looking for free copies of SaaS apps, they want faster, calmer tools they actually control."
+    ],
+    "tags": ["Rust", "Flutter", "Knowledge Base"]
+  }
+]

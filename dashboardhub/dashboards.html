@@ -1,129 +1,184 @@
-<!DOCTYPE HTML>
-<!--
-	Parallelism by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Amged's Workspace - Dashboards</title>
-		<link rel="icon" type="image/x-icon" href="/images/favicon (1).ico">
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboards | Amgad's Space</title>
+  <meta name="description" content="Power BI dashboards built by Amgad Magdy using Power Query and DAX: customer churn, retail sales, and operations." />
+  <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/portfolio.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>amgad.magdy</span>
+      </a>
 
-				<!-- Main -->
-					<section id="main">
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="dashboards.html" class="active">Dashboards</a></li>
+          <li><a href="../oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
+          <li><a href="../ai-tools.html">AI &amp; Data</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-						<!-- Items -->
-							<div class="items">
+      <div class="nav-actions">
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-								<div class="item intro span-2">
-									<h1>My Dashboards</h1>
-									<p>Created using Power BI</p>
-								</div>
+  <main>
+    <section class="hero" style="padding-bottom: 40px;">
+      <div class="container">
+        <div class="hero-eyebrow">Business Intelligence &middot; Power BI</div>
+        <h1 class="hero-title">
+          Power BI Dashboards<br />
+          <span>Built with Power Query &amp; DAX.</span>
+        </h1>
+        <p class="hero-lead">
+          A focused collection of business intelligence reports covering customer churn, retail store performance, and operations. Click any report to inspect it full-size, or use arrow keys to navigate.
+        </p>
+        <div class="hero-cta" style="margin-bottom: 0;">
+          <a href="../index.html" class="btn btn-secondary">&larr; Back to Portfolio</a>
+        </div>
+      </div>
+    </section>
 
-								<article class="item thumb span-2">
-									<h2>Churn#1</h2>
-									<a href="images/Churn1.jpg" class="image"><img src="images/Churn1.jpg" alt=""></a>
-								</article>
+    <section class="section">
+      <div class="container">
+        <div class="dashboards-grid">
+          <button type="button" class="dashboard-card span-2" data-lightbox-src="images/momkn.png" data-lightbox-title="Momkn Dashboard (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="images/momkn.png" alt="Momkn Power BI Dashboard" loading="eager" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Momkn Dashboard</span>
+              <span class="dashboard-tag">Power BI &middot; DAX</span>
+            </div>
+          </button>
 
-								<article class="item thumb span-1">
-									<h2>Churn#2</h2>
-									<a href="images/churn2.jpg" class="image"><img src="images/churn2.jpg" alt=""></a>
-								</article>
+          <button type="button" class="dashboard-card" data-lightbox-src="images/contoso.jpg" data-lightbox-title="Contoso Sales & Stores (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="images/contoso.jpg" alt="Contoso Sales and Stores Power BI Dashboard" loading="eager" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Contoso Sales &amp; Stores</span>
+              <span class="dashboard-tag">Retail BI</span>
+            </div>
+          </button>
 
+          <button type="button" class="dashboard-card" data-lightbox-src="images/megamarket.jpg" data-lightbox-title="Mega Market (Power BI)">
+            <div class="dashboard-thumb">
+              <img src="images/megamarket.jpg" alt="Mega Market Power BI Dashboard" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Mega Market</span>
+              <span class="dashboard-tag">Sales &amp; Ops</span>
+            </div>
+          </button>
 
-								<article class="item thumb span-2">
-									<h2>Churn#3</h2>
-									<a href="images/churn3.jpg" class="image"><img src="images/churn3.jpg" alt=""></a>
-								</article>
+          <button type="button" class="dashboard-card" data-lightbox-src="images/Churn1.jpg" data-lightbox-title="Customer Churn Analysis (View 01)">
+            <div class="dashboard-thumb">
+              <img src="images/Churn1.jpg" alt="Customer Churn Analysis Dashboard 1" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #1</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
 
+          <button type="button" class="dashboard-card" data-lightbox-src="images/churn2.jpg" data-lightbox-title="Customer Churn Analysis (View 02)">
+            <div class="dashboard-thumb">
+              <img src="images/churn2.jpg" alt="Customer Churn Analysis Dashboard 2" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #2</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
 
-								<article class="item thumb span-2">
-									<h2>Churn#4</h2>
-									<a href="images/churn4.jpg" class="image"><img src="images/churn4.jpg" alt=""></a>
-								</article>
+          <button type="button" class="dashboard-card" data-lightbox-src="images/churn3.jpg" data-lightbox-title="Customer Churn Analysis (View 03)">
+            <div class="dashboard-thumb">
+              <img src="images/churn3.jpg" alt="Customer Churn Analysis Dashboard 3" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #3</span>
+              <span class="dashboard-tag">Retention</span>
+            </div>
+          </button>
 
-								<article class="item thumb span-3">
-									<h2>Kingdom of the Wind</h2>
-									<a href="images/fulls/04.jpg" class="image"><img src="images/fulls/04.jpg" alt=""></a>
-								</article>
+          <button type="button" class="dashboard-card span-2" data-lightbox-src="images/churn4.jpg" data-lightbox-title="Customer Churn Analysis (View 04)">
+            <div class="dashboard-thumb">
+              <img src="images/churn4.jpg" alt="Customer Churn Analysis Dashboard 4" loading="lazy" />
+              <span class="dashboard-zoom-hint">Inspect &nearr;</span>
+            </div>
+            <div class="dashboard-info">
+              <span class="dashboard-name">Customer Churn #4</span>
+              <span class="dashboard-tag">Power BI &middot; Retention</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-								<article class="item thumb span-1">
-									<h2>The Pursuit</h2>
-									<a href="images/fulls/06.jpg" class="image"><img src="images/thumbs/06.jpg" alt=""></a>
-								</article>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; Amgad Magdy</span>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../oss.html">OSS Radar</a>
+        <a href="../ai-tools.html">AI &amp; Data</a>
+        <a href="../about.html">About</a>
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
 
-								<article class="item thumb span-2">
-									<h2>Boundless</h2>
-									<a href="images/fulls/07.jpg" class="image"><img src="images/thumbs/07.jpg" alt=""></a>
-								</article>
+  <!-- Dashboard Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Dashboard image preview">
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-secondary" id="lightbox-prev" aria-label="Previous dashboard">&larr; Prev</button>
+          <button type="button" class="btn btn-secondary" id="lightbox-next" aria-label="Next dashboard">Next &rarr;</button>
+          <button type="button" class="btn btn-secondary" id="lightbox-close" aria-label="Close preview">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
 
-								<article class="item thumb span-2">
-									<h2>The Spectators</h2>
-									<a href="images/fulls/08.jpg" class="image"><img src="images/thumbs/08.jpg" alt=""></a>
-								</article>
-
-							</div>
-
-						<!-- Items -->
-							<div class="items">
-
-								<article class="item thumb span-3"><h2>Momkn Dashboard</h2><a href="images/momkn.png" class="image"><img src="images/momkn.png" alt=""></a></article>
-								
-								
-								<article class="item thumb span-2"><h2>Contoso Sales & Stores</h2><a href="images/contoso.jpg" class="image"><img src="images/contoso.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-2"><h2>Mega Market</h2><a href="images/megamarket.jpg" class="image"><img src="images/megamarket.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-1"><h2>Contoso sales & stores</h2><a href="images/fulls/04.jpg" class="image"><img src="images/fulls/04.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-2"><h2>Ad Infinitum</h2><a href="images/fulls/02.jpg" class="image"><img src="images/thumbs/02.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-1"><h2>Different.</h2><a href="images/fulls/03.jpg" class="image"><img src="images/thumbs/03.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-2"><h2>Kingdom of the Wind</h2><a href="images/fulls/05.jpg" class="image"><img src="images/thumbs/05.jpg" alt=""></a></article>
-								
-								<article class="item thumb span-1"><h2>Elysium</h2><a href="images/fulls/04.jpg" class="image"><img src="images/thumbs/04.jpg" alt=""></a></article>
-
-							</div>
-
-					</section>
-
-				<!-- Footer -->
-					<section id="footer">
-						<section>
-							<p> <a href=""></a></p>
-						</section>
-						<section>
-							<ul class="icons">
-								<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-								<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-								<li><a href="https://github.com/AmgedMagdy" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-
-							</ul>
-							<ul class="copyright">
-								<li>&copy; AmgedMagdy</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</section>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.poptrox.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+  <script src="../assets/js/portfolio.js"></script>
+</body>
 </html>
