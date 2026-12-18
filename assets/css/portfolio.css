@@ -1510,56 +1510,120 @@ button {
 }
 
 .fw-rail {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 18px;
-  overflow-x: auto;
-  padding: 6px 8px 16px;
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-}
-
-.fw-rail::-webkit-scrollbar {
-  display: none;
+  position: relative;
 }
 
 .fw-card {
-  flex: 0 0 min(610px, 84vw);
   display: grid;
-  grid-template-columns: 0.78fr 1.55fr;
-  gap: 16px;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 24px;
   align-items: stretch;
-  padding: 15px;
-  border-radius: 18px;
+  padding: 24px;
+  border-radius: 24px;
   background: var(--bg-surface);
   border: 1px solid var(--border-medium);
-  box-shadow: inset 0 0 20px rgba(245, 226, 200, 0.025);
+  box-shadow: inset 0 0 24px rgba(245, 226, 200, 0.03), 0 18px 40px -28px rgba(0, 0, 0, 0.72);
+  transform-origin: center top;
+  will-change: transform;
   transition:
-    transform 0.35s cubic-bezier(0.26, 0.02, 0, 1),
-    border-color 0.35s cubic-bezier(0.26, 0.02, 0, 1),
-    background 0.35s cubic-bezier(0.26, 0.02, 0, 1),
-    box-shadow 0.35s cubic-bezier(0.26, 0.02, 0, 1);
+    border-color 0.4s cubic-bezier(0.26, 0.02, 0, 1),
+    background 0.4s cubic-bezier(0.26, 0.02, 0, 1),
+    box-shadow 0.4s cubic-bezier(0.26, 0.02, 0, 1);
+}
+
+@media (min-width: 769px) {
+  .fw-card {
+    position: sticky;
+    top: calc(5.25rem + 1.25rem * var(--fw-index, 0));
+    transform: scale(var(--fw-scale, 1));
+  }
 }
 
 .fw-card:hover {
-  transform: translateY(-3px);
   border-color: var(--border-accent);
   background: var(--bg-surface-hover);
-  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.85);
+  box-shadow: inset 0 0 24px rgba(217, 155, 82, 0.05), 0 22px 46px -24px rgba(0, 0, 0, 0.85);
 }
 
-.fw-card.hidden {
+.fw-card.hidden,
+.fw-card.fw-archived {
   display: none;
 }
 
-/* Full-bleed crisp image filling its entire frame */
+/* Full-bleed crisp image filling its entire frame with Karim-style hover glow */
 .fw-media {
   position: relative;
-  min-height: 175px;
-  border-radius: 11px;
+  aspect-ratio: 360 / 224;
+  min-height: 210px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #120e0b;
+  background: #140f0c;
   border: 1px solid var(--border-subtle);
+}
+
+.fw-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(at 125% 65%, rgba(217, 155, 82, 0.55) 35%, transparent 65%);
+  filter: blur(42px);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.26, 0.02, 0, 1);
+}
+
+.fw-card:hover .fw-media::before {
+  opacity: 0.28;
+}
+
+.fw-archive-btn {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 70px;
+  padding: 18px 24px;
+  border-radius: 22px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-medium);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.fw-archive-btn:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-surface-hover);
+  transform: translateY(-2px);
+}
+
+.fw-archive-btn.hidden {
+  display: none;
+}
+
+.fw-archive-arrow {
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.fw-archive-btn[aria-expanded="true"] .fw-archive-arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-card {
+    position: static;
+    transform: none !important;
+  }
 }
 
 .fw-media img {
@@ -2485,5 +2549,148 @@ button {
 
   .article-sheet {
     padding: 22px;
+  }
+
+  /* Enhanced Mobile Experience (<= 720px) */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .hero-split {
+    gap: 24px;
+  }
+
+  .portrait-cutout {
+    margin: 0 auto;
+    max-width: 265px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Horizontal swipeable filter pills on mobile */
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    max-width: 100%;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .fw-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .fw-rail-arrows {
+    align-self: flex-end;
+  }
+
+  /* Stack Featured Work cards vertically on phones for crisp readability */
+  .fw-rail {
+    gap: 14px;
+  }
+
+  .fw-card {
+    position: static;
+    transform: none !important;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .fw-media {
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .fw-spec-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  /* Use Cases mobile polish */
+  .uc-card {
+    padding: 18px 18px 20px;
+  }
+
+  .uc-title {
+    font-size: 1.08rem;
+  }
+
+  .uc-dot {
+    height: 10px;
+    width: 10px;
+  }
+
+  .uc-dot.active {
+    width: 30px;
+  }
+
+  /* Recommendations marquee mobile card width */
+  .rec-card {
+    width: min(305px, 82vw);
+    padding: 18px;
+  }
+
+  /* Contact card mobile actions */
+  .contact-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .contact-actions .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 }

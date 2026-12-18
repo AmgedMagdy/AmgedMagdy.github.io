@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Amgad's Space</title>
   <meta name="description" content="Amgad Magdy. Product analytics, analytics engineering, open-source radar, and coffee." />
-  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -142,7 +143,29 @@
       </div>
     </section>
 
-    <!-- Featured Work: Karim-Style Horizontal Scroll-Snap Rail -->
+    <!-- Use Cases I've Worked On (1-Row Casual Walkthrough Cards) -->
+    <section class="section" id="use-cases">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <div>
+            <div class="section-kicker">Behind the Scenes</div>
+            <h2 class="section-title">
+              Use Cases I've <span class="brush-wrap">Worked On<svg class="brush-svg" viewBox="0 0 165 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C46 3 118 3 163 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+            </h2>
+            <p class="section-subtitle">Client data stays private, so here are quick 5-minute walkthroughs of how we designed these, the bumps we hit, and worked examples.</p>
+          </div>
+        </div>
+
+        <div class="uc-carousel" data-usecase-carousel>
+          <div class="uc-row-grid" data-usecase-feed="data/use-cases.json">
+            <p style="color: var(--text-secondary);">Loading use cases...</p>
+          </div>
+          <div class="uc-dots" data-usecase-dots aria-label="Use case pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work: Karim-Style Vertical Sticky-Stacking Cards -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-header" style="margin-bottom: 20px;">
@@ -151,7 +174,7 @@
             <h2 class="section-title">
               Featured <span class="brush-wrap">Work<svg class="brush-svg" viewBox="0 0 110 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 3 80 3 108 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
             </h2>
-            <p class="section-subtitle">Grouped Power BI dashboards, Python analyses, SQL models, and case studies. Scroll horizontally or use the arrows to browse.</p>
+            <p class="section-subtitle">Grouped Power BI dashboards, Python analyses, SQL models, and case studies.</p>
           </div>
         </div>
 
@@ -162,11 +185,6 @@
             <button type="button" class="filter-btn" data-filter="python">Python (3)</button>
             <button type="button" class="filter-btn" data-filter="sql">SQL (2)</button>
             <button type="button" class="filter-btn" data-filter="case-study">Case Study (1)</button>
-          </div>
-
-          <div class="fw-arrows">
-            <button type="button" class="fw-arrow-btn" id="fw-prev" aria-label="Scroll projects left">&larr;</button>
-            <button type="button" class="fw-arrow-btn" id="fw-next" aria-label="Scroll projects right">&rarr;</button>
           </div>
         </div>
 
@@ -499,30 +517,14 @@
             </div>
           </article>
         </div>
+
+        <button type="button" class="fw-archive-btn" id="fw-archive-toggle" aria-expanded="false">
+          <span id="fw-archive-label">View Projects Archive (+5)</span>
+          <span class="fw-archive-arrow" aria-hidden="true">&darr;</span>
+        </button>
       </div>
     </section>
 
-    <!-- Use Cases I've Worked On (1-Row Casual Walkthrough Cards) -->
-    <section class="section" id="use-cases">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 24px;">
-          <div>
-            <div class="section-kicker">Behind the Scenes</div>
-            <h2 class="section-title">
-              Use Cases I've <span class="brush-wrap">Worked On<svg class="brush-svg" viewBox="0 0 165 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C46 3 118 3 163 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
-            </h2>
-            <p class="section-subtitle">Client data stays private, so here are quick 5-minute walkthroughs of how we designed these, the bumps we hit, and worked examples.</p>
-          </div>
-        </div>
-
-        <div class="uc-carousel" data-usecase-carousel>
-          <div class="uc-row-grid" data-usecase-feed="data/use-cases.json">
-            <p style="color: var(--text-secondary);">Loading use cases...</p>
-          </div>
-          <div class="uc-dots" data-usecase-dots aria-label="Use case pagination"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- LinkedIn Recommendations Marquee (Yehia-Inspired) -->
     <section class="section rec-section" id="recommendations">

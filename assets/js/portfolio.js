@@ -42,11 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const rail = document.getElementById('fw-rail');
-        if (rail) {
-          rail.scrollLeft = 0;
-          if (typeof window.__rebuildFwMarquee === 'function') {
-            window.__rebuildFwMarquee();
-          }
+        if (rail && typeof window.__syncFwStack === 'function') {
+          window.__syncFwStack(selected);
         }
       });
     });
@@ -72,149 +69,95 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2c. Featured Work Continuous Marquee Glide (with Hover Pause + Arrows)
+  // 2c. Featured Work: Karim-Style Vertical Sticky-Stacking + Archive Toggle
   const fwRail = document.getElementById('fw-rail');
-  const fwPrev = document.getElementById('fw-prev');
-  const fwNext = document.getElementById('fw-next');
+  const fwArchiveBtn = document.getElementById('fw-archive-toggle');
+  const fwArchiveLabel = document.getElementById('fw-archive-label');
 
-  if (fwRail && fwPrev && fwNext) {
+  if (fwRail) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let fwPaused = false;
-    let fwManualHoldUntil = 0;
-    let fwLoopWidth = 0;
-    let fwPos = 0;
-    let lastTs = 0;
-    const fwSpeedPxPerSec = 46;
+    const allFwCards = Array.from(fwRail.querySelectorAll('.fw-card'));
+    const FEATURED_LIMIT = 5;
+    let archiveExpanded = false;
+    let activeCategory = 'all';
 
-    function rebuildFwMarquee() {
-      fwRail.querySelectorAll('[data-fw-clone]').forEach((el) => el.remove());
-      const originals = Array.from(fwRail.querySelectorAll('.fw-card:not(.hidden)'));
+    function updateStackIndicesAndScale() {
+      const visibleCards = allFwCards.filter(
+        (c) => !c.classList.contains('hidden') && !c.classList.contains('fw-archived')
+      );
+      visibleCards.forEach((card, idx) => {
+        card.style.setProperty('--fw-index', String(Math.min(idx, 5)));
+      });
 
-      if (originals.length > 1) {
-        originals.forEach((card) => {
-          const clone = card.cloneNode(true);
-          clone.setAttribute('data-fw-clone', 'true');
-          clone.setAttribute('aria-hidden', 'true');
-          fwRail.appendChild(clone);
-        });
-
-        const firstOrig = originals[0];
-        const firstClone = fwRail.querySelector('[data-fw-clone]');
-        fwLoopWidth = firstClone && firstOrig ? firstClone.offsetLeft - firstOrig.offsetLeft : 0;
-      } else {
-        fwLoopWidth = 0;
+      if (reduceMotion || window.innerWidth <= 768) {
+        visibleCards.forEach((card) => card.style.setProperty('--fw-scale', '1'));
+        return;
       }
-      fwPos = fwRail.scrollLeft;
+
+      const count = visibleCards.length;
+      visibleCards.forEach((card, idx) => {
+        if (idx === count - 1) {
+          card.style.setProperty('--fw-scale', '1');
+          return;
+        }
+        const nextCard = visibleCards[idx + 1];
+        const cardRect = card.getBoundingClientRect();
+        const nextRect = nextCard.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(1, (cardRect.bottom - nextRect.top) / Math.max(cardRect.height, 1)));
+        const maxShrink = Math.min(0.08, 0.025 * (count - 1 - idx));
+        const scale = 1 - overlap * maxShrink;
+        card.style.setProperty('--fw-scale', scale.toFixed(4));
+      });
     }
 
-    window.__rebuildFwMarquee = rebuildFwMarquee;
-    rebuildFwMarquee();
+    function syncFwStack(selectedCat) {
+      if (typeof selectedCat === 'string') activeCategory = selectedCat;
+      const showArchiveControl = activeCategory === 'all' && allFwCards.length > FEATURED_LIMIT;
 
-    const getStep = () => {
-      const firstVisible = fwRail.querySelector('.fw-card:not(.hidden)');
-      return firstVisible ? firstVisible.getBoundingClientRect().width + 18 : 628;
-    };
+      allFwCards.forEach((card, idx) => {
+        const shouldHideForArchive = showArchiveControl && !archiveExpanded && idx >= FEATURED_LIMIT;
+        card.classList.toggle('fw-archived', shouldHideForArchive);
+      });
 
-    fwPrev.addEventListener('click', () => {
-      fwManualHoldUntil = performance.now() + 900;
-      let target = fwRail.scrollLeft - getStep();
-      if (fwLoopWidth > 0 && target < 0) {
-        fwRail.scrollLeft += fwLoopWidth;
-        target = fwRail.scrollLeft - getStep();
+      if (fwArchiveBtn) {
+        fwArchiveBtn.classList.toggle('hidden', !showArchiveControl);
+        fwArchiveBtn.setAttribute('aria-expanded', String(archiveExpanded));
+        if (fwArchiveLabel) {
+          const extra = allFwCards.length - FEATURED_LIMIT;
+          fwArchiveLabel.textContent = archiveExpanded
+            ? 'Hide Projects Archive'
+            : `View Projects Archive (+${extra})`;
+        }
       }
-      fwRail.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-    });
 
-    fwNext.addEventListener('click', () => {
-      fwManualHoldUntil = performance.now() + 900;
-      fwRail.scrollBy({ left: getStep(), behavior: 'smooth' });
-    });
+      updateStackIndicesAndScale();
+    }
 
-    [fwRail, fwPrev, fwNext].forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        fwPaused = true;
+    if (fwArchiveBtn) {
+      fwArchiveBtn.addEventListener('click', () => {
+        archiveExpanded = !archiveExpanded;
+        syncFwStack();
       });
-      el.addEventListener('mouseleave', () => {
-        fwPaused = false;
-        fwPos = fwRail.scrollLeft;
-      });
-      el.addEventListener('focusin', () => {
-        fwPaused = true;
-      });
-      el.addEventListener('focusout', () => {
-        fwPaused = false;
-        fwPos = fwRail.scrollLeft;
-      });
-    });
+    }
 
-    fwRail.addEventListener(
-      'wheel',
-      () => {
-        fwManualHoldUntil = performance.now() + 1200;
-      },
-      { passive: true }
-    );
+    window.__syncFwStack = syncFwStack;
+    syncFwStack('all');
 
-    fwRail.addEventListener(
-      'touchstart',
-      () => {
-        fwPaused = true;
-      },
-      { passive: true }
-    );
-
-    fwRail.addEventListener(
-      'touchend',
-      () => {
-        fwPaused = false;
-        fwManualHoldUntil = performance.now() + 1200;
-        fwPos = fwRail.scrollLeft;
-      },
-      { passive: true }
-    );
-
+    let ticking = false;
     window.addEventListener(
-      'resize',
+      'scroll',
       () => {
-        const originals = Array.from(fwRail.querySelectorAll('.fw-card:not(.hidden):not([data-fw-clone])'));
-        const firstClone = fwRail.querySelector('[data-fw-clone]');
-        if (originals.length > 1 && firstClone) {
-          fwLoopWidth = firstClone.offsetLeft - originals[0].offsetLeft;
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            updateStackIndicesAndScale();
+            ticking = false;
+          });
         }
       },
       { passive: true }
     );
-
-    function tickFwMarquee(ts) {
-      if (!lastTs) lastTs = ts;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
-
-      const lightboxOpen = document.getElementById('lightbox')?.classList.contains('open');
-      const modalOpen = document.getElementById('article-modal')?.classList.contains('open');
-
-      if (
-        !reduceMotion &&
-        !fwPaused &&
-        !lightboxOpen &&
-        !modalOpen &&
-        !document.hidden &&
-        fwLoopWidth > 0 &&
-        ts > fwManualHoldUntil
-      ) {
-        fwPos = fwRail.scrollLeft + fwSpeedPxPerSec * dt;
-        if (fwPos >= fwLoopWidth) {
-          fwPos -= fwLoopWidth;
-        }
-        fwRail.scrollLeft = fwPos;
-      }
-
-      requestAnimationFrame(tickFwMarquee);
-    }
-
-    if (!reduceMotion) {
-      requestAnimationFrame(tickFwMarquee);
-    }
+    window.addEventListener('resize', updateStackIndicesAndScale, { passive: true });
   }
 
   // 3. Grouped Lightbox Modal (supports Dashboards & Coffee photos independently)
