@@ -42,7 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         const rail = document.getElementById('fw-rail');
-        if (rail) rail.scrollTo({ left: 0, behavior: 'smooth' });
+        if (rail) {
+          rail.scrollLeft = 0;
+          if (typeof window.__rebuildFwMarquee === 'function') {
+            window.__rebuildFwMarquee();
+          }
+        }
       });
     });
   }
@@ -67,46 +72,149 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2c. Featured Work Horizontal Rail Controls + Scroll-Driven Box Motion
+  // 2c. Featured Work Continuous Marquee Glide (with Hover Pause + Arrows)
   const fwRail = document.getElementById('fw-rail');
   const fwPrev = document.getElementById('fw-prev');
   const fwNext = document.getElementById('fw-next');
 
   if (fwRail && fwPrev && fwNext) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let fwPaused = false;
+    let fwManualHoldUntil = 0;
+    let fwLoopWidth = 0;
+    let fwPos = 0;
+    let lastTs = 0;
+    const fwSpeedPxPerSec = 46;
+
+    function rebuildFwMarquee() {
+      fwRail.querySelectorAll('[data-fw-clone]').forEach((el) => el.remove());
+      const originals = Array.from(fwRail.querySelectorAll('.fw-card:not(.hidden)'));
+
+      if (originals.length > 1) {
+        originals.forEach((card) => {
+          const clone = card.cloneNode(true);
+          clone.setAttribute('data-fw-clone', 'true');
+          clone.setAttribute('aria-hidden', 'true');
+          fwRail.appendChild(clone);
+        });
+
+        const firstOrig = originals[0];
+        const firstClone = fwRail.querySelector('[data-fw-clone]');
+        fwLoopWidth = firstClone && firstOrig ? firstClone.offsetLeft - firstOrig.offsetLeft : 0;
+      } else {
+        fwLoopWidth = 0;
+      }
+      fwPos = fwRail.scrollLeft;
+    }
+
+    window.__rebuildFwMarquee = rebuildFwMarquee;
+    rebuildFwMarquee();
+
     const getStep = () => {
       const firstVisible = fwRail.querySelector('.fw-card:not(.hidden)');
-      return firstVisible ? firstVisible.getBoundingClientRect().width + 22 : 780;
+      return firstVisible ? firstVisible.getBoundingClientRect().width + 18 : 628;
     };
 
     fwPrev.addEventListener('click', () => {
-      fwRail.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      fwManualHoldUntil = performance.now() + 900;
+      let target = fwRail.scrollLeft - getStep();
+      if (fwLoopWidth > 0 && target < 0) {
+        fwRail.scrollLeft += fwLoopWidth;
+        target = fwRail.scrollLeft - getStep();
+      }
+      fwRail.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
     });
 
     fwNext.addEventListener('click', () => {
+      fwManualHoldUntil = performance.now() + 900;
       fwRail.scrollBy({ left: getStep(), behavior: 'smooth' });
     });
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const updateRailCardMotion = () => {
-      if (reduceMotion) return;
-      const railRect = fwRail.getBoundingClientRect();
-      const cards = fwRail.querySelectorAll('.fw-card:not(.hidden)');
-      cards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        // 0 when aligned at start of rail, grows as card moves left or right out of focus
-        const offset = (rect.left - railRect.left) / Math.max(railRect.width, 1);
-        const dist = Math.min(1, Math.abs(offset));
-        const scale = 1 - dist * 0.055;
-        const liftY = dist * 8;
-        const opacity = 1 - dist * 0.28;
-        card.style.transform = `translateY(${liftY.toFixed(1)}px) scale(${scale.toFixed(4)})`;
-        card.style.opacity = opacity.toFixed(3);
+    [fwRail, fwPrev, fwNext].forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        fwPaused = true;
       });
-    };
+      el.addEventListener('mouseleave', () => {
+        fwPaused = false;
+        fwPos = fwRail.scrollLeft;
+      });
+      el.addEventListener('focusin', () => {
+        fwPaused = true;
+      });
+      el.addEventListener('focusout', () => {
+        fwPaused = false;
+        fwPos = fwRail.scrollLeft;
+      });
+    });
 
-    fwRail.addEventListener('scroll', () => requestAnimationFrame(updateRailCardMotion), { passive: true });
-    window.addEventListener('resize', updateRailCardMotion, { passive: true });
-    updateRailCardMotion();
+    fwRail.addEventListener(
+      'wheel',
+      () => {
+        fwManualHoldUntil = performance.now() + 1200;
+      },
+      { passive: true }
+    );
+
+    fwRail.addEventListener(
+      'touchstart',
+      () => {
+        fwPaused = true;
+      },
+      { passive: true }
+    );
+
+    fwRail.addEventListener(
+      'touchend',
+      () => {
+        fwPaused = false;
+        fwManualHoldUntil = performance.now() + 1200;
+        fwPos = fwRail.scrollLeft;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        const originals = Array.from(fwRail.querySelectorAll('.fw-card:not(.hidden):not([data-fw-clone])'));
+        const firstClone = fwRail.querySelector('[data-fw-clone]');
+        if (originals.length > 1 && firstClone) {
+          fwLoopWidth = firstClone.offsetLeft - originals[0].offsetLeft;
+        }
+      },
+      { passive: true }
+    );
+
+    function tickFwMarquee(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const lightboxOpen = document.getElementById('lightbox')?.classList.contains('open');
+      const modalOpen = document.getElementById('article-modal')?.classList.contains('open');
+
+      if (
+        !reduceMotion &&
+        !fwPaused &&
+        !lightboxOpen &&
+        !modalOpen &&
+        !document.hidden &&
+        fwLoopWidth > 0 &&
+        ts > fwManualHoldUntil
+      ) {
+        fwPos = fwRail.scrollLeft + fwSpeedPxPerSec * dt;
+        if (fwPos >= fwLoopWidth) {
+          fwPos -= fwLoopWidth;
+        }
+        fwRail.scrollLeft = fwPos;
+      }
+
+      requestAnimationFrame(tickFwMarquee);
+    }
+
+    if (!reduceMotion) {
+      requestAnimationFrame(tickFwMarquee);
+    }
   }
 
   // 3. Grouped Lightbox Modal (supports Dashboards & Coffee photos independently)
@@ -168,18 +276,18 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Support grouped multi-view dashboard project cards (data-lightbox-gallery JSON)
-    document.querySelectorAll('[data-lightbox-gallery]').forEach((el) => {
-      el.addEventListener('click', () => {
-        try {
-          const items = JSON.parse(el.getAttribute('data-lightbox-gallery'));
-          if (Array.isArray(items) && items.length) {
-            openLightboxItems(items, 0);
-          }
-        } catch {
-          // ignore malformed gallery JSON
+    // Support grouped multi-view dashboard project cards (delegated so cloned marquee cards work too)
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-lightbox-gallery]');
+      if (!el) return;
+      try {
+        const items = JSON.parse(el.getAttribute('data-lightbox-gallery'));
+        if (Array.isArray(items) && items.length) {
+          openLightboxItems(items, 0);
         }
-      });
+      } catch {
+        // ignore malformed gallery JSON
+      }
     });
 
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
