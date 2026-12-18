@@ -4,17 +4,17 @@
    ========================================================================== */
 
 :root {
-  /* Palette: Dark Espresso + Precision Fintech */
-  --bg-base: #0e0b09;
-  --bg-surface: #16120f;
-  --bg-surface-hover: #1f1915;
-  --bg-elevated: #27201b;
-  --bg-glass: rgba(14, 11, 9, 0.86);
+  /* Palette: Rich Dark Roast Coffee + Precision Fintech */
+  --bg-base: #1b1410;
+  --bg-surface: #251c16;
+  --bg-surface-hover: #2f241c;
+  --bg-elevated: #382b22;
+  --bg-glass: rgba(27, 20, 16, 0.88);
 
   /* Borders */
-  --border-subtle: rgba(245, 226, 200, 0.08);
-  --border-medium: rgba(245, 226, 200, 0.15);
-  --border-accent: rgba(217, 155, 82, 0.42);
+  --border-subtle: rgba(245, 226, 200, 0.11);
+  --border-medium: rgba(245, 226, 200, 0.19);
+  --border-accent: rgba(217, 155, 82, 0.45);
 
   /* Text */
   --text-primary: #f5efe6;

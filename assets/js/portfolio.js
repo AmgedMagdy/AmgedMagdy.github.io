@@ -704,16 +704,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="uc-card-foot">
               <div class="fw-tools">${toolsHtml}</div>
-              <button type="button" class="fw-pill-btn" data-read-uc="${escapeHtml(item.id)}">
-                Read Walkthrough &rarr;
-              </button>
+              <a href="article.html?slug=${encodeURIComponent(item.id)}" class="fw-pill-btn">
+                Read Story &rarr;
+              </a>
             </div>
           `;
-
-          const readBtn = card.querySelector('[data-read-uc]');
-          if (readBtn) {
-            readBtn.addEventListener('click', () => openUseCaseArticle(item));
-          }
 
           ucFeedEl.appendChild(card);
         });
@@ -734,7 +729,18 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           function getStopCount() {
-            return Math.max(1, cards.length - getVisibleCount() + 1);
+            return Math.max(1, Math.ceil(cards.length / getVisibleCount()));
+          }
+
+          function getStopCardIndex(stopIndex) {
+            return Math.min(cards.length - 1, stopIndex * getVisibleCount());
+          }
+
+          function getStopScrollLeft(stopIndex) {
+            const targetCard = cards[getStopCardIndex(stopIndex)];
+            if (!targetCard) return 0;
+            const maxScroll = Math.max(0, ucFeedEl.scrollWidth - ucFeedEl.clientWidth);
+            return Math.min(maxScroll, targetCard.offsetLeft - ucFeedEl.offsetLeft);
           }
 
           function setActiveDot(index) {
@@ -749,11 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
           function scrollToStop(index) {
             const stops = getStopCount();
             currentIndex = ((index % stops) + stops) % stops;
-            const targetCard = cards[currentIndex];
-            if (targetCard) {
-              const left = targetCard.offsetLeft - ucFeedEl.offsetLeft;
-              ucFeedEl.scrollTo({ left, behavior: 'smooth' });
-            }
+            ucFeedEl.scrollTo({ left: getStopScrollLeft(currentIndex), behavior: 'smooth' });
             setActiveDot(currentIndex);
           }
 
@@ -795,7 +797,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let closest = 0;
                 let minDist = Infinity;
                 for (let i = 0; i < stops; i += 1) {
-                  const targetLeft = cards[i].offsetLeft - ucFeedEl.offsetLeft;
+                  const targetLeft = getStopScrollLeft(i);
                   const dist = Math.abs(ucFeedEl.scrollLeft - targetLeft);
                   if (dist < minDist) {
                     minDist = dist;

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story | Amgad's Space</title>
+  <meta name="description" content="Stories from building analytics systems, product telemetry, and data products by Amgad Magdy." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/article.css" />
+</head>
+<body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <!-- Bright Editorial Header -->
+  <header class="ed-header">
+    <div class="ed-header-inner">
+      <a href="index.html" class="ed-brand" aria-label="Amgad's Space home">
+        <span class="ed-brand-dot" aria-hidden="true"></span>
+        <span>amgad.magdy</span>
+      </a>
+
+      <nav class="ed-nav" aria-label="Article navigation">
+        <a href="index.html#use-cases" class="ed-back-link">&larr; All Stories</a>
+        <a href="index.html#projects" class="ed-nav-link">Work</a>
+        <a href="about.html" class="ed-nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ed-main">
+    <article class="ed-article" id="article-root">
+      <div class="ed-loading">Loading story...</div>
+    </article>
+
+    <!-- More Stories Strip -->
+    <section class="ed-more" id="more-stories-section" hidden>
+      <div class="ed-more-inner">
+        <div class="ed-more-kicker">Keep Reading</div>
+        <h2 class="ed-more-heading">More stories from the field</h2>
+        <div class="ed-more-grid" id="more-stories-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ed-footer">
+    <div class="ed-footer-inner">
+      <span>&copy; Amgad Magdy</span>
+      <div class="ed-footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#use-cases">Stories</a>
+        <a href="about.html">About</a>
+        <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/article.js"></script>
+</body>
+</html>

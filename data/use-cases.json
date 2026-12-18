@@ -1,156 +1,416 @@
 [
-  {
-    "id": "esg-free-diagnostic-swot-audit",
-    "collab": "In collaboration with SustainGRC (LevelUp ESG)",
-    "collabLogo": "images/logos/sustaingrc.jpg",
-    "readTime": "5 min read",
-    "tag": "FastAPI & Analytics Engineering",
-    "title": "Building a Free ESG Diagnostic & SWOT Audit Engine That Turned Visitors Into Clients",
-    "summary": "How we built an innovative free ESG self-assessment product using Python and FastAPI endpoints, aligning closely with frontend and backend teams to turn survey answers into dynamic SWOT audit PDFs.",
-    "tools": ["Python", "FastAPI", "Pandas", "JSON Schema", "PDF QA"],
-    "sections": [
-      {
-        "heading": "The product idea: give companies a free, genuinely useful audit first",
-        "paragraphs": [
-          "Most B2B sustainability platforms ask companies to book a long sales call before showing any value. At LevelUp ESG (now SustainGRC), we flipped that around with a much smarter growth hook: offer a free, fast ESG diagnostic audit.",
-          "A company answers a focused set of questions about their operations, and within seconds they receive a personalized PDF audit report showing their ESG maturity score, a tailored SWOT breakdown, and clear next steps on how we could help them improve. My role was building the analytical brain behind that experience."
-        ]
-      },
-      {
-        "heading": "FastAPI, frontend & backend alignment, and reviewing every PDF",
-        "paragraphs": [
-          "This was never a solo notebook exercise. I spent a lot of time on thorough alignment calls with both the backend and frontend engineers so every piece fit together cleanly: what question IDs the frontend captured, what payload shape the backend forwarded, and what exact SWOT and score structure the PDF generator expected back.",
-          "I built the calculation and SWOT scoring logic in Python and exposed it through clean FastAPI endpoints. Whenever a user finished the assessment, the backend hit our FastAPI service, which validated the incoming answers, computed weighted pillar scores and SWOT insights, and returned a strict JSON response.",
-          "My job did not stop at returning 200 OK. Once the backend wired our JSON into the dynamic PDF template, I reviewed the rendered PDF outputs end to end to catch rounding quirks, text overflows, or mismatched pillar labels before real companies ever saw them."
-        ]
-      },
-      {
-        "heading": "Worked example: FastAPI SWOT scoring contract (100% synthetic)",
-        "paragraphs": [
-          "Since client assessments are confidential, here is a synthetic example for a fictional company called Nile Roasters Co. showing how the FastAPI endpoint receives raw answers and hands back a clean, PDF-ready JSON payload."
-        ],
-        "exampleLabel": "Synthetic FastAPI Endpoint Contract (Nile Roasters Co.)",
-        "exampleCode": "# POST /api/v1/esg-audit/score (Backend -> Analytics Service)\n{\n  \"company_id\": \"sample_nile_roasters\",\n  \"answers\": [\n    { \"question_id\": \"ENV_01\", \"response\": \"monthly_metered\" },\n    { \"question_id\": \"SOC_04\", \"response\": \"annual_safety_audit\" },\n    { \"question_id\": \"GOV_02\", \"response\": \"not_applicable\" }\n  ]\n}\n\n# 200 OK JSON Response (Analytics Service -> Backend PDF Builder)\n{\n  \"overall_score\": 71.5,\n  \"maturity_band\": \"Established\",\n  \"pillars\": { \"environmental\": 68.0, \"social\": 76.0, \"governance\": 70.5 },\n  \"swot\": {\n    \"strengths\": [\"Consistent monthly utility tracking across sites\"],\n    \"weaknesses\": [\"No formal supplier sustainability checklist yet\"],\n    \"opportunities\": [\"Quick-win energy audit to cut utility spend\"],\n    \"threats\": [\"Upcoming export-market ESG disclosure rules\"]\n  }\n}"
-      },
-      {
-        "heading": "Mistakes we hit (and how we solved them)",
-        "paragraphs": [
-          "Early versions tied calculation rules directly to raw spreadsheet headers and assumed every company answered every single question. In reality, people skipped items or chose 'Not Applicable', which skewed scores and occasionally sent missing keys that broke the PDF template.",
-          "We fixed that by decoupling the question bank and SWOT rules into clean versioned JSON/CSV lookups, re-weighting denominators dynamically for N/A responses, and enforcing Pydantic / JSON schema validation right inside FastAPI so the backend never received a malformed payload."
-        ]
-      },
-      {
-        "heading": "A note of gratitude & what shipped",
-        "paragraphs": [
-          "Stack: Python, FastAPI, Pandas, Pydantic / JSON Schema, and end-to-end PDF output QA.",
-          "A huge tribute goes to Dr. Don Liyanage, who was my manager and mentor throughout this period. Working closely with him taught me how to think beyond scripts and design reliable, explainable data products that engineers and business stakeholders can both trust.",
-          "Expected output: an automated, free ESG diagnostic product that turned manual consulting audits into instant dynamic PDF reports, giving prospective clients immediate clarity and opening the door to deeper platform adoption."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "esg-carbon-emission-calculator",
-    "collab": "In collaboration with SustainGRC (LevelUp ESG)",
-    "collabLogo": "images/logos/sustaingrc.jpg",
-    "readTime": "5 min read",
-    "tag": "Carbon Math & FastAPI",
-    "title": "From Audit to Action: Engineering an ESG Carbon Emission Calculator & Reduction Planner",
-    "summary": "The natural next step after the free audit: building a FastAPI-powered carbon footprint calculator driven by ESG expert rules and official conversion factors to generate tailored reduction plans.",
-    "tools": ["Python", "FastAPI", "Parquet", "GHG Protocol", "DEFRA Factors"],
-    "sections": [
-      {
-        "heading": "The next step after the free audit",
-        "paragraphs": [
-          "Once a company saw their free ESG diagnostic PDF, the very next question was always: 'Okay, how big is our actual carbon footprint, and what should our reduction plan look like?'",
-          "That is where the ESG Carbon Emission Calculator came in. Working directly off rules defined by ESG domain experts and official 2023 conversion factor datasets, I built a Python calculation service that takes a company's operational emission inputs (electricity, fuel, heating, business operations) and outputs both their standardized carbon footprint and a structured action plan."
-        ]
-      },
-      {
-        "heading": "Methodology: turning expert GHG rules into a fast API",
-        "paragraphs": [
-          "Carbon accounting looks simple on paper (Activity Quantity multiplied by Emission Factor), until you meet real-world company data. One facility reports electricity in MWh, another in kWh; one fleet logs diesel in US gallons, another in liters; and conversion factors change every single year.",
-          "To keep calculations auditable and fast, we stored the cleaned conversion factor tables in Parquet, built a deterministic unit-normalization registry in Python, and served the calculation engine over FastAPI endpoints so the backend could pass user inputs and receive Scope 1 and Scope 2 totals plus prioritized reduction recommendations in milliseconds."
-        ]
-      },
-      {
-        "heading": "Worked example: unit normalization & action plan output (100% synthetic)",
-        "paragraphs": [
-          "Here is a 100% synthetic sample for our fictional coffee roastery, Nile Roasters Co., showing why unit normalization before factor lookup is critical and what the FastAPI response hands back to power the user's reduction plan."
-        ],
-        "exampleLabel": "Synthetic Carbon Calculation & Plan Output (Nile Roasters Co.)",
-        "exampleCode": "# Step 1: Normalize mixed inputs -> metric base units\ndiesel_liters = 500_gal_us * 3.78541       # 1,892.71 L (avoiding a 3.78x error!)\npower_kwh     = 12_MWh * 1000              # 12,000 kWh\n\n# Step 2: Apply versioned DEFRA/DESNZ factors (factor_year = 2023)\nscope1_kg = 1892.71 * 2.54602              # 4,818.88 kg CO2e\nscope2_kg = 12000.0 * 0.21233              # 2,547.96 kg CO2e\n\n# Step 3: FastAPI JSON Response -> Footprint + Tailored Plan\n{\n  \"factor_year\": \"defra_2023\",\n  \"emissions_tco2e\": { \"scope_1\": 4.82, \"scope_2\": 2.55, \"total\": 7.37 },\n  \"top_driver\": \"Mobile Combustion (65.4% of total)\",\n  \"recommended_plan\": [\n    \"Optimize delivery routing to cut Scope 1 diesel usage by 15%\",\n    \"Switch roastery electricity tariff to a verified renewable provider\"\n  ]\n}"
-      },
-      {
-        "heading": "Mistakes we caught early (and how we fixed them)",
-        "paragraphs": [
-          "Our first prototype accepted free-text unit labels and did not stamp a factor year on the output. That created two subtle risks: mismatched units silently producing wrong totals, and no audit trail if conversion factors updated the next year.",
-          "We solved both by locking unit inputs to an explicit conversion registry, binding every calculation to a versioned Parquet factor table, and validating request/response schemas directly in FastAPI with backend and frontend teams aligned on the exact fields."
-        ]
-      },
-      {
-        "heading": "Mentorship, tools & expected output",
-        "paragraphs": [
-          "Stack: Python, FastAPI, Pandas, Parquet, and GHG Protocol / DEFRA conversion factor tables.",
-          "Once again, I owe huge credit to Dr. Don Liyanage for his mentorship and sharp engineering guidance across both ESG products. He pushed us to treat every calculation as an auditable, production-grade data product rather than a one-off script.",
-          "Expected output: a fast, reproducible carbon calculator API that turns raw operational inputs into verified CO2e footprints and clear reduction plans, turning sustainability reporting from a guessing game into a concrete roadmap."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ventureble-caribbean-insights-product",
-    "collab": "In collaboration with Yele (for Ventureble)",
-    "collabLogo": "images/logos/yele.jpg",
-    "readTime": "5 min read",
-    "tag": "Product Management & Analytics",
-    "title": "From Analyst POC to Closed Deal: Building Ventureble's 9-Tab Caribbean Insights Platform",
-    "summary": "How I wore both the Product Owner and Lead Analyst hats to pitch a homepage POC, lead 3 analysts and 1 product designer in tab-by-tab sprints, and ship a 9-page Caribbean market landscape in Looker Studio.",
-    "tools": ["Product Ownership", "Looker Studio", "Data Governance", "Sprint Delivery", "Web Scraping"],
-    "sections": [
-      {
-        "heading": "Stage 1: Starting with a one-page analyst POC",
-        "paragraphs": [
-          "This project did not start with a big client brief. It started with a small proof of concept. As an analyst, I built a single homepage dashboard prototype to convince our startup founder that we could package regional market intelligence as a real product, both for internal decisions and as a service we could pitch to other startups.",
-          "Having something visual and clickable changed the conversation immediately. Instead of talking in theory about 'data services', we started reaching out to other startups with the live POC in hand. That is how Ventureble came in asking for a deep regional landscape across Caribbean countries."
-        ]
-      },
-      {
-        "heading": "Stage 2: Wearing the Product Owner hat with 3 analysts & 1 designer",
-        "paragraphs": [
-          "Once Ventureble liked the POC, the scope grew into a full 9-tab regional platform grouped into four chapters: Key Market Insights (Market Overview, Segmentation, Digital Connectivity), Economy & Finance (Living Standards, Consumer & Financial Behaviors), Labor Force (Employment, Gender Equality), and External Challenges & Drivers (Environmental Impact, Renewable Energy & Green Tech).",
-          "To keep five people moving without chaos, I ran the delivery in tight sprints where each sprint aimed to finalize one complete dashboard tab. Every tab followed a clear assembly line: the three analysts scraped public regional data, validated it against secondary sources, applied data governance rules (consistent country naming, year alignment, source logging), stored the clean tables, connected them to Looker Studio, and built the right charts. We peer-reviewed each other's numbers before anything moved forward."
-        ]
-      },
-      {
-        "heading": "Stage 3: The golden rule with our product designer",
-        "paragraphs": [
-          "Once a tab passed data and peer review, I sat down with our product designer. We agreed on one simple boundary that made the collaboration click: he never changed the chart type or touched the underlying metric logic, because those were chosen for analytical accuracy. Instead, he revamped how we told the story: visual hierarchy, whitespace, section flow, and plain-language callouts.",
-          "After each design pass, I reviewed the tab with him to make sure no nuance got lost in translation. Once approved, we shared the sprint update with stakeholders and gathered targeted feedback on specific tabs instead of waiting until the very end."
-        ]
-      },
-      {
-        "heading": "Worked example: our tab-sprint governance contract (100% synthetic)",
-        "paragraphs": [
-          "When three analysts scrape data from different international sources (World Bank, telecom regulators, energy agencies) across multiple Caribbean nations, tiny naming or year mismatches will quietly break Looker Studio filters. Below is a synthetic example of the governance spec and sprint checklist we used before any tab was allowed into design review."
-        ],
-        "exampleLabel": "Synthetic Tab-Sprint Governance Spec (Fictional Islandia Sample)",
-        "exampleCode": "# Standardized Country + Indicator Schema (Synthetic Example)\ncountry_iso | country_name | indicator_group | metric_name        | year | value | source_url\nISL_01      | Islandia N.  | connectivity    | internet_pen_pct   | 2024 | 78.4  | reg_stats_2024\nISL_02      | Islandia S.  | connectivity    | internet_pen_pct   | 2024 | 64.1  | reg_stats_2024\n\n# Sprint Definition of Done (per Dashboard Tab)\n[x] 1. Scrape & log primary source URL + reporting year per country\n[x] 2. Normalize ISO country keys & flag missing island data as NULL (never 0)\n[x] 3. Peer-review SQL/sheet formulas & chart selection with lead analyst\n[x] 4. Product designer storytelling pass (layout & narrative only, no chart swaps)\n[x] 5. PO approval -> Stakeholder async review -> Lock tab"
-      },
-      {
-        "heading": "Stage 4: Final showcase, client modifications & closing the deal",
-        "paragraphs": [
-          "When all sprints wrapped, we sat down with the Ventureble team to walk through the complete 9-tab landscape end to end. Because stakeholders had already seen incremental sprint updates, there were no big surprises. They asked for a focused round of modifications, we turned those around cleanly, and we finalized and closed the deal.",
-          "Looking back, this project was a turning point for me: it showed me how much I enjoy sitting right at the intersection of product ownership, analytics, design collaboration, and turning raw data into something a client actually wants to buy."
-        ]
-      },
-      {
-        "heading": "Tools used & expected output",
-        "paragraphs": [
-          "Stack: Google Looker Studio, web scraping & validation workflows, structured governance sheets, peer-review checklists, and sprint-based PM delivery.",
-          "Expected output: a polished, client-ready 9-tab market intelligence product covering demographics, digital connectivity, financial behavior, labor, and green energy across the Caribbean, delivered on schedule with zero data-integrity compromises."
-        ]
-      }
-    ]
-  }
+    {
+        "id":  "paymob-behavioral-analytics-ownership",
+        "collab":  "In collaboration with Paymob",
+        "collabLogo":  "images/logos/paymob-li.jpg",
+        "readTime":  "6 min read",
+        "tag":  "Product Analytics \u0026 Telemetry",
+        "coverImage":  "images/articles/paymob-analytics.jpg",
+        "coverAlt":  "Minimal editorial illustration of iOS and Android mobile telemetry flowing into clean analytics funnels",
+        "coverCaption":  "Aligning mobile event telemetry across iOS, Android, engineering, and product.",
+        "title":  "Owning Behavioral Analytics for the Paymob App in My First Year",
+        "subtitle":  "How a shared event taxonomy, endless iOS vs. Android casing battles, and close calls with mobile engineers turned raw Amplitude clicks into a product compass.",
+        "summary":  "The story of owning mobile behavioral analytics from day one: aligning KPIs with PMs, fixing iOS/Android event parity, shipping tracking with product launches, and using event trends as an early health check.",
+        "tools":  [
+                      "Amplitude",
+                      "Event Taxonomy",
+                      "Funnel Analysis",
+                      "Mobile QA"
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "In my first year at Paymob, I took ownership of behavioral analytics for the Paymob app. On paper, that sounds like building charts in **Amplitude** and sending out reports. In reality, it meant living right in the middle of the product loop: designing events before a feature was even coded, reviewing specs with frontend engineers, testing builds before release day, building funnels, and sitting down every month to show how merchants were actually operating inside the app.",
+                                                "The part I loved most was how tangible the feedback loop felt. When you watch a real merchant funnel drop at a specific step, you are not staring at an abstract percentage. You are looking at friction that slows down someone\u0027s business, and you can hand the product team a clear clue on how to cut those errors down."
+                                            ]
+                         },
+                         {
+                             "heading":  "Starting at the whiteboard with PMs and frontend engineers",
+                             "paragraphs":  [
+                                                "Good tracking never starts after a feature ships. Whenever a new flow was on the roadmap, I sat with the Paymob app Product Manager first to lock down the **KPIs** that actually mattered for that release. Once we knew what success looked like, I sat with the frontend engineers to walk through my vision for the events: what should trigger them, which **event properties** we needed to slice the data later, and what we could skip so we were not drowning in noise.",
+                                                "Because we stayed tight with the release calendar, QA testing for analytics happened right alongside product QA. The goal was always to ship clean, verified events on the exact same day the product launched, not two sprints later when everyone had already moved on."
+                                            ],
+                             "quote":  "If your tracking ships two weeks after the feature, you miss the most honest week of user behavior you will ever get."
+                         },
+                         {
+                             "heading":  "The iOS vs. Android casing war (and why taxonomy saves your sanity)",
+                             "paragraphs":  [
+                                                "If you have ever owned cross-platform mobile analytics, you already know the silent villain of every funnel: **platform parity**. Early on, one of the biggest headaches I kept running into was subtle mismatches between iOS and Android. An event property would come through with a capital letter on iOS and lowercase on Android, or two slightly different names for the exact same tap. Amplitude treats `Payment_Method` and `payment_method` as two completely different properties, which quietly splits your conversion funnel in half.",
+                                                "On top of naming drift, the two operating systems simply do not behave the same under the hood. Sometimes a specific trigger was straightforward to hook on Android and surprisingly tricky on iOS, or the exact opposite. You cannot pretend both SDKs are identical; you have to design around those OS quirks intentionally.",
+                                                "Instead of patching charts one by one, we stepped back and wrote a shared **event taxonomy and naming guideline** covering event names, property keys, casing conventions (`snake_case` everywhere), and trigger definitions. Getting iOS, Android, and product aligned on one living rulebook immediately stopped half the data bugs before they even reached staging."
+                                            ],
+                             "exampleLabel":  "Illustrative Event Taxonomy Rule (Synthetic Sample)",
+                             "exampleCode":  "// Before taxonomy guideline (splits Amplitude funnels)\niOS:     event = \"PaymentLink_Created\"  | prop = { \"ShareChannel\": \"WhatsApp\" }\nAndroid: event = \"payment_link_created\" | prop = { \"share_channel\": \"whatsapp\" }\n\n// After shared taxonomy (100% cross-platform parity)\nBoth OS: event = \"payment_link_created\" | prop = {\n  \"share_channel\": \"whatsapp\",\n  \"platform_os\": \"ios | android\",\n  \"flow_status\": \"success | error\"\n}"
+                         },
+                         {
+                             "heading":  "Leaving room for edge cases and merchant investigations",
+                             "paragraphs":  [
+                                                "I try not to over-engineer tracking for every theoretical edge case, because cluttered schemas slow engineers down. That said, after spending enough time watching how merchants use the app, you start developing a sixth sense for the moments where a flow might behave unexpectedly.",
+                                                "Whenever I suspected a feature could be used in an unusual way, I added lightweight diagnostic properties or targeted events to cover it. That paid off repeatedly whenever a Product Manager came over to investigate an incident affecting specific merchants. Instead of guessing what happened on the merchant\u0027s screen, we could trace the exact sequence of events and pinpoint where the flow broke."
+                                            ]
+                         },
+                         {
+                             "heading":  "Using event trends as a fast health check after releases",
+                             "paragraphs":  [
+                                                "One of the most rewarding surprises of owning clean behavioral telemetry was seeing it double as a lightweight **release health check**. Every so often, we would notice an unexpected shift in an event trend after an app update, an external dependency change, or a third-party network hiccup.",
+                                                "Whenever that happened, we ran a fast two-question check: did the tracking trigger change during a recent release, or were users hitting an external friction point or edge-case error we should flag for investigation? Being able to answer that with confidence turned behavioral analytics from a monthly slide deck into a proactive partner for the app team."
+                                            ],
+                             "calloutLabel":  "Takeaway from Year One",
+                             "callout":  "Owning behavioral analytics is 30% Amplitude charts and 70% alignment. When PMs, iOS engineers, and Android engineers speak the same event taxonomy, your funnels stay trustworthy and your team spots real user issues way faster."
+                         }
+                     ]
+    },
+    {
+        "id":  "paymob-dbt-analytics-engineering",
+        "collab":  "In collaboration with Paymob",
+        "collabLogo":  "images/logos/paymob-li.jpg",
+        "readTime":  "6 min read",
+        "tag":  "Analytics Engineering \u0026 dbt",
+        "coverImage":  "images/articles/paymob-dbt-modeling.jpg",
+        "coverAlt":  "Minimal editorial illustration of scattered product source tables flowing through dbt transformation layers into a unified Enterprise Data Warehouse",
+        "coverCaption":  "Bridging Product Analytics and Data Engineering with dbt to turn fragmented product tables into one shared Enterprise Data Warehouse.",
+        "title":  "When a Product Analyst Steps Into dbt: Unifying KPIs Across Products at Paymob",
+        "subtitle":  "How collaborating with data engineers to build an Enterprise Data Warehouse stopped dashboard metric drift and showed me where Product Analytics, Data Engineering, and Analytics Engineering meet.",
+        "summary":  "The story of bridging product analytics and data engineering with dbt: harmonizing POS and online product schemas, unifying KPI definitions inside an Enterprise Data Warehouse, and rebuilding dashboards on one source of truth.",
+        "tools":  [
+                      "dbt",
+                      "SQL",
+                      "Enterprise Data Warehouse",
+                      "Data Modeling"
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "At a fast-moving fintech like Paymob, you never just have one product. Over the years, different engineering squads built and shipped different payment products at high speed, from physical **POS terminals** to **online checkout** flows. That velocity is awesome for the business, but on the data side, it quietly creates a puzzle.",
+                                                "Naturally, each product evolved with its own schema design: an attribute captured one way in a POS table might be represented differently in an online source. Before we unified the modeling layer, every analyst had to build their own SQL mapping inside the dataset powering their dashboard. Eventually, if someone asked what a KPI actually meant, you had to look up whose dashboard it came from to see their personal definition, rather than trusting one company-wide truth."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Metric Drift \u0026 Single Source of Truth",
+                                                     "category":  "Analytics Concept",
+                                                     "color":  "teal",
+                                                     "text":  "Metric drift happens when two teams calculate the \u0027same\u0027 KPI (like active merchants or successful volume) with slightly different SQL filters in separate dashboards. A Single Source of Truth moves that business logic into one central, governed table so every dashboard reads the exact same number."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "When Data Engineering introduced dbt (and invited analysts to the table)",
+                             "paragraphs":  [
+                                                "The turning point came when our **Data Engineering** team introduced **dbt** to build a proper **Enterprise Data Warehouse (EDW)**. Instead of keeping modeling locked away in a separate silo, they opened the door for product analysts to contribute directly.",
+                                                "That decision made complete sense. Data engineers are masters of pipelines, orchestration, and warehouse performance, while product analysts live inside the business context every single day. We already understood how POS and online attributes mapped to each other, which edge cases mattered to stakeholders, and which KPIs leadership looked at every Monday morning. Bringing that product knowledge directly into the modeling layer was where everything clicked."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "dbt (data build tool)",
+                                                     "category":  "Analytics Stack",
+                                                     "color":  "amber",
+                                                     "text":  "An open-source transformation framework that lets data teams write modular SQL models with software-engineering discipline: version control in Git, automated data quality tests, lineage graphs, and shared documentation right inside the warehouse."
+                                                 },
+                                                 {
+                                                     "term":  "Enterprise Data Warehouse (EDW)",
+                                                     "category":  "Data Architecture",
+                                                     "color":  "indigo",
+                                                     "text":  "A central, structured analytical database designed to bring together clean, harmonized data from across every product line and operational system in a company, serving as the trusted foundation for reporting and product decisions."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "The intersection of three worlds: Data Engineering, Product Analytics, and Analytics Engineering",
+                             "paragraphs":  [
+                                                "Working through that project gave me a front-row seat to the rise of **Analytics Engineering**, the exact bridge sitting between Data Engineering and Product Analytics. A product analyst does not have to stay on the downstream side of the wall waiting for tables to appear. Because we hold the domain knowledge, define the KPIs, and own the dashboards, contributing to the upstream models is the cleanest way to own our definitions from end to end.",
+                                                "We learned the modeling techniques together as a team. I translated my product understanding into clean staging and mart models in **dbt**, sat down for thorough code and logic reviews with the data engineering team, and aligned on unified definitions across product lines. Once those core EDW models were live and tested, we went back and restructured our dashboards to run directly on top of them, retiring the fragile one-off SQL patches for good."
+                                            ],
+                             "quote":  "If product analysts own the KPIs and own the dashboards, they should have a seat at the table when those definitions are modeled in the warehouse.",
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Analytics Engineering",
+                                                     "category":  "Role \u0026 Discipline",
+                                                     "color":  "emerald",
+                                                     "text":  "The bridge between Data Engineering and Data/Product Analytics. Analytics engineers take raw ingested tables and transform them into clean, tested, well-documented datasets that make business definitions consistent across every BI tool."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Turning fragmented product flags into one unified model",
+                             "paragraphs":  [
+                                                "Under the hood, unifying multi-product sources follows a clean layered modeling pattern (often organized into **staging**, **intermediate**, and **mart** layers). In the staging layer, each raw product table gets normalized into consistent column names and data types. In the intermediate layer, product-specific attributes (such as a status field modeled differently across POS and Online) are harmonized once into a shared business rule. By the time data reaches the final fact and dimension mart tables (`fct_` and `dim_`), every dashboard is querying one governed, tested layer backed by automated dbt checks (`not_null`, `unique`, and referential integrity tests) instead of fragile dashboard-level SQL patches.",
+                                                "What made this even more validating is realizing we were solving a classic fintech scaling milestone. Multi-product tech and fintech teams like **Monzo**, **Nubank**, and **Airbnb** publicly documented running into the exact same wall as their microservices grew: separate product databases quietly creating multiple versions of the same KPI across Finance, Product, and Growth dashboards. Their unlock was the same one we pursued: moving metric definitions out of individual BI tools and into a version-controlled **dbt** transformation layer with clear lineage so everyone argues less about whose number is right and focuses more on what to do next.",
+                                                "That said, **dbt is not always the right tool for every problem**. Because dbt runs batch SQL transformations inside your data warehouse, it is not built for sub-second, real-time operational use cases like live fraud scoring or instant payment routing (where streaming engines like Kafka, Flink, or Apache Pinot shine). It can also be overkill for a very early-stage startup with one clean database and a handful of charts, where a few well-maintained SQL views get you moving faster without the overhead of Git workflows, CI pipelines, and warehouse orchestration. And if your pipeline is mostly unstructured data, image/text processing, or heavy machine learning feature engineering, Python or Spark usually fits better than pure SQL. dbt shines specifically when multiple products, teams, and dashboards start stepping on each other\u0027s definitions."
+                                            ],
+                             "sources":  [
+                                             {
+                                                 "title":  "Monzo Engineering Blog: A \u0027meshy\u0027 approach to Data \u0026 Scaling 12,000+ dbt Models",
+                                                 "url":  "https://monzo.com/blog/a-meshy-approach-to-data",
+                                                 "note":  "How Monzo enabled 100+ teams to co-own governed dbt models across billions of daily microservice events."
+                                             },
+                                             {
+                                                 "title":  "Airbnb Engineering: Minerva Metrics Platform \u0026 Metric Consistency at Scale",
+                                                 "url":  "https://medium.com/airbnb-engineering/how-airbnb-achieved-metric-consistency-at-scale-f23cc53dea70",
+                                                 "note":  "How Airbnb eliminated conflicting KPI definitions across Finance, Product, and Marketing (inspiring MetricFlow and the dbt Semantic Layer)."
+                                             },
+                                             {
+                                                 "title":  "Building Nubank: Core Datasets \u0026 Decentralized Data Platform Architecture",
+                                                 "url":  "https://building.nubank.com/enhancing-data-reliability-with-core-datasets/",
+                                                 "note":  "How Nubank built standardized Core Datasets to stop redundant reprocessing and keep multi-product metrics consistent."
+                                             },
+                                             {
+                                                 "title":  "dbt Labs Official Guide: How We Structure Our dbt Projects",
+                                                 "url":  "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview",
+                                                 "note":  "The staging, intermediate, and mart modeling blueprint used across modern analytics engineering teams."
+                                             }
+                                         ]
+                         },
+                         {
+                             "heading":  "The lesson I carry into every product kickoff now",
+                             "paragraphs":  [
+                                                "Modeling with dbt fixed the symptom brilliantly, and it also highlighted the deeper root cause. Most messy warehouse workarounds happen because data teams only see a new product after it is already live in production.",
+                                                "The real unlock is bringing data people into the room at the very beginning of building a product. When analysts and data engineers are part of the early design conversation, flags and lifecycle states are structured consistently from day one instead of being scattered unevenly across source tables for someone to untangle two years later."
+                                            ],
+                             "calloutLabel":  "Core Principle",
+                             "callout":  "Include data people at product kickoff, not after launch. Consistent source flags save months of downstream modeling work, and dbt lets product analysts and data engineers co-own one unified truth."
+                         }
+                     ]
+    },
+    {
+        "id":  "esg-free-diagnostic-swot-audit",
+        "collab":  "In collaboration with SustainGRC (LevelUp ESG)",
+        "collabLogo":  "images/logos/sustaingrc.jpg",
+        "readTime":  "5 min read",
+        "tag":  "FastAPI \u0026 Analytics Engineering",
+        "title":  "Building a Free ESG Diagnostic \u0026 SWOT Audit Engine That Turned Visitors Into Clients",
+        "summary":  "How we built an innovative free ESG self-assessment product using Python and FastAPI endpoints, aligning closely with frontend and backend teams to turn survey answers into dynamic SWOT audit PDFs.",
+        "tools":  [
+                      "Python",
+                      "FastAPI",
+                      "Pandas",
+                      "JSON Schema",
+                      "PDF QA"
+                  ],
+        "sections":  [
+                         {
+                             "heading":  "The product idea: give companies a free, genuinely useful audit first",
+                             "paragraphs":  [
+                                                "Most B2B sustainability platforms ask companies to book a long sales call before showing any value. At LevelUp ESG (now SustainGRC), we flipped that around with a much smarter growth hook: offer a free, fast ESG diagnostic audit.",
+                                                "A company answers a focused set of questions about their operations, and within seconds they receive a personalized PDF audit report showing their ESG maturity score, a tailored SWOT breakdown, and clear next steps on how we could help them improve. My role was building the analytical brain behind that experience.",
+                                                "Why does a free audit work so well for small and medium businesses? Because large enterprise buyers and export markets (especially under newer European supply-chain rules like CSRD and voluntary SME standards like GRI and VSME) increasingly ask their suppliers for proof of ESG readiness. Most growing companies have no idea where to start, so placing them on a clear four-tier maturity ladder (Nascent, Developing, Established, or Leading) takes away the guesswork on day one."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "color":  "emerald",
+                                                     "term":  "ESG Maturity \u0026 Materiality",
+                                                     "category":  "ESG Concept",
+                                                     "text":  "ESG stands for Environmental, Social, and Governance. A maturity diagnostic scores how structured a company\u0027s practices are (from ad-hoc to audit-ready), while materiality focuses attention on the few sustainability topics that actually matter most to that specific business and its buyers."
+                                                 },
+                                                 {
+                                                     "color":  "teal",
+                                                     "term":  "SWOT Analysis in Sustainability",
+                                                     "category":  "Strategy",
+                                                     "text":  "SWOT maps internal Strengths and Weaknesses against external Opportunities and Threats. In an ESG audit, it turns raw survey scores into plain business language: for example, strong energy tracking becomes a Strength, while upcoming export disclosure rules show up as a Threat you can prepare for early."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "FastAPI, frontend \u0026 backend alignment, and reviewing every PDF",
+                             "paragraphs":  [
+                                                "This was never a solo notebook exercise. I spent a lot of time on thorough alignment calls with both the backend and frontend engineers so every piece fit together cleanly: what question IDs the frontend captured, what payload shape the backend forwarded, and what exact SWOT and score structure the PDF generator expected back.",
+                                                "I built the calculation and SWOT scoring logic in Python and exposed it through clean FastAPI endpoints. Whenever a user finished the assessment, the backend hit our FastAPI service, which validated the incoming answers, computed weighted pillar scores and SWOT insights, and returned a strict JSON response.",
+                                                "My job did not stop at returning 200 OK. Once the backend wired our JSON into the dynamic PDF template, I reviewed the rendered PDF outputs end to end to catch rounding quirks, text overflows, or mismatched pillar labels before real companies ever saw them."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "color":  "amber",
+                                                     "term":  "FastAPI Endpoints",
+                                                     "category":  "API \u0026 Engineering",
+                                                     "text":  "FastAPI is a modern Python web framework used to build fast, reliable APIs. Think of an endpoint like a dedicated digital counter: the backend sends the user\u0027s survey answers to our counter, our Python logic runs the ESG scoring rules, and it hands back a clean JSON package in milliseconds."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Worked example: FastAPI SWOT scoring contract (100% synthetic)",
+                             "paragraphs":  [
+                                                "Since client assessments are confidential, here is a synthetic example for a fictional company called Nile Roasters Co. showing how the FastAPI endpoint receives raw answers and hands back a clean, PDF-ready JSON payload."
+                                            ],
+                             "exampleLabel":  "Synthetic FastAPI Endpoint Contract (Nile Roasters Co.)",
+                             "exampleCode":  "# POST /api/v1/esg-audit/score (Backend -\u003e Analytics Service)\n{\n  \"company_id\": \"sample_nile_roasters\",\n  \"answers\": [\n    { \"question_id\": \"ENV_01\", \"response\": \"monthly_metered\" },\n    { \"question_id\": \"SOC_04\", \"response\": \"annual_safety_audit\" },\n    { \"question_id\": \"GOV_02\", \"response\": \"not_applicable\" }\n  ]\n}\n\n# 200 OK JSON Response (Analytics Service -\u003e Backend PDF Builder)\n{\n  \"overall_score\": 71.5,\n  \"maturity_band\": \"Established\",\n  \"pillars\": { \"environmental\": 68.0, \"social\": 76.0, \"governance\": 70.5 },\n  \"swot\": {\n    \"strengths\": [\"Consistent monthly utility tracking across sites\"],\n    \"weaknesses\": [\"No formal supplier sustainability checklist yet\"],\n    \"opportunities\": [\"Quick-win energy audit to cut utility spend\"],\n    \"threats\": [\"Upcoming export-market ESG disclosure rules\"]\n  }\n}"
+                         },
+                         {
+                             "heading":  "Mistakes we hit (and how we solved them)",
+                             "paragraphs":  [
+                                                "Early versions tied calculation rules directly to raw spreadsheet headers and assumed every company answered every single question. In reality, people skipped items or chose \u0027Not Applicable\u0027, which skewed scores and occasionally sent missing keys that broke the PDF template.",
+                                                "We fixed that by decoupling the question bank and SWOT rules into clean versioned JSON/CSV lookups, re-weighting denominators dynamically for N/A responses, and enforcing Pydantic / JSON schema validation right inside FastAPI so the backend never received a malformed payload."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "color":  "indigo",
+                                                     "term":  "JSON Schema \u0026 Pydantic Validation",
+                                                     "category":  "Data Quality",
+                                                     "text":  "A JSON Schema is a strict blueprint defining every field name and data type an API must accept and return. Using Pydantic inside FastAPI automatically checks every payload against that blueprint so a skipped question or unexpected text never crashes the PDF generator."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "A note of gratitude \u0026 what shipped",
+                             "paragraphs":  [
+                                                "Stack: Python, FastAPI, Pandas, Pydantic / JSON Schema, and end-to-end PDF output QA.",
+                                                "A huge tribute goes to Dr. Don Liyanage, who was my manager and mentor throughout this period. Working closely with him taught me how to think beyond scripts and design reliable, explainable data products that engineers and business stakeholders can both trust.",
+                                                "Expected output: an automated, free ESG diagnostic product that turned manual consulting audits into instant dynamic PDF reports, giving prospective clients immediate clarity and opening the door to deeper platform adoption."
+                                            ]
+                         }
+                     ],
+        "coverImage":  "images/articles/esg-audit.jpg",
+        "coverAlt":  "Minimal editorial illustration of checklist nodes flowing through API brackets into a SWOT quadrant and audit report",
+        "coverCaption":  "Turning a free self-assessment questionnaire into a structured SWOT audit PDF over FastAPI."
+    },
+    {
+        "id":  "esg-carbon-emission-calculator",
+        "collab":  "In collaboration with SustainGRC (LevelUp ESG)",
+        "collabLogo":  "images/logos/sustaingrc.jpg",
+        "readTime":  "5 min read",
+        "tag":  "Carbon Math \u0026 FastAPI",
+        "title":  "From Audit to Action: Engineering an ESG Carbon Emission Calculator \u0026 Reduction Planner",
+        "summary":  "The natural next step after the free audit: building a FastAPI-powered carbon footprint calculator driven by ESG expert rules and official conversion factors to generate tailored reduction plans.",
+        "tools":  [
+                      "Python",
+                      "FastAPI",
+                      "Parquet",
+                      "GHG Protocol",
+                      "DEFRA Factors"
+                  ],
+        "sections":  [
+                         {
+                             "heading":  "The next step after the free audit",
+                             "paragraphs":  [
+                                                "Once a company saw their free ESG diagnostic PDF, the very next question was always: \u0027Okay, how big is our actual carbon footprint, and what should our reduction plan look like?\u0027",
+                                                "That is where the ESG Carbon Emission Calculator came in. Working directly off rules defined by ESG domain experts and official 2023 conversion factor datasets, I built a Python calculation service that takes a company\u0027s operational emission inputs (electricity, fuel, heating, business operations) and outputs both their standardized carbon footprint and a structured action plan.",
+                                                "In corporate carbon accounting, almost everyone aligns with the GHG Protocol Corporate Standard, which splits a company\u0027s footprint into three buckets called Scopes: Scope 1 covers direct fuel burned in things you own (like delivery vans or boilers), Scope 2 covers indirect emissions from the electricity you buy, and Scope 3 covers the wider value chain (like business travel, waste, and suppliers)."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "color":  "emerald",
+                                                     "term":  "Scope 1, 2 \u0026 3 Emissions",
+                                                     "category":  "GHG Protocol",
+                                                     "text":  "The global standard for grouping greenhouse gas emissions. Scope 1 is direct emissions you burn yourself (company fleet, generators). Scope 2 is purchased electricity or heating. Scope 3 covers upstream and downstream indirect activities like flights, shipping, and purchased goods."
+                                                 },
+                                                 {
+                                                     "color":  "teal",
+                                                     "term":  "tCO2e (Tonnes of CO2 Equivalent)",
+                                                     "category":  "Carbon Metric",
+                                                     "text":  "Different greenhouse gases trap heat at different strengths (for example, methane traps far more heat than carbon dioxide). tCO2e converts all gases into one common currency based on their Global Warming Potential so a company can add everything up into a single comparable footprint."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Methodology: turning expert GHG rules into a fast API",
+                             "paragraphs":  [
+                                                "Carbon accounting looks simple on paper (Activity Quantity multiplied by Emission Factor), until you meet real-world company data. One facility reports electricity in MWh, another in kWh; one fleet logs diesel in US gallons, another in liters; and conversion factors change every single year.",
+                                                "To keep calculations auditable and fast, we stored the cleaned conversion factor tables in Parquet, built a deterministic unit-normalization registry in Python, and served the calculation engine over FastAPI endpoints so the backend could pass user inputs and receive Scope 1 and Scope 2 totals plus prioritized reduction recommendations in milliseconds.",
+                                                "Even electricity alone has an important nuance under the GHG Protocol: Scope 2 uses dual reporting. The location-based method multiplies your kWh by the average carbon intensity of your local power grid, while the market-based method reflects your actual energy contract (so switching to a verified 100% renewable tariff can bring market-based electricity emissions down toward zero). Building the engine around recognized factor datasets like the UK Government\u0027s DEFRA/DESNZ conversion tables meant our numbers stayed transparent and defensible."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "color":  "amber",
+                                                     "term":  "DEFRA Conversion Factors",
+                                                     "category":  "Carbon Standard",
+                                                     "text":  "Published annually by the UK Government (DEFRA / DESNZ), these are among the most widely trusted global lookup tables in carbon accounting. They tell you exactly how many kilograms of CO2e are produced per liter of diesel, kWh of grid electricity, or kilometer flown."
+                                                 },
+                                                 {
+                                                     "color":  "indigo",
+                                                     "term":  "Parquet Columnar Storage",
+                                                     "category":  "Data Engineering",
+                                                     "text":  "Unlike a plain CSV spreadsheet, Apache Parquet stores data in a compressed, typed columnar format. Storing our versioned conversion factor tables in Parquet keeps lookups blazingly fast and prevents messy spreadsheet formatting bugs like numbers accidentally turning into text."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Worked example: unit normalization \u0026 action plan output (100% synthetic)",
+                             "paragraphs":  [
+                                                "Here is a 100% synthetic sample for our fictional coffee roastery, Nile Roasters Co., showing why unit normalization before factor lookup is critical and what the FastAPI response hands back to power the user\u0027s reduction plan."
+                                            ],
+                             "exampleLabel":  "Synthetic Carbon Calculation \u0026 Plan Output (Nile Roasters Co.)",
+                             "exampleCode":  "# Step 1: Normalize mixed inputs -\u003e metric base units\ndiesel_liters = 500_gal_us * 3.78541       # 1,892.71 L (avoiding a 3.78x error!)\npower_kwh     = 12_MWh * 1000              # 12,000 kWh\n\n# Step 2: Apply versioned DEFRA/DESNZ factors (factor_year = 2023)\nscope1_kg = 1892.71 * 2.54602              # 4,818.88 kg CO2e\nscope2_kg = 12000.0 * 0.21233              # 2,547.96 kg CO2e\n\n# Step 3: FastAPI JSON Response -\u003e Footprint + Tailored Plan\n{\n  \"factor_year\": \"defra_2023\",\n  \"emissions_tco2e\": { \"scope_1\": 4.82, \"scope_2\": 2.55, \"total\": 7.37 },\n  \"top_driver\": \"Mobile Combustion (65.4% of total)\",\n  \"recommended_plan\": [\n    \"Optimize delivery routing to cut Scope 1 diesel usage by 15%\",\n    \"Switch roastery electricity tariff to a verified renewable provider\"\n  ]\n}"
+                         },
+                         {
+                             "heading":  "Mistakes we caught early (and how we fixed them)",
+                             "paragraphs":  [
+                                                "Our first prototype accepted free-text unit labels and did not stamp a factor year on the output. That created two subtle risks: mismatched units silently producing wrong totals, and no audit trail if conversion factors updated the next year.",
+                                                "We solved both by locking unit inputs to an explicit conversion registry, binding every calculation to a versioned Parquet factor table, and validating request/response schemas directly in FastAPI with backend and frontend teams aligned on the exact fields."
+                                            ]
+                         },
+                         {
+                             "heading":  "Mentorship, tools \u0026 expected output",
+                             "paragraphs":  [
+                                                "Stack: Python, FastAPI, Pandas, Parquet, and GHG Protocol / DEFRA conversion factor tables.",
+                                                "Once again, I owe huge credit to Dr. Don Liyanage for his mentorship and sharp engineering guidance across both ESG products. He pushed us to treat every calculation as an auditable, production-grade data product rather than a one-off script.",
+                                                "Expected output: a fast, reproducible carbon calculator API that turns raw operational inputs into verified CO2e footprints and clear reduction plans, turning sustainability reporting from a guessing game into a concrete roadmap."
+                                            ]
+                         }
+                     ],
+        "coverImage":  "images/articles/esg-calculator.jpg",
+        "coverAlt":  "Minimal editorial illustration of energy activity blocks flowing into a downward carbon reduction curve and balance scale",
+        "coverCaption":  "Turning operational utility and fleet inputs into deterministic Scope 1, 2, and 3 footprints and reduction plans."
+    },
+    {
+        "id":  "ventureble-caribbean-insights-product",
+        "collab":  "In collaboration with Yele",
+        "collabLogo":  "images/logos/yele.jpg",
+        "readTime":  "5 min read",
+        "tag":  "Product Management \u0026 Analytics",
+        "title":  "From Analyst POC to Closed Deal: Building a 9-Tab Caribbean Insights Platform",
+        "summary":  "How I wore both the Product Owner and Lead Analyst hats to pitch a homepage POC, lead 3 analysts and 1 product designer in tab-by-tab sprints, and ship a 9-page Caribbean market landscape in Looker Studio.",
+        "tools":  [
+                      "Product Ownership",
+                      "Looker Studio",
+                      "Data Governance",
+                      "Sprint Delivery",
+                      "Web Scraping"
+                  ],
+        "sections":  [
+                         {
+                             "heading":  "Stage 1: Starting with a one-page analyst POC",
+                             "paragraphs":  [
+                                                "This project did not start with a big client brief. It started with a small proof of concept. As an analyst, I built a single homepage dashboard prototype to convince our startup founder that we could package regional market intelligence as a real product, both for internal decisions and as a service we could pitch to other startups.",
+                                                "Having something visual and clickable changed the conversation immediately. Instead of talking in theory about \u0027data services\u0027, we started reaching out to other startups with the live POC in hand. That is how a Caribbean venture client came in asking for a deep regional landscape across Caribbean countries."
+                                            ]
+                         },
+                         {
+                             "heading":  "Stage 2: Wearing the Product Owner hat with 3 analysts \u0026 1 designer",
+                             "paragraphs":  [
+                                                "Once the client liked the POC, the scope grew into a full 9-tab regional platform grouped into four chapters: Key Market Insights (Market Overview, Segmentation, Digital Connectivity), Economy \u0026 Finance (Living Standards, Consumer \u0026 Financial Behaviors), Labor Force (Employment, Gender Equality), and External Challenges \u0026 Drivers (Environmental Impact, Renewable Energy \u0026 Green Tech).",
+                                                "To keep five people moving without chaos, I ran the delivery in tight sprints where each sprint aimed to finalize one complete dashboard tab. Every tab followed a clear assembly line: the three analysts scraped public regional data, validated it against secondary sources, applied data governance rules (consistent country naming, year alignment, source logging), stored the clean tables, connected them to Looker Studio, and built the right charts. We peer-reviewed each other\u0027s numbers before anything moved forward."
+                                            ]
+                         },
+                         {
+                             "heading":  "Stage 3: The golden rule with our product designer",
+                             "paragraphs":  [
+                                                "Once a tab passed data and peer review, I sat down with our product designer. We agreed on one simple boundary that made the collaboration click: he never changed the chart type or touched the underlying metric logic, because those were chosen for analytical accuracy. Instead, he revamped how we told the story: visual hierarchy, whitespace, section flow, and plain-language callouts.",
+                                                "After each design pass, I reviewed the tab with him to make sure no nuance got lost in translation. Once approved, we shared the sprint update with stakeholders and gathered targeted feedback on specific tabs instead of waiting until the very end."
+                                            ]
+                         },
+                         {
+                             "heading":  "Worked example: our tab-sprint governance contract (100% synthetic)",
+                             "paragraphs":  [
+                                                "When three analysts scrape data from different international sources (World Bank, telecom regulators, energy agencies) across multiple Caribbean nations, tiny naming or year mismatches will quietly break Looker Studio filters. Below is a synthetic example of the governance spec and sprint checklist we used before any tab was allowed into design review."
+                                            ],
+                             "exampleLabel":  "Synthetic Tab-Sprint Governance Spec (Fictional Islandia Sample)",
+                             "exampleCode":  "# Standardized Country + Indicator Schema (Synthetic Example)\ncountry_iso | country_name | indicator_group | metric_name        | year | value | source_url\nISL_01      | Islandia N.  | connectivity    | internet_pen_pct   | 2024 | 78.4  | reg_stats_2024\nISL_02      | Islandia S.  | connectivity    | internet_pen_pct   | 2024 | 64.1  | reg_stats_2024\n\n# Sprint Definition of Done (per Dashboard Tab)\n[x] 1. Scrape \u0026 log primary source URL + reporting year per country\n[x] 2. Normalize ISO country keys \u0026 flag missing island data as NULL (never 0)\n[x] 3. Peer-review SQL/sheet formulas \u0026 chart selection with lead analyst\n[x] 4. Product designer storytelling pass (layout \u0026 narrative only, no chart swaps)\n[x] 5. PO approval -\u003e Stakeholder async review -\u003e Lock tab"
+                         },
+                         {
+                             "heading":  "Stage 4: Final showcase, client modifications \u0026 closing the deal",
+                             "paragraphs":  [
+                                                "When all sprints wrapped, we sat down with the client team to walk through the complete 9-tab landscape end to end. Because stakeholders had already seen incremental sprint updates, there were no big surprises. They asked for a focused round of modifications, we turned those around cleanly, and we finalized and closed the deal.",
+                                                "Looking back, this project was a turning point for me: it showed me how much I enjoy sitting right at the intersection of product ownership, analytics, design collaboration, and turning raw data into something a client actually wants to buy."
+                                            ]
+                         },
+                         {
+                             "heading":  "Tools used \u0026 expected output",
+                             "paragraphs":  [
+                                                "Stack: Google Looker Studio, web scraping \u0026 validation workflows, structured governance sheets, peer-review checklists, and sprint-based PM delivery.",
+                                                "Expected output: a polished, client-ready 9-tab market intelligence product covering demographics, digital connectivity, financial behavior, labor, and green energy across the Caribbean, delivered on schedule with zero data-integrity compromises."
+                                            ]
+                         }
+                     ],
+        "coverImage":  "images/articles/ventureble-insights.jpg",
+        "coverAlt":  "Minimal editorial illustration of layered archipelago contours and sleek overlapping dashboard cards",
+        "coverCaption":  "From a single analyst prototype to a 9-tab Caribbean market landscape delivered in sprints."
+    }
 ]
