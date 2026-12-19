@@ -17,11 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/"/g, '&quot;');
   }
 
-  // Allow safe inline `code` and **bold** formatting inside paragraphs
+  // Allow safe inline `code`, **bold**, and [label](url) links inside paragraphs
   function formatInline(text) {
     return escapeHtml(text)
       .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+        const isExt = /^https?:\/\//i.test(url);
+        const target = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${url}" class="ed-inline-link"${target}>${label}</a>`;
+      });
   }
 
   // Reading progress bar
@@ -38,8 +43,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const params = new URLSearchParams(window.location.search);
   const requestedSlug = params.get('slug') || '';
+  const articleType = params.get('type') || 'usecase';
+  const isStarter = articleType === 'starter';
+  const isInspired = articleType === 'inspired';
+  const primaryFeed = isStarter
+    ? 'data/starter-projects.json'
+    : isInspired
+      ? 'data/inspired-posts.json'
+      : 'data/use-cases.json';
 
-  fetch('data/use-cases.json')
+  fetch(primaryFeed)
     .then((res) => {
       if (!res.ok) throw new Error('Could not load stories');
       return res.json();
@@ -52,6 +65,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const item = items.find((x) => x.id === requestedSlug) || items[0];
       document.title = `${item.title} | Amgad's Space`;
+
+      const backLink = document.querySelector('.ed-back-link');
+      if (backLink && isStarter) {
+        backLink.href = 'index.html#projects';
+        backLink.innerHTML = '&larr; Starter Projects';
+      } else if (backLink && isInspired) {
+        backLink.href = 'inspired.html';
+        backLink.innerHTML = '&larr; Inspired';
+      }
 
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc && item.summary) {
@@ -82,13 +104,19 @@ document.addEventListener('DOMContentLoaded', () => {
           const quote = sec.quote
             ? `<blockquote class="ed-quote">${escapeHtml(sec.quote)}</blockquote>`
             : '';
-          const callout = sec.callout
+          const callout = sec.callout || (Array.isArray(sec.calloutItems) && sec.calloutItems.length)
             ? `
               <aside class="ed-callout">
-                ${sec.calloutLabel ? `<span class="ed-callout-label">${escapeHtml(sec.calloutLabel)}</span><br />` : ''}
-                ${formatInline(sec.callout)}
+                ${sec.calloutLabel ? `<span class="ed-callout-label">${escapeHtml(sec.calloutLabel)}</span>` : ''}
+                ${sec.callout ? `<p class="ed-callout-p">${formatInline(sec.callout)}</p>` : ''}
+                ${Array.isArray(sec.calloutItems) && sec.calloutItems.length
+                  ? `<ul class="ed-list">${sec.calloutItems.map((li) => `<li>${formatInline(li)}</li>`).join('')}</ul>`
+                  : ''}
               </aside>
             `
+            : '';
+          const bullets = Array.isArray(sec.bullets) && sec.bullets.length
+            ? `<ul class="ed-list ed-body-list">${sec.bullets.map((li) => `<li>${formatInline(li)}</li>`).join('')}</ul>`
             : '';
           const example = sec.exampleCode
             ? `
@@ -141,9 +169,25 @@ document.addEventListener('DOMContentLoaded', () => {
             `
             : '';
 
-          return `<section class="ed-section">${heading}${paras}${defs}${quote}${example}${sources}${callout}</section>`;
+          return `<section class="ed-section">${heading}${paras}${bullets}${defs}${quote}${example}${sources}${callout}</section>`;
         })
         .join('');
+
+      const linksHtml = Array.isArray(item.links) && item.links.length
+        ? `
+          <div class="ed-links-bar">
+            ${item.links
+              .map(
+                (l, i) => `
+                  <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="ed-ext-btn${i === 0 ? ' primary' : ''}">
+                    ${escapeHtml(l.label)} &nearr;
+                  </a>
+                `
+              )
+              .join('')}
+          </div>
+        `
+        : '';
 
       root.innerHTML = `
         <div class="ed-meta-row">
@@ -168,6 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="ed-tools-row">${toolsHtml}</div>
         </div>
 
+        ${linksHtml}
+
         ${coverHtml}
 
         <div class="ed-body">
@@ -184,13 +230,20 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       // Render "More Stories" strip
-      const others = items.filter((x) => x.id !== item.id);
+      const others = items.filter((x) => x.id !== item.id).slice(0, 3);
       if (others.length && moreSection && moreGrid) {
+        const moreHeading = moreSection.querySelector('.ed-more-heading');
+        if (moreHeading && isStarter) {
+          moreHeading.textContent = 'More hands-on starter projects';
+        } else if (moreHeading && isInspired) {
+          moreHeading.textContent = 'More inspired reads';
+        }
+        const typeParam = isStarter ? '&type=starter' : isInspired ? '&type=inspired' : '';
         moreSection.hidden = false;
         moreGrid.innerHTML = others
           .map(
             (o) => `
-              <a href="article.html?slug=${encodeURIComponent(o.id)}" class="ed-more-card">
+              <a href="article.html?slug=${encodeURIComponent(o.id)}${typeParam}" class="ed-more-card">
                 ${o.coverImage ? `<img src="${escapeHtml(o.coverImage)}" alt="${escapeHtml(o.title)}" class="ed-more-thumb" loading="lazy" />` : ''}
                 <div class="ed-more-body">
                   <span class="ed-more-collab">${escapeHtml(o.collab)}</span>

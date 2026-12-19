@@ -1,0 +1,355 @@
+[
+    {
+        "id":  "medical-no-shows-egfwd",
+        "collab":  "egFWD Nanodegree",
+        "collabLogo":  "images/favicon.ico",
+        "readTime":  "5 min read",
+        "tag":  "Python \u0026 Data Cleaning",
+        "coverImage":  "images/medical.jpg",
+        "coverAlt":  "Medical Appointment No-Shows exploratory analysis preview",
+        "coverCaption":  "Questioning dirty rows before trusting a single chart: my first real data shock.",
+        "title":  "Medical Appointment No-Shows: My First Real \u0027Data Shock\u0027",
+        "subtitle":  "How asking my mentor why a hospital dataset showed alcoholism in young kids and impossible clinical flags taught me the most important habit in analytics: never trust raw data blindly.",
+        "summary":  "An egFWD Python \u0026 Pandas starter project analyzing over 100,000 hospital appointments to understand missed visits, complete with the notebook, my \u0027first data shock\u0027 story, and cleaning tasks you can try yourself.",
+        "tools":  [
+                      "Python",
+                      "Pandas",
+                      "EDA",
+                      "Data Cleaning"
+                  ],
+        "links":  [
+                      {
+                          "label":  "View Jupyter Notebook",
+                          "url":  "https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb"
+                      },
+                      {
+                          "label":  "Get Kaggle Dataset",
+                          "url":  "https://www.kaggle.com/datasets/joniarroba/noshowappointments"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "This was one of my foundational projects during the **egFWD Data Analysis Nanodegree**, working with over 100,000 Brazilian public clinic appointments to figure out what drives patients to miss their scheduled visits (lead time between booking and visit, SMS reminders, age groups, and chronic condition flags).",
+                                                "On paper, it looks like a straightforward **Exploratory Data Analysis (EDA)** exercise in Python and Pandas. In reality, it gave me my very first **data shock**, the moment I realized real-world datasets are messy, contradictory, and occasionally bizarre."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Exploratory Data Analysis (EDA)",
+                                                     "category":  "Analytics Concept",
+                                                     "color":  "emerald",
+                                                     "text":  "The detective phase of any data project. Before building dashboards or models, EDA means inspecting distributions, spotting missing values, checking impossible edge cases, and testing early hypotheses so you understand what your dataset is actually saying (and where it might be lying)."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "The \u0027Wait, is this even possible?\u0027 moment with my mentor",
+                             "paragraphs":  [
+                                                "As I sliced the dataset by gender, age, and medical flags, I stumbled onto rows that made zero sense at first glance. Certain clinical conditions appeared for genders that should not have them, and the `Alcoholism` flag showed up for very young children and extremely elderly patients (alongside negative ages like `-1`!).",
+                                                "I remember messaging my mentor back then asking: \u0027Wait, if some of these conditions cannot happen to men, or alcoholism should not show up in little kids, why is the data showing that?\u0027 It pushed me to search the internet for medical context and clinic data-entry quirks. That was my first real lesson as an analyst: sometimes an anomaly is a real edge case you did not know existed, and sometimes it is a human data-entry mistake at the clinic desk. Either way, **you never just plot raw columns without investigating them first.**"
+                                            ],
+                             "quote":  "Your job as an analyst is not to make charts out of whatever CSV lands on your desk. It is to question the rows that do not make sense before anyone makes a decision on them."
+                         },
+                         {
+                             "heading":  "Hands-on task brief for aspiring analysts",
+                             "paragraphs":  [
+                                                "Want to practice real data cleaning and EDA? Grab the dataset from Kaggle, open a fresh Jupyter Notebook, and work through these exact checks one by one before building your final visuals:"
+                                            ],
+                             "calloutLabel":  "Starter Tasks (Try These Step by Step)",
+                             "calloutItems":  [
+                                                  "**Audit impossible values first:** Check `Age` for negative numbers or extreme outliers, and check whether `ScheduledDay` ever occurs after `AppointmentDay`.",
+                                                  "**Cross-check medical flags:** Slice `Alcoholism`, `Hypertension`, and other clinical columns across age buckets and gender to spot questionable records and decide how to document or filter them.",
+                                                  "**Engineer useful features:** Calculate `wait_days` (days between booking and visit) and group patients into clean age bands.",
+                                                  "**Test the SMS reminder hypothesis:** Check whether receiving an SMS reminder actually lowers no-show rates once you control for `wait_days`.",
+                                                  "**Enhancement idea:** Build a simple baseline model or a one-page summary recommending which clinic segment should get phone reminders first."
+                                              ]
+                         }
+                     ]
+    },
+    {
+        "id":  "us-bikeshare-cli-egfwd",
+        "collab":  "egFWD Nanodegree",
+        "collabLogo":  "images/favicon.ico",
+        "readTime":  "5 min read",
+        "tag":  "Python CLI \u0026 Pandas",
+        "coverImage":  "images/articles/starter-bikeshare.jpg",
+        "coverAlt":  "Minimal editorial illustration of a Python terminal window, geometric bicycle, and hourly trip chart",
+        "coverCaption":  "Turning raw city bikeshare CSVs into an interactive command-line exploration tool.",
+        "title":  "US Bikeshare CLI Explorer: Building Your First Interactive Python Tool",
+        "subtitle":  "A hands-on egFWD Python project analyzing trip patterns across Chicago, New York City, and Washington, packaged as a starter brief with requirements and upgrade ideas.",
+        "summary":  "Build an interactive terminal-based analytics explorer in Python and Pandas across three US cities, practicing input validation, datetime slicing, and descriptive statistics.",
+        "tools":  [
+                      "Python",
+                      "Pandas",
+                      "CLI",
+                      "Input Validation"
+                  ],
+        "links":  [
+                      {
+                          "label":  "View My Python Script",
+                          "url":  "https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "Before jumping into fancy dashboards, one of the best exercises you can do as an aspiring analyst is building a clean, interactive **command-line tool (CLI)** in pure Python and Pandas. During my **egFWD Nanodegree**, I built this script to let a user explore six months of bikeshare trip data across **Chicago**, **New York City**, and **Washington, D.C.** right from the terminal.",
+                                                "The real skill this project builds is not just calling `.mean()` or `.value_counts()`. It forces you to handle messy user input gracefully, write modular functions, handle missing columns cleanly (Washington\u0027s CSV lacks Gender and Birth Year!), and present numbers in a readable way."
+                                            ]
+                         },
+                         {
+                             "heading":  "Requirements: try building this yourself",
+                             "paragraphs":  [
+                                                "If you are learning Python for data analysis, treat this as a weekend mini-project. Here is the exact scope to aim for:"
+                                            ],
+                             "calloutLabel":  "Core Project Requirements",
+                             "calloutItems":  [
+                                                  "**Interactive city, month \u0026 day filters:** Prompt the user for Chicago, NYC, or Washington, a month (`january` to `june`, or `all`), and a day of week, handling typos and mixed casing without crashing.",
+                                                  "**Popular times of travel:** Compute the most common month, day of week, and start hour from parsed datetime columns.",
+                                                  "**Popular stations \u0026 routes:** Identify the busiest start station, busiest end station, and most frequent trip combination (`Start Station -\u003e End Station`).",
+                                                  "**Trip duration summary:** Display total and average travel time in readable units (minutes/hours, not just raw seconds).",
+                                                  "**User demographics with schema safety:** Output subscriber vs. customer counts, plus gender and birth-year stats while safely skipping those columns for Washington.",
+                                                  "**Raw data pagination:** Ask if the user wants to inspect 5 raw rows at a time until they choose to stop."
+                                              ]
+                         },
+                         {
+                             "heading":  "How to take it to the next level (suggested enhancements)",
+                             "paragraphs":  [
+                                                "Once the base script works cleanly, try adding any of these upgrades so your GitHub repo stands out above a standard course submission:"
+                                            ],
+                             "bullets":  [
+                                             "**Add unit tests with `pytest`:** Test your input validation and summary calculations on a tiny mock DataFrame.",
+                                             "**Export filtered summaries:** Let the user save the current city/month report to a clean CSV or Markdown file.",
+                                             "**Upgrade the CLI UX:** Replace `input()` loops with a modern Python CLI library like **Typer** or **Click** and colorized terminal tables.",
+                                             "**Save a quick visual:** Generate a clean **Matplotlib** hourly-demand chart for the chosen city and save it to disk."
+                                         ]
+                         }
+                     ]
+    },
+    {
+        "id":  "covid19-sql-lockdown",
+        "collab":  "Lockdown SQL Practice",
+        "collabLogo":  "images/favicon.ico",
+        "readTime":  "5 min read",
+        "tag":  "SQL \u0026 Window Functions",
+        "coverImage":  "images/covid.jpg",
+        "coverAlt":  "COVID-19 SQL Exploration preview",
+        "coverCaption":  "Self-training on real multi-table SQL during lockdown using public global health data.",
+        "title":  "COVID-19 SQL Exploration: How I Trained Myself on SQL During Lockdown",
+        "subtitle":  "What SQL queries do data analysts actually write in real work? Here is the lockdown SQL roadmap I practiced, plus an honest look at what matters most on the job.",
+        "summary":  "What SQL queries do analysts actually write at work? A beginner-friendly SQL roadmap covering Joins, CTEs, Window Functions, and Views using public COVID-19 data, plus the real balance between SQL syntax and product thinking.",
+        "tools":  [
+                      "SQL",
+                      "CTEs",
+                      "Window Functions",
+                      "Views"
+                  ],
+        "links":  [
+                      {
+                          "label":  "View My SQL Script",
+                          "url":  "https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3"
+                      },
+                      {
+                          "label":  "Get Our World in Data Dataset",
+                          "url":  "https://github.com/owid/covid-19-data"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "During the lockdown, I wanted to sharpen my **SQL** beyond toy 10-row textbook tables. Pulling the public **Our World in Data** COVID-19 dataset (split into separate `CovidDeaths` and `CovidVaccinations` tables) gave me a real, evolving multi-table dataset where every query answered a question the whole world was watching.",
+                                                "If you are just starting out with SQL, this is still one of the cleanest hands-on projects you can do because it naturally pushes you from basic `SELECT` statements all the way up to **Window Functions**, **CTEs**, and **Views**."
+                                            ]
+                         },
+                         {
+                             "heading":  "The exact progression of SQL tasks I worked through",
+                             "paragraphs":  [
+                                                "Instead of writing random queries, I structured my exploration in five progressive levels so each query built a new SQL muscle:"
+                                            ],
+                             "calloutLabel":  "5-Step SQL Practice Roadmap",
+                             "calloutItems":  [
+                                                  "**Ratios \u0026 NULL safety:** Compute infection rate (`total_cases / population`) and case fatality ratio (`total_deaths / total_cases`) per country while filtering out aggregate continent rows (`WHERE continent IS NOT NULL`).",
+                                                  "**Aggregations \u0026 type casting:** Rank countries and continents by peak infection count and death count using `MAX(CAST(total_deaths AS INT))`.",
+                                                  "**Multi-table Joins:** Join `CovidDeaths` and `CovidVaccinations` cleanly on both `location` and `date` without duplicating rows.",
+                                                  "**Window Functions:** Calculate a rolling cumulative vaccination count per country using `SUM(new_vaccinations) OVER (PARTITION BY location ORDER BY date)`.",
+                                                  "**CTEs, Temp Tables \u0026 Views:** Wrap the rolling total inside a CTE (`WITH PopVsVac AS (...)`) to compute percentage of population vaccinated, then save the final query as a reusable `CREATE VIEW` ready for any BI tool."
+                                              ]
+                         },
+                         {
+                             "heading":  "Why this still pays off in real analytics jobs",
+                             "paragraphs":  [
+                                                "Every single pattern in that script (`NULL` filtering, safe type casting, `PARTITION BY` running totals, and modular CTEs) is something I still write almost every day in Trino, Redshift, and dbt. If you can write those five steps cleanly without copying and pasting, you are already ahead of most entry-level candidates."
+                                            ]
+                         },
+                         {
+                             "heading":  "The question every aspiring analyst asks: what SQL do we actually write at work?",
+                             "paragraphs":  [
+                                                "If you browse coding interview sites, it is easy to think real data analysts spend eight hours a day writing terrifying five-level nested subqueries. In real product and analytics jobs, the rhythm is very different. Most days, **the SQL syntax is not the main concern; the product is.**",
+                                                "Across practitioner surveys and real-world analytics guides from Mode, DataLemur, and Holistics, a typical analyst\u0027s week breaks down cleanly: roughly half of your queries are straightforward, readable SELECT, WHERE, GROUP BY, CASE WHEN, and LEFT JOIN pulls answering fast product questions; about a third are modular **CTEs** (WITH blocks) cleaning messy tables, deduplicating rows, and standardizing definitions; and the remaining slice uses **Window Functions** (ROW_NUMBER(), LAG(), SUM() OVER) for retention cohorts, user funnels, and running totals.",
+                                                "Practitioners consistently repeat the same reality check: **writing the query is maybe 30% of the job.** The real work (the other 70%) is finding where the data actually lives, translating a vague product question like \u0027Why did checkout drop on Tuesday?\u0027 into the right metric definition, spotting when a number looks off because of a product quirk, and helping the team decide what to ship next. Clean, readable SQL beats clever SQL every single time."
+                                            ],
+                             "quote":  "The hardest part of SQL at work is rarely the syntax. It is understanding the product well enough to know which question, which table, and which metric actually matter.",
+                             "sources":  [
+                                             {
+                                                 "title":  "Mode SQL Business Analytics Training (Yammer Product Case Studies)",
+                                                 "url":  "https://mode.com/sql-tutorial/sql-business-analytics-training/",
+                                                 "note":  "Real-world open-ended product investigations like diagnosing a sudden weekly engagement drop instead of isolated syntax drills."
+                                             },
+                                             {
+                                                 "title":  "DataLemur SQL Tutorial (Real Tech \u0026 Product Analytics SQL)",
+                                                 "url":  "https://datalemur.com/sql-tutorial",
+                                                 "note":  "Practical breakdown of the joins, CASE WHEN logic, CTEs, and window functions product analysts use every week."
+                                             },
+                                             {
+                                                 "title":  "Select Star SQL (Interactive Real-World SQL Guide)",
+                                                 "url":  "https://selectstarsql.com/",
+                                                 "note":  "A free interactive book built around real public datasets, focused on thinking critically about messy data."
+                                             },
+                                             {
+                                                 "title":  "dbt Labs Official Guide: Structuring Modular SQL Models",
+                                                 "url":  "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview",
+                                                 "note":  "Why modern analytics teams favor simple, readable, layered CTEs over clever one-off query gymnastics."
+                                             }
+                                         ]
+                         }
+                     ]
+    },
+    {
+        "id":  "retail-sales-nti-powerbi",
+        "collab":  "NTI Data Analytics",
+        "collabLogo":  "images/favicon.ico",
+        "readTime":  "5 min read",
+        "tag":  "Power BI \u0026 Self-Critique",
+        "coverImage":  "dashboardhub/images/contoso.jpg",
+        "coverAlt":  "Retail Sales and Stores Power BI dashboard preview",
+        "coverCaption":  "Looking back at my NTI Contoso Retail BI dashboard: what worked, and how I would redesign it today.",
+        "title":  "Retail Sales Power BI (NTI): What Worked, and How I Would Rebuild It Today",
+        "subtitle":  "Looking back at my NTI retail dashboard with fresher eyes: the Contoso dataset link, what I would redesign today, and the reporting rules every BI analyst should follow.",
+        "summary":  "An NTI Data Analytics Power BI project on Microsoft\u0027s Contoso retail dataset, paired with the modern dataset link, an honest self-critique, and practical BI reporting lessons.",
+        "tools":  [
+                      "Power BI",
+                      "DAX",
+                      "Star Schema",
+                      "Dashboard Critique"
+                  ],
+        "links":  [
+                      {
+                          "label":  "Download Contoso Dataset (SQLBI)",
+                          "url":  "https://github.com/sql-bi/Contoso-Data-Generator-V2"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "During my **NTI Data Analytics** track, I built a Power BI retail performance report on top of the classic **Microsoft Contoso** dataset (paired with Mega Market store and product breakdowns). The goal was straightforward: give retail managers visibility into revenue by product category, top-performing stores, margins, and regional performance.",
+                                                "Back then, getting the dimensional star schema wired up, building interactive slicers, and showing clean category totals felt like a huge win. Looking at that same dashboard today, I can immediately spot both what worked well and what I would completely rethink."
+                                            ]
+                         },
+                         {
+                             "heading":  "What I would change if I rebuilt it today",
+                             "paragraphs":  [
+                                                "Here are the exact enhancements I would make if I were rebuilding this dashboard from scratch today:"
+                                            ],
+                             "bullets":  [
+                                             "**Replace dense financial tables on page one:** Move raw multi-column matrices to a dedicated drill-through tab and keep the main overview focused on scannable KPI cards and trend lines.",
+                                             "**Swap crowded donut charts for sorted horizontal bars:** When a chart has 6+ product categories, sorted horizontal bars let a manager spot top and bottom performers in one second without hunting through a legend.",
+                                             "**Add a proper Calendar table \u0026 DAX comparisons:** Build YoY Growth %, MoM variance, and Budget vs. Actual measures so every headline metric immediately shows direction.",
+                                             "**Split into two clear layers:** Page 1 for executive directional trends, and Page 2 for store managers to drill into SKU-level margin leaks."
+                                         ]
+                         },
+                         {
+                             "heading":  "Three practical BI lessons from this project",
+                             "paragraphs":  [
+                                                "Beyond Power BI features, this project taught me three reporting rules that directly affect how a business acts on your dashboard:"
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Never Show a Number Alone (Compare It)",
+                                                     "category":  "Business Impact",
+                                                     "color":  "emerald",
+                                                     "text":  "Telling a manager \u0027Sales were $1.2M\u0027 means nothing on its own. Was that a record month or a 20% drop? Pairing every KPI with a comparison (YoY, MoM, or vs. target) instantly tells the business whether to double down or investigate a leak."
+                                                 },
+                                                 {
+                                                     "term":  "Always Include the Unit",
+                                                     "category":  "Data Clarity",
+                                                     "color":  "amber",
+                                                     "text":  "Never display a bare number without its unit (USD, EGP, %, orders, days, or hours). A missing unit forces stakeholders to guess whether \u002742.5\u0027 is revenue in millions, margin percentage, or average basket size, which slows down meetings and erodes trust."
+                                                 },
+                                                 {
+                                                     "term":  "Format Numbers for Fast Reading",
+                                                     "category":  "Visual Craft",
+                                                     "color":  "teal",
+                                                     "text":  "Nobody reads \u0027$1,243,891.47\u0027 cleanly on an executive KPI card. Format high-level cards as \u0027$1.24M\u0027 with consistent decimal precision, thousands separators on detail tables, and clean axis scaling so executives grasp the magnitude in a glance."
+                                                 }
+                                             ],
+                             "quote":  "A number without a comparison, a unit, and clean formatting is not a business metric yet; it is just homework for your reader."
+                         },
+                         {
+                             "heading":  "Try the redesign challenge yourself",
+                             "paragraphs":  [
+                                                "Grab the modern **SQLBI Contoso Data Generator V2** (linked above in CSV, Parquet, or Power BI format) and try building the upgraded 2-page version applying those exact three reporting rules."
+                                            ]
+                         }
+                     ]
+    },
+    {
+        "id":  "learnify-alx-many-hats",
+        "collab":  "ALX Foundations",
+        "collabLogo":  "images/favicon.ico",
+        "readTime":  "5 min read",
+        "tag":  "Product Thinking \u0026 Wireframing",
+        "coverImage":  "images/articles/starter-learnify.jpg",
+        "coverAlt":  "Minimal editorial illustration of hand-drawn UI wireframes, user-flow arrows, a drafting pencil, and a lightbulb",
+        "coverCaption":  "Pre-AI product research, first-time wireframing, and shipping a pitch with a brand-new team.",
+        "title":  "Learnify: Wearing Many Hats with a Brand-New Team",
+        "subtitle":  "How an ALX Foundations project introduced me to wireframing for the first time, sharpened my product research skills without AI shortcuts, and later helped me shape our Insights platform.",
+        "summary":  "The story behind Learnify, an ALX EdTech prototype for young African students: wearing many hats across research, planning, and first-time wireframing with a brand-new team.",
+        "tools":  [
+                      "Product Research",
+                      "Wireframing",
+                      "Team Alignment",
+                      "Pitching"
+                  ],
+        "links":  [
+                      {
+                          "label":  "Watch Pitch Video",
+                          "url":  "https://www.youtube.com/watch?v=Ts0IuzVyS1U\u0026ab_channel=FatmaHazem"
+                      },
+                      {
+                          "label":  "View Presentation Slides",
+                          "url":  "https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "Not every formative project in a data career is written in SQL or Python. **Learnify** was a collaborative product prototype built during **ALX Foundations**, aimed at improving learning access and engagement for young African students. Looking back, it was one of the earliest projects that sparked my love for product thinking.",
+                                                "What made Learnify unforgettable was that we all had to **wear many hats**. One afternoon I was mapping out the project plan and digging through user research; the next afternoon I was drawing **wireframes** for the very first time in my life. Wireframing was a completely new concept to me, and back then we did not have modern AI tools to generate mockups or summarize research in ten seconds. We had to figure out the tools, hunt down real insights, and build every screen by hand."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "What Are Wireframes?",
+                                                     "category":  "Product Design",
+                                                     "color":  "teal",
+                                                     "text":  "Wireframes are simple, low-detail blueprints of an app or webpage, like an architect\u0027s floor plan before painting the walls. Using basic boxes, labels, and flow arrows, teams test layout and user journeys early without wasting weeks on final colors or code."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Adapting fast with a brand-new team",
+                             "paragraphs":  [
+                                                "The most interesting twist was the team itself: I was paired with teammates I had never met before the project started. When you are dropped into a brand-new group with a tight deadline, you cannot hide behind technical tasks. You have to listen fast, adapt to different working styles, divide ownership clearly, and keep everyone moving toward the same finish line.",
+                                                "Wearing multiple hats in that environment made it genuinely feel like owning an early-stage startup. You learn quickly that great products are not just about having a clever idea; they are about clarity of scope, tight research, and a team that trusts each other enough to deliver on time."
+                                            ],
+                             "quote":  "Wearing many hats on a tight deadline with a brand-new team is the closest simulation you will ever get to owning a real startup."
+                         },
+                         {
+                             "heading":  "How Learnify carried forward into my real-world product work",
+                             "paragraphs":  [
+                                                "By presentation day, all that manual research and late-night wireframing paid off. Our pitch flowed smoothly, everyone knew their part cold, and the story landed cleanly.",
+                                                "Best of all, that experience did not stay inside ALX. I carried the exact same product-planning, user-journey, and visual-storytelling muscles straight into my real-world work on the Alpha Insights project, where I stepped into the Product Owner role to build [our 9-tab Caribbean Insights platform](article.html?slug=ventureble-caribbean-insights-product) alongside three analysts and a product designer."
+                                            ]
+                         }
+                     ]
+    }
+]

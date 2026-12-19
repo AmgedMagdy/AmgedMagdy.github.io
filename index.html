@@ -25,7 +25,8 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#projects">Work</a></li>
+          <li><a href="#use-cases">Work</a></li>
+          <li><a href="inspired.html">Inspired</a></li>
           <li><a href="oss.html" class="nav-badge"><span class="nav-badge-dot" aria-hidden="true"></span>OSS Radar</a></li>
           <li><a href="ai-tools.html">AI &amp; Data</a></li>
           <li><a href="#about">About</a></li>
@@ -63,10 +64,10 @@
             </p>
 
             <div class="hero-cta">
-              <a href="ai-tools.html" class="btn btn-primary">
-                AI &amp; Data Lab
+              <a href="#use-cases" class="btn btn-primary">
+                Read My Stories
               </a>
-              <a href="oss.html" class="btn btn-secondary">OSS Radar</a>
+              <a href="#contact" class="btn btn-secondary">Say Hi</a>
               <a href="#about" class="btn btn-ghost">About &amp; Stack &rarr;</a>
               <svg class="doodle-arrow" viewBox="0 0 48 30" fill="none" aria-hidden="true">
                 <path d="M3 22C14 23 26 17 38 7M38 7L29 7.5M38 7L35.5 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -152,370 +153,209 @@
 
         <div class="uc-carousel" data-usecase-carousel>
           <div class="uc-row-grid" data-usecase-feed="data/use-cases.json">
-            <p style="color: var(--text-secondary);">Loading use cases...</p>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/paymob-li.jpg" alt="" />In collaboration with Paymob</span>
+                  <span class="uc-read-time">6 min read</span>
+                </div>
+                <h3 class="uc-title">Owning Behavioral Analytics for the Paymob App in My First Year</h3>
+                <p class="uc-lead" style="margin-top: 8px;">The story of owning mobile behavioral analytics from day one: aligning KPIs with PMs, fixing iOS/Android event parity, shipping tracking with product launches, and using event trends as an early health check.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">Amplitude</span><span class="fw-tool-rect">Event Taxonomy</span><span class="fw-tool-rect">Funnel Analysis</span></div>
+                <a href="article.html?slug=paymob-behavioral-analytics-ownership" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/paymob-li.jpg" alt="" />In collaboration with Paymob</span>
+                  <span class="uc-read-time">6 min read</span>
+                </div>
+                <h3 class="uc-title">When a Product Analyst Steps Into dbt: Unifying KPIs Across Products at Paymob</h3>
+                <p class="uc-lead" style="margin-top: 8px;">The story of bridging product analytics and data engineering with dbt: harmonizing POS and online product schemas, unifying KPI definitions inside an Enterprise Data Warehouse, and rebuilding dashboards on one source of truth.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">dbt</span><span class="fw-tool-rect">SQL</span><span class="fw-tool-rect">Enterprise Data Warehouse</span></div>
+                <a href="article.html?slug=paymob-dbt-analytics-engineering" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/sustaingrc.jpg" alt="" />In collaboration with SustainGRC (LevelUp ESG)</span>
+                  <span class="uc-read-time">5 min read</span>
+                </div>
+                <h3 class="uc-title">Building a Free ESG Diagnostic &amp; SWOT Audit Engine That Turned Visitors Into Clients</h3>
+                <p class="uc-lead" style="margin-top: 8px;">How we built an innovative free ESG self-assessment product using Python and FastAPI endpoints, aligning closely with frontend and backend teams to turn survey answers into dynamic SWOT audit PDFs.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">Python</span><span class="fw-tool-rect">FastAPI</span><span class="fw-tool-rect">JSON Schema</span></div>
+                <a href="article.html?slug=esg-free-diagnostic-swot-audit" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/sustaingrc.jpg" alt="" />In collaboration with SustainGRC (LevelUp ESG)</span>
+                  <span class="uc-read-time">5 min read</span>
+                </div>
+                <h3 class="uc-title">From Audit to Action: Engineering an ESG Carbon Emission Calculator &amp; Reduction Planner</h3>
+                <p class="uc-lead" style="margin-top: 8px;">The natural next step after the free audit: building a FastAPI-powered carbon footprint calculator driven by ESG expert rules and official conversion factors to generate tailored reduction plans.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">Python</span><span class="fw-tool-rect">FastAPI</span><span class="fw-tool-rect">Parquet</span></div>
+                <a href="article.html?slug=esg-carbon-emission-calculator" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/yele.jpg" alt="" />In collaboration with Yele</span>
+                  <span class="uc-read-time">5 min read</span>
+                </div>
+                <h3 class="uc-title">From Analyst POC to Closed Deal: Building a 9-Tab Caribbean Insights Platform</h3>
+                <p class="uc-lead" style="margin-top: 8px;">How I wore both the Product Owner and Lead Analyst hats to pitch a homepage POC, lead 3 analysts and 1 product designer in tab-by-tab sprints, and ship a 9-page Caribbean market landscape in Looker Studio.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">Product Ownership</span><span class="fw-tool-rect">Looker Studio</span><span class="fw-tool-rect">Data Governance</span></div>
+                <a href="article.html?slug=ventureble-caribbean-insights-product" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
+            <article class="uc-card">
+              <div>
+                <div class="uc-badges">
+                  <span class="uc-collab-pill"><img src="images/logos/momkn.jpg" alt="" />First Internship: Al-Ahly Momkn</span>
+                  <span class="uc-read-time">6 min read</span>
+                </div>
+                <h3 class="uc-title">From Excel &amp; Word to Power BI: Taking Initiative in My First Internship at Al-Ahly Momkn</h3>
+                <p class="uc-lead" style="margin-top: 8px;">My first data internship story: helping a reporting team test whether Power BI could replace Excel and Word management reports, tailoring visuals for executives vs. product teams, and trusting your gut to take initiative.</p>
+              </div>
+              <div class="uc-card-foot">
+                <div class="fw-tools"><span class="fw-tool-rect primary">Power BI</span><span class="fw-tool-rect">Paginated Reports</span><span class="fw-tool-rect">Visual Storytelling</span></div>
+                <a href="article.html?slug=al-ahly-momkn-powerbi-poc" class="fw-pill-btn">Read Story &rarr;</a>
+              </div>
+            </article>
           </div>
           <div class="uc-dots" data-usecase-dots aria-label="Use case pagination"></div>
         </div>
       </div>
     </section>
 
-    <!-- Featured Work: Karim-Style Vertical Sticky-Stacking Cards -->
+    <!-- Hands-On Corner for Aspiring Analysts (Asymmetric Editorial Spotlight) -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-header" style="margin-bottom: 20px;">
+        <div class="section-header" style="margin-bottom: 24px;">
           <div>
-            <div class="section-kicker">Selected Work</div>
+            <div class="section-kicker">For Aspiring Analysts</div>
             <h2 class="section-title">
-              Featured <span class="brush-wrap">Work<svg class="brush-svg" viewBox="0 0 110 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C30 3 80 3 108 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
+              Hands-On <span class="brush-wrap">Starter Projects<svg class="brush-svg" viewBox="0 0 215 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C58 3 156 3 213 8" stroke="#d99b52" stroke-width="3.2" stroke-linecap="round"/></svg></span>
             </h2>
-            <p class="section-subtitle">Grouped Power BI dashboards, Python analyses, SQL models, and case studies.</p>
+            <p class="section-subtitle">Earlier projects from my own learning path, repackaged as hands-on briefs with datasets, real data shocks, self-critiques, and upgrades you can try yourself.</p>
           </div>
         </div>
 
-        <div class="fw-controls-row">
-          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
-            <button type="button" class="filter-btn active" data-filter="all">All (10)</button>
-            <button type="button" class="filter-btn" data-filter="bi">BI &amp; Dashboards (4)</button>
-            <button type="button" class="filter-btn" data-filter="python">Python (3)</button>
-            <button type="button" class="filter-btn" data-filter="sql">SQL (2)</button>
-            <button type="button" class="filter-btn" data-filter="case-study">Case Study (1)</button>
+        <div class="starter-spotlight-grid">
+          <!-- Left: Large Featured Spotlight Card -->
+          <article class="starter-featured" aria-live="polite">
+            <div>
+              <div class="starter-featured-top">
+                <span class="starter-kicker" id="starter-featured-kicker">FEATURED &middot; EGFWD NANODEGREE</span>
+                <span class="starter-time" id="starter-featured-time">5 MIN READ</span>
+              </div>
+              <h3 class="starter-featured-title" id="starter-featured-title">Medical Appointment No-Shows: My First Real 'Data Shock'</h3>
+              <p class="starter-featured-desc" id="starter-featured-desc">An egFWD Python &amp; Pandas starter project analyzing over 100,000 hospital appointments to understand missed visits, complete with the notebook, my 'first data shock' story, and cleaning tasks you can try yourself.</p>
+            </div>
+            <div class="starter-featured-foot">
+              <div class="starter-tags" id="starter-featured-tags">
+                <span class="starter-tag-pill">Python</span>
+                <span class="starter-tag-pill">Pandas</span>
+                <span class="starter-tag-pill">EDA</span>
+                <span class="starter-tag-pill">Data Cleaning</span>
+              </div>
+              <a href="article.html?slug=medical-no-shows-egfwd&type=starter" class="starter-cta" id="starter-featured-link">Open guide &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Right: Selectable Stack of All 5 Starter Projects -->
+          <div class="starter-list" role="list" aria-label="Hands-on starter projects list">
+            <button type="button" class="starter-item active" aria-pressed="true" data-starter-select
+              data-starter-slug="medical-no-shows-egfwd"
+              data-starter-kicker="EGFWD NANODEGREE"
+              data-starter-time="5 MIN READ"
+              data-starter-title="Medical Appointment No-Shows: My First Real 'Data Shock'"
+              data-starter-desc="An egFWD Python &amp; Pandas starter project analyzing over 100,000 hospital appointments to understand missed visits, complete with the notebook, my 'first data shock' story, and cleaning tasks you can try yourself."
+              data-starter-tags="Python|Pandas|EDA|Data Cleaning">
+              <div class="starter-item-top">
+                <span class="starter-kicker">EGFWD NANODEGREE</span>
+                <span class="starter-time">5 MIN</span>
+              </div>
+              <div class="starter-item-title">Medical Appointment No-Shows: My First Real 'Data Shock'</div>
+              <div class="starter-item-meta">Python &middot; Pandas &middot; EDA &middot; Data Cleaning</div>
+            </button>
+
+            <button type="button" class="starter-item" aria-pressed="false" data-starter-select
+              data-starter-slug="us-bikeshare-cli-egfwd"
+              data-starter-kicker="EGFWD NANODEGREE"
+              data-starter-time="5 MIN READ"
+              data-starter-title="US Bikeshare CLI Explorer: Building Your First Interactive Python Tool"
+              data-starter-desc="Build an interactive terminal-based analytics explorer in Python and Pandas across three US cities, practicing input validation, datetime slicing, descriptive stats, and enhancement challenges."
+              data-starter-tags="Python|Pandas|CLI|Input Validation">
+              <div class="starter-item-top">
+                <span class="starter-kicker">EGFWD NANODEGREE</span>
+                <span class="starter-time">5 MIN</span>
+              </div>
+              <div class="starter-item-title">US Bikeshare CLI Explorer: Building Your First Interactive Python Tool</div>
+              <div class="starter-item-meta">Python &middot; Pandas &middot; CLI &middot; Requirements</div>
+            </button>
+
+            <button type="button" class="starter-item" aria-pressed="false" data-starter-select
+              data-starter-slug="covid19-sql-lockdown"
+              data-starter-kicker="LOCKDOWN SQL PRACTICE"
+              data-starter-time="5 MIN READ"
+              data-starter-title="COVID-19 SQL Exploration: How I Trained Myself on SQL During Lockdown"
+              data-starter-desc="What SQL queries do analysts actually write at work? A beginner-friendly SQL roadmap covering Joins, CTEs, Window Functions, and Views using public COVID-19 data, plus the real balance between SQL syntax and product thinking."
+              data-starter-tags="SQL|CTEs|Window Functions|Views">
+              <div class="starter-item-top">
+                <span class="starter-kicker">LOCKDOWN SQL PRACTICE</span>
+                <span class="starter-time">5 MIN</span>
+              </div>
+              <div class="starter-item-title">COVID-19 SQL Exploration: How I Trained Myself on SQL During Lockdown</div>
+              <div class="starter-item-meta">SQL &middot; CTEs &middot; Window Functions &middot; Views</div>
+            </button>
+
+            <button type="button" class="starter-item" aria-pressed="false" data-starter-select
+              data-starter-slug="retail-sales-nti-powerbi"
+              data-starter-kicker="NTI DATA ANALYTICS"
+              data-starter-time="5 MIN READ"
+              data-starter-title="Retail Sales Power BI (NTI): What Worked, and How I Would Rebuild It Today"
+              data-starter-desc="An NTI Data Analytics Power BI project on Microsoft's Contoso retail dataset, paired with the modern dataset link, an honest senior self-critique, and concrete redesign challenges."
+              data-starter-tags="Power BI|DAX|Star Schema|Self-Critique">
+              <div class="starter-item-top">
+                <span class="starter-kicker">NTI DATA ANALYTICS</span>
+                <span class="starter-time">5 MIN</span>
+              </div>
+              <div class="starter-item-title">Retail Sales Power BI (NTI): What Worked, and How I Would Rebuild It Today</div>
+              <div class="starter-item-meta">Power BI &middot; DAX &middot; Contoso Dataset &middot; Critique</div>
+            </button>
+
+            <button type="button" class="starter-item" aria-pressed="false" data-starter-select
+              data-starter-slug="learnify-alx-many-hats"
+              data-starter-kicker="ALX FOUNDATIONS"
+              data-starter-time="5 MIN READ"
+              data-starter-title="Learnify: Wearing Many Hats with a Brand-New Team"
+              data-starter-desc="The story behind Learnify, an ALX EdTech prototype for young African students: wearing many hats across research, planning, and first-time wireframing with a brand-new team."
+              data-starter-tags="Product Research|Wireframing|Team Alignment|Pitching">
+              <div class="starter-item-top">
+                <span class="starter-kicker">ALX FOUNDATIONS</span>
+                <span class="starter-time">5 MIN</span>
+              </div>
+              <div class="starter-item-title">Learnify: Wearing Many Hats with a Brand-New Team</div>
+              <div class="starter-item-meta">Product Research &middot; Wireframing &middot; ALX</div>
+            </button>
           </div>
         </div>
-
-        <div class="fw-rail" id="fw-rail">
-          <!-- 1 (was 6). Retail Sales & Stores BI -->
-          <article class="fw-card" data-category="bi">
-            <div class="fw-media">
-              <img src="dashboardhub/images/contoso.jpg" alt="Retail Sales and Stores BI preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Retail Sales &amp; Stores BI</h3>
-                <span class="fw-scope">2 reports</span>
-              </div>
-              <p class="fw-desc">Combined retail analytics covering Contoso store performance and Mega Market sales, margins, and regional breakdowns.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Dimensional modeling across store, product, and date tables</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">YoY growth DAX, margin variance, geo-slicing</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Power BI</span>
-                <span class="fw-tool-rect">DAX</span>
-                <span class="fw-tool-rect">Data Modeling</span>
-              </div>
-              <div class="fw-actions">
-                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/contoso.jpg","title":"Contoso Sales & Stores (Power BI)"},{"src":"dashboardhub/images/megamarket.jpg","title":"Mega Market Sales & Ops (Power BI)"}]'>
-                  Inspect 2 reports &nearr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 2 (was 8). US Bikeshare CLI Explorer -->
-          <article class="fw-card" data-category="python">
-            <div class="fw-media">
-              <img src="images/bikes.jpg" alt="US Bikeshare CLI preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">US Bikeshare CLI Explorer</h3>
-                <span class="fw-scope">3 US cities</span>
-              </div>
-              <p class="fw-desc">Interactive command-line tool analyzing bike-share trip behavior across Chicago, New York City, and Washington.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Modular interactive query pipeline with input validation</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Time-series slicing, descriptive stats, trip aggregation</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Python</span>
-                <span class="fw-tool-rect">Pandas</span>
-                <span class="fw-tool-rect">CLI</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://github.com/AmgedMagdy/Explore-Bikeshare-Data-with-Python/blob/main/Explore_US_Bikeshare_Data.py" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Script &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3 (was 3). Customer Churn BI Suite -->
-          <article class="fw-card" data-category="bi">
-            <div class="fw-media">
-              <img src="dashboardhub/images/Churn1.jpg" alt="Customer Churn BI Suite preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Customer Churn BI Suite</h3>
-                <span class="fw-scope">4 views</span>
-              </div>
-              <p class="fw-desc">Multi-page executive BI suite tracking customer retention, churn risk segments, contract tenure, and revenue at risk.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Star-schema data modeling and cohort segmentation</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">DAX time intelligence, dynamic KPIs, drill-through</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Power BI</span>
-                <span class="fw-tool-rect">DAX</span>
-                <span class="fw-tool-rect">Power Query</span>
-              </div>
-              <div class="fw-actions">
-                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/Churn1.jpg","title":"Customer Churn BI (View 1)"},{"src":"dashboardhub/images/churn2.jpg","title":"Customer Churn BI (View 2)"},{"src":"dashboardhub/images/churn3.jpg","title":"Customer Churn BI (View 3)"},{"src":"dashboardhub/images/churn4.jpg","title":"Customer Churn BI (View 4)"}]'>
-                  Inspect 4 views &nearr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4 (was 1). COVID-19 SQL Exploration -->
-          <article class="fw-card" data-category="sql">
-            <div class="fw-media">
-              <img src="images/covid.jpg" alt="COVID-19 SQL Exploration preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">COVID-19 SQL Exploration</h3>
-                <span class="fw-scope">SQL Analysis</span>
-              </div>
-              <p class="fw-desc">Multi-table SQL analysis tracking infection rates, mortality ratios, and rolling vaccination progress across countries.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Relational exploration structured into reusable views</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Joins, CTEs, Temp Tables, Window Functions, Views</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">SQL</span>
-                <span class="fw-tool-rect">CTEs</span>
-                <span class="fw-tool-rect">Window Functions</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://github.com/AmgedMagdy/Covid19-Data-Cleaning-in-SQL/blob/main/Covid19%20Data.sql#L3" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View SQL &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5 (was 2). Nashville Housing Cleaning -->
-          <article class="fw-card" data-category="sql">
-            <div class="fw-media">
-              <img src="images/housing.jpg" alt="Nashville Housing Cleaning preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Nashville Housing Cleaning</h3>
-                <span class="fw-scope">SQL Cleaning</span>
-              </div>
-              <p class="fw-desc">Transformed messy raw real-estate records into standardized, deduplicated tables ready for downstream BI reporting.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">In-warehouse SQL normalization and deduplication</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Self-joins, string parsing, ROW_NUMBER deduping, Views</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">SQL</span>
-                <span class="fw-tool-rect">Subqueries</span>
-                <span class="fw-tool-rect">Views</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://github.com/AmgedMagdy/Nashville-Housing-Data-Cleaning-in-SQL/blob/main/Nashville%20Housing%20Data%20Cleaning.sql" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View SQL &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. Alpha Insight Finder (In collaboration with Yele) -->
-          <article class="fw-card" data-category="bi">
-            <div class="fw-media">
-              <img src="images/dash.png" alt="Alpha Insight Finder preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Alpha Insight Finder</h3>
-                <span class="fw-scope">In collab with Yele</span>
-              </div>
-              <p class="fw-desc">Data-driven insight finder built for francophone African SMEs to guide business and growth decisions through accessible BI.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">SME KPI framework and self-serve reporting design</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Data management, automated dashboards, metric storytelling</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Looker Studio</span>
-                <span class="fw-tool-rect">Dashboards</span>
-                <span class="fw-tool-rect">Yele</span>
-              </div>
-              <div class="fw-actions">
-                <a href="#use-cases" class="fw-pill-btn">Read Use Case &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. Medical Appointments No-Shows -->
-          <article class="fw-card" data-category="python">
-            <div class="fw-media">
-              <img src="images/medical.jpg" alt="Medical Appointments No-Shows preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Medical Appointment No-Shows</h3>
-                <span class="fw-scope">~100k rows</span>
-              </div>
-              <p class="fw-desc">Investigated 100,000+ patient records to uncover which scheduling, demographic, and SMS reminder factors drive missed visits.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Hypothesis-driven EDA with data quality auditing</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Outlier removal, feature engineering, grouped rate analysis</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Python</span>
-                <span class="fw-tool-rect">Pandas</span>
-                <span class="fw-tool-rect">Matplotlib</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://github.com/AmgedMagdy/Investigating-Medical-Appointments-with-Python/blob/main/investigate-Patients-NoShow-dataset.ipynb" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Notebook &nearr;</a>
-                <a href="https://www.kaggle.com/datasets/joniarroba/noshowappointments" target="_blank" rel="noopener noreferrer" class="fw-pill-btn secondary">Kaggle Data &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 8. Momkn Operations Dashboard -->
-          <article class="fw-card" data-category="bi">
-            <div class="fw-media">
-              <img src="dashboardhub/images/momkn.png" alt="Momkn Operations Dashboard preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Momkn Operations Dashboard</h3>
-                <span class="fw-scope">BI Report</span>
-              </div>
-              <p class="fw-desc">Operational BI dashboard built to monitor key transaction flows, service performance, and daily KPI health in one view.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">End-to-end ETL cleanup to executive reporting layer</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Power Query shaping, custom DAX measures, cross-filtering</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Power BI</span>
-                <span class="fw-tool-rect">DAX</span>
-                <span class="fw-tool-rect">Power Query</span>
-              </div>
-              <div class="fw-actions">
-                <button type="button" class="fw-pill-btn" data-lightbox-gallery='[{"src":"dashboardhub/images/momkn.png","title":"Momkn Operations Dashboard (Power BI)"}]'>
-                  Inspect Dashboard &nearr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 9. Movies Dataset Investigation -->
-          <article class="fw-card" data-category="python">
-            <div class="fw-media">
-              <img src="images/movs.jpg" alt="Movies Dataset Investigation preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Movies Dataset Investigation</h3>
-                <span class="fw-scope">~8k rows</span>
-              </div>
-              <p class="fw-desc">End-to-end analysis of roughly 8,000 films examining how budgets, genres, and release timing relate to box-office returns.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">Raw data wrangling followed by exploratory visualization</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">Null imputation, nested string splitting, ROI correlation</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Python</span>
-                <span class="fw-tool-rect">Pandas</span>
-                <span class="fw-tool-rect">NumPy</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://github.com/AmgedMagdy/Movies-Dataset-Analysis-With-Python/blob/main/Investigating-Movies-Dataset.ipynb" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">View Notebook &nearr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 10. Learnify (ALX EdTech Prototype) -->
-          <article class="fw-card" data-category="case-study">
-            <div class="fw-media">
-              <img src="images/learnify.jpg" alt="Learnify EdTech Prototype preview" loading="lazy" />
-            </div>
-            <div class="fw-body">
-              <div class="fw-head">
-                <h3 class="fw-title">Learnify</h3>
-                <span class="fw-scope">ALX Case Study</span>
-              </div>
-              <p class="fw-desc">Collaborative ALX Foundations product prototype designed to improve learning access and engagement for young African students.</p>
-              <div class="fw-specs">
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Methodology</span>
-                  <span class="fw-spec-val">User problem discovery, wireframing, and pitch deck</span>
-                </div>
-                <div class="fw-spec-row">
-                  <span class="fw-spec-label">Techniques</span>
-                  <span class="fw-spec-val">User journey mapping, feature scoping, storytelling</span>
-                </div>
-              </div>
-              <div class="fw-tools">
-                <span class="fw-tool-rect primary">Case Study</span>
-                <span class="fw-tool-rect">Product Design</span>
-                <span class="fw-tool-rect">ALX</span>
-              </div>
-              <div class="fw-actions">
-                <a href="https://www.youtube.com/watch?v=Ts0IuzVyS1U&ab_channel=FatmaHazem" target="_blank" rel="noopener noreferrer" class="fw-pill-btn">Watch Video &nearr;</a>
-                <a href="https://docs.google.com/presentation/d/1fvTwhp_GeV8BgS7iTreY_USpfLkaPaT-L8gfC8RsJV4/edit#slide=id.p" target="_blank" rel="noopener noreferrer" class="fw-pill-btn secondary">Slides &nearr;</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <button type="button" class="fw-archive-btn" id="fw-archive-toggle" aria-expanded="false">
-          <span id="fw-archive-label">View Projects Archive (+5)</span>
-          <span class="fw-archive-arrow" aria-hidden="true">&darr;</span>
-        </button>
       </div>
     </section>
 
@@ -937,8 +777,8 @@
             <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-05.jpg" data-lightbox-title="Coffee Log #05">
               <img src="images/coffee/coffee-05.jpg" alt="Coffee brew 5" loading="lazy" />
             </button>
-            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-06.jpg" data-lightbox-title="Coffee Log #06">
-              <img src="images/coffee/coffee-06.jpg" alt="Coffee brew 6" loading="lazy" />
+            <button type="button" class="coffee-tile" data-lightbox-group="coffee" data-lightbox-src="images/coffee/coffee-10.jpg" data-lightbox-title="Coffee Log #06">
+              <img src="images/coffee/coffee-10.jpg" alt="Coffee brew 6" loading="lazy" />
             </button>
           </div>
         </div>
@@ -977,6 +817,7 @@
       <div class="footer-links">
         <a href="https://github.com/AmgedMagdy" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/amgaddmagdy/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="inspired.html">Inspired</a>
         <a href="oss.html">OSS Radar</a>
         <a href="ai-tools.html">AI &amp; Data</a>
         <a href="about.html">About</a>

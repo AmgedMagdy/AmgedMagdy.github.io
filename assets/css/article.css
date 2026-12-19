@@ -280,6 +280,46 @@ img {
   font-weight: 600;
 }
 
+/* External Resource Buttons (Notebook, Dataset, Script, Video) */
+.ed-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -10px 0 28px;
+}
+
+.ed-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--ed-surface);
+  border: 1px solid var(--ed-border-strong);
+  color: var(--ed-ink);
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ed-ext-btn:hover {
+  border-color: var(--ed-accent);
+  color: var(--ed-accent);
+  transform: translateY(-1px);
+}
+
+.ed-ext-btn.primary {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-bg);
+}
+
+.ed-ext-btn.primary:hover {
+  background: var(--ed-accent);
+  border-color: var(--ed-accent);
+  color: #ffffff;
+}
+
 /* Hero Cover Image */
 .ed-cover-figure {
   margin: 0 -28px 40px;
@@ -436,7 +476,52 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--ed-accent);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.ed-callout-p {
+  margin: 0 0 10px !important;
+  color: var(--ed-ink-secondary);
+}
+
+.ed-callout-p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.ed-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ed-list li {
+  line-height: 1.65;
+  color: #2b221c;
+}
+
+.ed-list li::marker {
+  color: var(--ed-accent);
+}
+
+.ed-body-list {
+  margin: 14px 0 22px;
+  font-size: 1.02rem;
+}
+
+.ed-inline-link {
+  color: var(--ed-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 115, 42, 0.45);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.ed-inline-link:hover {
+  color: var(--ed-ink);
+  text-decoration-color: var(--ed-ink);
 }
 
 /* Colored Technical Term Definition Blocks */
@@ -827,5 +912,41 @@ img {
 
   .ed-nav-link {
     display: none;
+  }
+
+  /* UI/UX Pro Max Mobile Touch & Safe-Area Polish */
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(184, 115, 42, 0.2);
+  }
+
+  .ed-header-inner {
+    height: 58px;
+  }
+
+  .ed-back-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px;
+  }
+
+  .ed-links-bar {
+    flex-direction: column;
+  }
+
+  .ed-ext-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .ed-code-pre {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ed-footer {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   }
 }

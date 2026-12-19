@@ -160,6 +160,45 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', updateStackIndicesAndScale, { passive: true });
   }
 
+  // 2d. Hands-On Starter Corner Interactive Spotlight Switcher
+  const starterItems = Array.from(document.querySelectorAll('[data-starter-select]'));
+  const spotlightKicker = document.getElementById('starter-featured-kicker');
+  const spotlightTime = document.getElementById('starter-featured-time');
+  const spotlightTitle = document.getElementById('starter-featured-title');
+  const spotlightDesc = document.getElementById('starter-featured-desc');
+  const spotlightTags = document.getElementById('starter-featured-tags');
+  const spotlightLink = document.getElementById('starter-featured-link');
+
+  if (starterItems.length && spotlightTitle && spotlightLink) {
+    starterItems.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        starterItems.forEach((b) => {
+          const isCurrent = b === btn;
+          b.classList.toggle('active', isCurrent);
+          b.setAttribute('aria-pressed', String(isCurrent));
+        });
+
+        const slug = btn.getAttribute('data-starter-slug') || '';
+        const kicker = btn.getAttribute('data-starter-kicker') || '';
+        const time = btn.getAttribute('data-starter-time') || '5 MIN READ';
+        const title = btn.getAttribute('data-starter-title') || '';
+        const desc = btn.getAttribute('data-starter-desc') || '';
+        const tags = (btn.getAttribute('data-starter-tags') || '').split('|').filter(Boolean);
+
+        if (spotlightKicker) spotlightKicker.textContent = `FEATURED · ${kicker}`;
+        if (spotlightTime) spotlightTime.textContent = time;
+        spotlightTitle.textContent = title;
+        if (spotlightDesc) spotlightDesc.textContent = desc;
+        if (spotlightTags) {
+          spotlightTags.innerHTML = tags
+            .map((t) => `<span class="starter-tag-pill">${escapeHtml(t)}</span>`)
+            .join('');
+        }
+        spotlightLink.href = `article.html?slug=${encodeURIComponent(slug)}&type=starter`;
+      });
+    });
+  }
+
   // 3. Grouped Lightbox Modal (supports Dashboards & Coffee photos independently)
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
@@ -384,7 +423,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
               ossFeedEl.querySelectorAll('.oss-card').forEach((card) => {
                 const cat = card.getAttribute('data-oss-category');
-                card.classList.toggle('hidden', selected !== 'all' && cat !== selected);
+                const hide = selected !== 'all' && cat !== selected;
+                card.classList.toggle('hidden', hide);
+                if (!hide) card.classList.add('is-visible');
               });
             });
           });
@@ -537,7 +578,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
               aiFeedEl.querySelectorAll('.oss-card').forEach((card) => {
                 const cat = card.getAttribute('data-ai-category');
-                card.classList.toggle('hidden', selected !== 'all' && cat !== selected);
+                const hide = selected !== 'all' && cat !== selected;
+                card.classList.toggle('hidden', hide);
+                if (!hide) card.classList.add('is-visible');
               });
             });
           });

@@ -1,0 +1,221 @@
+[
+    {
+        "id":  "nobody-cares-about-your-dashboards",
+        "date":  "2026-12-19",
+        "collab":  "Inspired by: @tris.j.burns.data (Instagram)",
+        "collabLogo":  "images/favicon.ico",
+        "sourceUrl":  "https://www.instagram.com/p/Dgh0ZjrERmE/?knvt=YXFoYngxMHZjNWI3",
+        "readTime":  "5 min read",
+        "tag":  "BI Adoption \u0026 Stakeholder Impact",
+        "coverImage":  "images/articles/inspired-dashboards-nobody-opens.jpg",
+        "coverAlt":  "Minimal editorial illustration of faded cluttered dashboard windows transitioning via a caramel arc into two speech bubbles and a decision diamond",
+        "coverCaption":  "Inspired by Tris J Burns on why most dashboards collect dust and why stakeholders actually want to talk to you.",
+        "title":  "Nobody Cares About Your Dashboards (They Want to Talk to You)",
+        "subtitle":  "An uncomfortable truth from Tris J Burns on why technically brilliant BI dashboards sit unopened, what \u0027death by 1,000 filters\u0027 does to adoption, and how better upstream conversations change everything.",
+        "summary":  "Sparked by @tris.j.burns.data\u0027s candid breakdown of why most dashboards go unopened: built for the builder, zero behavior change, and forcing busy stakeholders to play analyst instead of giving them clarity.",
+        "tools":  [
+                      "BI Adoption",
+                      "Stakeholder Discovery",
+                      "In-Workflow Analytics",
+                      "Decision Clarity"
+                  ],
+        "links":  [
+                      {
+                          "label":  "See Original Instagram Post",
+                          "url":  "https://www.instagram.com/p/Dgh0ZjrERmE/?knvt=YXFoYngxMHZjNWI3"
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "I scrolled past a refreshingly blunt carousel on Instagram by **@tris.j.burns.data** (Tris J Burns) that opened with a line every data person needs to hear at least once in their career: **\u0027Nobody in the business world really cares about your dashboards.\u0027**",
+                                                "He described a pattern almost every analytics team has lived through. You spend weeks, sometimes months, building a technically brilliant dashboard with crisp DAX, clean data models, and twenty thoughtful filters. You drop the link in Slack, wait for the applause, and two months later check the usage logs only to realize almost nobody opened it. The uncomfortable truth? Most of the time, we built it that way ourselves."
+                                            ]
+                         },
+                         {
+                             "heading":  "The five reasons most dashboards end up in the graveyard",
+                             "paragraphs":  [
+                                                "Tris broke down five painfully accurate reasons why dashboards quietly gather dust across companies, and every single one hits close to home:"
+                                            ],
+                             "bullets":  [
+                                             "**Built for the builder:** We obsess over clever charts, nested bookmarks, and extra functionality without sitting in the chair of the busy manager who only has 30 seconds between meetings.",
+                                             "**No behavioral change around the launch:** Dropping a URL into a chat channel does not magically change how a team runs its Monday morning meeting.",
+                                             "**Order-taker requirements gathering:** Stakeholders rarely know the exact metric they need; they only know what they *think* they need. You can deliver 100% of what was requested and still solve zero real problems.",
+                                             "**Making the user do the analysis:** Adding 18 slicers and expecting an executive to slice, filter, and hunt for the insight turns your stakeholder into the analyst.",
+                                             "**Generic answers to contextual questions:** Real business questions are messy and specific, while big catch-all dashboards are forced to stay generic."
+                                         ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Dashboard Graveyard \u0026 Report Sprawl",
+                                                     "category":  "BI Adoption",
+                                                     "color":  "amber",
+                                                     "text":  "What happens when a company accumulates hundreds of overlapping, rarely opened BI pages. Instead of empowering self-serve decisions, too many generic dashboards create \u0027death by 1,000 filters,\u0027 erode trust in numbers, and push teams right back to asking for manual spreadsheets."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "This is not just a rant; it is a real industry shift",
+                             "paragraphs":  [
+                                                "What makes this post more than a hot take is how closely it mirrors what veteran data leaders have been writing about for years. In well-known essays like Benn Stancil\u0027s *\u0027BI is dead\u0027* and *\u0027Data is for dashboards,\u0027* the same tension keeps surfacing: dashboards are great for maintaining a shared baseline view of the world, yet expecting a self-serve portal to replace human interpretation almost always disappoints.",
+                                                "That is also why modern analytics teams are shifting toward **in-workflow analytics**, bringing key alerts, weekly takeaways, and clean decision summaries directly into Slack, email, or the exact meeting where a team already makes calls instead of waiting for people to remember another login."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "In-Workflow Analytics",
+                                                     "category":  "Modern BI",
+                                                     "color":  "emerald",
+                                                     "text":  "Delivering metrics, alerts, and plain-English takeaways right inside the tools people already live in (Slack, email digests, CRM records, or weekly review docs) rather than forcing them to stop work and hunt inside a separate BI portal."
+                                                 },
+                                                 {
+                                                     "term":  "Upstream Stakeholder Discovery",
+                                                     "category":  "Product Analytics",
+                                                     "color":  "teal",
+                                                     "text":  "Asking \u0027What decision will change if this number goes up or down?\u0027 before building anything. Strong upstream discovery uncovers the real business bottleneck instead of blindly fulfilling a chart request."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "What stakeholders actually want is you",
+                             "paragraphs":  [
+                                                "The final slide of Tris\u0027s post nailed the whole mindset shift: **the thing stakeholders actually want to interact with is not your dashboard at all. It is you.**",
+                                                "Our real value as product and data analysts comes from upstream conversations: understanding the challenges a PM or executive is facing, interpreting what the data actually means in context, and recommending what the business should do next. A dashboard is just a supporting prop; clarity and judgment are the real product."
+                                            ],
+                             "quote":  "You can build 100% of what a stakeholder asked for and still build something that solves nothing. Start with the decision, not the dashboard.",
+                             "sources":  [
+                                             {
+                                                 "title":  "Original Inspiration: @tris.j.burns.data on Instagram",
+                                                 "url":  "https://www.instagram.com/p/Dgh0ZjrERmE/?knvt=YXFoYngxMHZjNWI3",
+                                                 "note":  "Tris J Burns\u0027s 9-slide breakdown of why most dashboards go unopened and why human interpretation wins."
+                                             },
+                                             {
+                                                 "title":  "Benn Stancil: BI is dead",
+                                                 "url":  "https://benn.substack.com/p/bi-is-dead",
+                                                 "note":  "A classic essay on why traditional self-serve BI portals struggle to drive real business adoption."
+                                             },
+                                             {
+                                                 "title":  "Benn Stancil: Data is for dashboards",
+                                                 "url":  "https://benn.substack.com/p/data-is-for-dashboards",
+                                                 "note":  "A nuanced follow-up on what dashboards are genuinely good for versus where human analysis is irreplaceable."
+                                             }
+                                         ]
+                         }
+                     ]
+    },
+    {
+        "id":  "ai-era-data-analyst-blueprint",
+        "date":  "2026-12-19",
+        "collab":  "Inspired by: @datasciencebyray (Instagram)",
+        "collabLogo":  "images/favicon.ico",
+        "sourceUrl":  "https://www.instagram.com/p/DgkW_-Lkcns/?img_index=3\u0026fqnt=MXA3d3ppaWVtc3Z0ZQ==",
+        "readTime":  "6 min read",
+        "tag":  "AI-Era Analytics Thinking",
+        "coverImage":  "images/articles/inspired-ai-era-analyst.jpg",
+        "coverAlt":  "Minimal editorial illustration of a whiteboard MECE issue tree branching into structured decision nodes beside a subtle AI spark",
+        "coverCaption":  "Inspired by @datasciencebyray\u0027s carousel on why structured thinking beats raw SQL syntax in the AI era.",
+        "title":  "Never Open SQL Before Defining the Decision: Being a Data Analyst in the AI Era",
+        "subtitle":  "AI writes SQL and Python in seconds now. A carousel I saw on Instagram summed up the new reality better than most textbooks, and here is my deeper breakdown of the five habits that actually keep an analyst irreplaceable.",
+        "summary":  "AI writes SQL in seconds now. Here is a breakdown of the 5-skill AI-era analyst blueprint sparked by a post I saw on Instagram, from MECE issue trees to auditing AI joins and leading with decisions.",
+        "tools":  [
+                      "Problem Framing",
+                      "Metric Sense",
+                      "AI Logic Audits",
+                      "Decision Storytelling"
+                  ],
+        "links":  [
+                      {
+                          "label":  "See Original Instagram Post",
+                          "url":  "https://www.instagram.com/p/DgkW_-Lkcns/?img_index=3\u0026fqnt=MXA3d3ppaWVtc3Z0ZQ=="
+                      }
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "I recently came across a sharp carousel on Instagram by **@datasciencebyray** (Reia N) titled *\u0027Being a Data Analyst in the AI Era.\u0027* The opening line hit home immediately: **AI can write code in seconds, so if your entire value as an analyst is knowing syntax, building basic charts, or pulling numbers on command, you are competing with a prompt.**",
+                                                "What really stopped my scroll was **Slide 3**: *\u0027Never open SQL before defining the decision.\u0027* Anyone who has worked in product analytics knows how tempting it is to jump straight into a query editor the second a stakeholder pings you in panic. Yet the analysts who stand out right now are not the ones who type `SELECT` fastest; they are the ones who spend ten quiet minutes on a whiteboard framing the problem before touching a single table."
+                                            ]
+                         },
+                         {
+                             "heading":  "1. Frame the decision on a whiteboard before touching SQL",
+                             "paragraphs":  [
+                                                "AI is incredible at answering the wrong question at lightning speed. When a manager says \u0027Sales dropped this week,\u0027 that is a symptom, not a hypothesis. Before writing a single query, a strong analyst breaks the symptom into testable hypotheses (for example, \u0027Checkout conversion fell specifically on Android after Tuesday\u0027s release\u0027) using a **MECE Issue Tree**, and asks one clarifying question: *if this turns out to be true, what decision or action will we actually change?*",
+                                                "A simple whiteboard sentence keeps you out of the classic trap of pulling 15 unrelated tables: **\u0027We believe [metric] dropped because [driver]. If true, we will [specific business action].\u0027**"
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "MECE Issue Tree",
+                                                     "category":  "Problem Framing",
+                                                     "color":  "emerald",
+                                                     "text":  "MECE stands for \u0027Mutually Exclusive, Collectively Exhaustive\u0027 (popularized by McKinsey). An issue tree breaks one big business question into clean, non-overlapping branches so you cover every possible cause of a metric drop without double-counting or wandering in circles."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "2. Know how the business makes money (and watch your guardrails)",
+                             "paragraphs":  [
+                                                "The second habit in the blueprint is **metric and domain sense**. Junior analyses often celebrate a blended average (like a 12% jump in signups) without checking whether those new users actually activate, retain, or generate revenue. Experienced product analysts break a North Star metric down into its real drivers (`Volume x Conversion x Monetization`), look at **cohorts** instead of blended totals, and pair every growth metric with a **guardrail metric** so a short-term win does not quietly spike refunds or churn."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Leading, Lagging \u0026 Guardrail Metrics",
+                                                     "category":  "Product Analytics",
+                                                     "color":  "amber",
+                                                     "text":  "Lagging metrics tell you what already happened (monthly revenue or churn). Leading metrics predict what is coming next (Day-7 activation or repeat usage). Guardrail metrics protect you from winning the wrong way (for example, making sure faster checkout does not raise fraud or refund rates)."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "3. Use AI for speed, and audit the logic like a hawk",
+                             "paragraphs":  [
+                                                "Nobody gets extra points for hand-typing boilerplate SQL when an LLM can draft it in five seconds. The smart workflow is giving AI your exact schema, metric definitions, and edge cases to generate a fast draft, then **manually auditing the logic** yourself. One of the nastiest AI traps is copy-pasting a generated `JOIN` without checking for **join fan-out**, which silently doubles or triples your revenue rows while the query still runs with zero errors.",
+                                                "Paired with that is healthy skepticism: assume every unfamiliar table is broken until proven clean. Check row counts, check `NULL` spikes, reconcile your totals against a finance or source-of-truth table, and rule out logging or double-counted webhook bugs before announcing a big trend."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Join Fan-Out \u0026 Logic Auditing",
+                                                     "category":  "Data Integrity",
+                                                     "color":  "indigo",
+                                                     "text":  "Join fan-out happens when you join a one-row-per-order table to a table with multiple rows per order (like line items or payment retries). Suddenly one $100 order gets counted three times as $300. Auditing row counts before and after every join catches this instantly."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "4. Lead with the recommendation, not a tour of your queries",
+                             "paragraphs":  [
+                                                "The final habit is **decision storytelling**: executives do not buy charts; they buy clarity. One of the most common mistakes analysts make is walking stakeholders chronologically through every dead end they explored (\u0027First I checked table A, then I cleaned NULLs, then I tried chart B...\u0027). Instead, flip the story upside down using the **Pyramid Principle**: start with the headline (**what happened + why it happened + what we should do next**), quantify impact in real money or hours saved, and keep the supporting charts behind it."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "The Pyramid Principle",
+                                                     "category":  "Communication",
+                                                     "color":  "teal",
+                                                     "text":  "Created by Barbara Minto at McKinsey, the Pyramid Principle means starting with your main conclusion and recommendation first, then backing it up with 2 or 3 key supporting points, and saving detailed data evidence for the bottom layer."
+                                                 }
+                                             ],
+                             "quote":  "Tools change every 6 months. Structured, first-principles thinking compounds for your entire career."
+                         },
+                         {
+                             "heading":  "Why this resonated with me",
+                             "paragraphs":  [
+                                                "Reading that carousel felt like a mirror of everything I have learned across Paymob, SustainGRC, and Yele. Whether you are aligning an Amplitude taxonomy with mobile engineers, modeling unified KPIs in dbt, or building a 9-tab insights product, **the real equation is simple: Analytical Thinking + Business Context + AI Speed.** Use AI to move faster, never to skip thinking."
+                                            ],
+                             "sources":  [
+                                             {
+                                                 "title":  "Original Inspiration: @datasciencebyray (Reia N) on Instagram",
+                                                 "url":  "https://www.instagram.com/p/DgkW_-Lkcns/?img_index=3\u0026fqnt=MXA3d3ppaWVtc3Z0ZQ==",
+                                                 "note":  "The 8-slide \u0027Being a Data Analyst in the AI Era\u0027 blueprint that sparked this article."
+                                             },
+                                             {
+                                                 "title":  "Amplitude: The North Star Playbook",
+                                                 "url":  "https://amplitude.com/books/go-to-north-star",
+                                                 "note":  "Deep dive into connecting product inputs, leading indicators, and guardrail metrics to real business outcomes."
+                                             },
+                                             {
+                                                 "title":  "dbt Labs: Auditing Data Quality \u0026 Modular SQL",
+                                                 "url":  "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview",
+                                                 "note":  "Practical patterns for checking row counts, testing uniqueness, and preventing silent join fan-out."
+                                             }
+                                         ]
+                         }
+                     ]
+    }
+]

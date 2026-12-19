@@ -412,5 +412,87 @@
         "coverImage":  "images/articles/ventureble-insights.jpg",
         "coverAlt":  "Minimal editorial illustration of layered archipelago contours and sleek overlapping dashboard cards",
         "coverCaption":  "From a single analyst prototype to a 9-tab Caribbean market landscape delivered in sprints."
+    },
+    {
+        "id":  "al-ahly-momkn-powerbi-poc",
+        "collab":  "First Internship: Al-Ahly Momkn",
+        "collabLogo":  "images/logos/momkn.jpg",
+        "readTime":  "6 min read",
+        "tag":  "BI Adoption \u0026 Initiative",
+        "coverImage":  "images/articles/momkn-powerbi-poc.jpg",
+        "coverAlt":  "Minimal editorial illustration of stacked Excel spreadsheets transforming into a modern executive Power BI dashboard",
+        "coverCaption":  "Replacing static Excel and Word management reports with a first Power BI proof of concept.",
+        "title":  "From Excel \u0026 Word to Power BI: Taking Initiative in My First Internship at Al-Ahly Momkn",
+        "subtitle":  "How learning Power BI from scratch without a single line of DAX, questioning the \u0027actionable insights\u0027 meme, and building an unasked-for POC got my mentor to present my work to management.",
+        "summary":  "My first data internship story: helping a reporting team test whether Power BI could replace Excel and Word management reports, tailoring visuals for executives vs. product teams, and trusting your gut to take initiative.",
+        "tools":  [
+                      "Power BI",
+                      "Paginated Reports",
+                      "Visual Storytelling",
+                      "DAX"
+                  ],
+        "sections":  [
+                         {
+                             "paragraphs":  [
+                                                "My first data internship was at **Al-Ahly Momkn**, and it was the moment everything stopped being textbook theory. At the time, the reporting team shared updates with managers and senior leadership using **Excel spreadsheets and Word documents**. Leadership wanted to explore whether adopting **Power BI** (and Power BI Paginated Reports) could give management a cleaner, more interactive way to read performance.",
+                                                "I was asked to explore Power BI and help the team put together a proof of concept (POC) to showcase to management. It was my very first time opening Power BI. I did not write a single line of **DAX** back then because I was still learning the basics. Instead, I poured all my energy into choosing the right charts, keeping the layout clean, and asking the questions that actually mattered to leadership: where are we growing, and where are we declining?"
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Power BI Paginated Reports",
+                                                     "category":  "BI \u0026 Reporting",
+                                                     "color":  "amber",
+                                                     "text":  "Pixel-perfect, print-ready reports designed to fit cleanly on PDFs or Word-style multi-page handouts. Teams transitioning away from Word and Excel management packs often pair interactive Power BI dashboards with paginated reports so executives get both live exploration and clean printable summaries."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "The funny \u0027actionable insights\u0027 meme (and what I actually believe now)",
+                             "paragraphs":  [
+                                                "During that internship, people kept asking me, \u0027Why are you interested in data?\u0027 Back then, data analytics was not nearly as hyped or widely known in my area as it is today. My honest answer at the time was simple: I liked working with numbers and helping people see what was actually happening.",
+                                                "I even caught myself echoing that classic analyst meme: \u0027I have always wanted to convert complex data into actionable insights.\u0027 Looking back, it makes me smile because it was so earnest, yet today I think that phrase needs a real upgrade. Good analytics does not stop at an \u0027insight\u0027 sitting on a slide. We turn complex data into **decisions**, **product ideas**, **engagement**, and **customer retention**."
+                                            ],
+                             "quote":  "We do not just turn complex data into \u0027actionable insights.\u0027 We turn it into decisions, product ideas, engagement, and customer retention."
+                         },
+                         {
+                             "heading":  "Exploring beyond one tool and matching the chart to the room",
+                             "paragraphs":  [
+                                                "Because I was curious about how else the same story could be told, I did not stop at Power BI. I spent evenings exploring alternatives like **Tableau** just to compare how different BI tools approached visual storytelling. That habit taught me something far more valuable than clicking buttons in any single tool: **the right chart depends completely on who is sitting in the room.**",
+                                                "When you present to **C-level or senior executives**, they want directional clarity in five seconds: KPI scorecards, clear growth vs. decline trends, and big-picture comparisons without visual clutter. When you sit with **Product Managers**, they want funnels, cohort retention, and feature adoption slices that explain *why* a trend moved. And when you work with **technical teams**, they appreciate granular tables, error-rate breakdowns, and latency or diagnostic distributions they can act on immediately. Using the wrong visual for the wrong audience is the fastest way to lose a room."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "Executive vs. Product vs. Technical Visuals",
+                                                     "category":  "Data Storytelling",
+                                                     "color":  "teal",
+                                                     "text":  "C-level leaders scan for high-level trend lines, YoY variance, and summary KPIs. Product managers look for funnels, segments, and behavioral cohorts. Engineers need diagnostic breakdowns and raw precision. Great analysts reshape the same dataset for each audience."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "A quick note on DAX (for when you outgrow drag-and-drop)",
+                             "paragraphs":  [
+                                                "In that first internship, I proved you can build a genuinely useful executive POC without touching **DAX** just by nailing the questions and the visuals. Still, once you move past your first few dashboards, learning DAX is the single biggest superpower in Power BI.",
+                                                "Basic drag-and-drop visuals can sum a column, but real business questions quickly ask for Year-over-Year growth, rolling 30-day active users, or dynamic margins that respond cleanly to slicers. Understanding **evaluation context** (row context vs. filter context) and CALCULATE() turns Power BI from a pretty chart maker into a real analytical engine."
+                                            ],
+                             "definitions":  [
+                                                 {
+                                                     "term":  "DAX (Data Analysis Expressions)",
+                                                     "category":  "Power BI Skill",
+                                                     "color":  "indigo",
+                                                     "text":  "Power BI\u0027s formula language for creating dynamic measures like YoY growth, running totals, and cohort ratios. Unlike Excel cell formulas, DAX operates over entire tables and dynamically recalculates based on whichever filters or slicers a viewer clicks."
+                                                 }
+                                             ]
+                         },
+                         {
+                             "heading":  "Trust your gut and take the initiative",
+                             "paragraphs":  [
+                                                "Here is the part I want every aspiring analyst to remember: I was not asked to build the full POC on my own. I was only asked to help explore it. I trusted my gut, put together a clean, working Power BI dashboard anyway, and showed it to my mentor.",
+                                                "He liked it so much that he presented it directly to his manager. Feeling that spark of pride in my very first internship is something I still carry with me. When you are starting out, you do not need to know every formula or wait for a formal ticket to build something useful. Focus on the right questions, make the story unmistakable, and ship the prototype."
+                                            ],
+                             "calloutLabel":  "Note to Aspiring Analysts",
+                             "callout":  "You do not need advanced DAX or years of experience to create real value. Understand who is reading your report, show growth and decline clearly, and take the initiative to build the POC before anyone asks."
+                         }
+                     ]
     }
 ]
